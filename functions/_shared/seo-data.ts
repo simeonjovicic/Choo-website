@@ -173,37 +173,53 @@ export const HEADLINE_RECIPES = [
   { id: "tom-yum-chicken-spaghetti", name: "Tom Yum Chicken Spaghetti", blurb: "Spaghetti tossed in spicy-sour tom yum broth with chicken." },
 ];
 
-export const FESTIVALS_2026 = [
-  { date: "FEB 16", title: "Spring Festival Eve", cn: "除夕" },
-  { date: "FEB 17", title: "Spring Festival (Year of the Fire Horse)", cn: "春节" },
-  { date: "MAR 03", title: "Lantern Festival", cn: "元宵节" },
-  { date: "APR 05", title: "Qingming Festival", cn: "清明节" },
-  { date: "MAY 01", title: "Labour Day", cn: "劳动节" },
-  { date: "JUN 19", title: "Dragon Boat Festival", cn: "端午节" },
-  { date: "SEP 25", title: "Mid-Autumn Festival", cn: "中秋节" },
-  { date: "OCT 01", title: "National Day Golden Week", cn: "国庆节" },
+// Crawler-only list (hidden #seo-content). Shows the year of the next upcoming festival.
+export const FESTIVALS: { iso: string; date: string; title: string; cn: string }[] = [
+  { iso: "2026-02-16", date: "FEB 16", title: "Spring Festival Eve", cn: "除夕" },
+  { iso: "2026-02-17", date: "FEB 17", title: "Spring Festival (Year of the Fire Horse)", cn: "春节" },
+  { iso: "2026-03-03", date: "MAR 03", title: "Lantern Festival", cn: "元宵节" },
+  { iso: "2026-04-05", date: "APR 05", title: "Qingming Festival", cn: "清明节" },
+  { iso: "2026-05-01", date: "MAY 01", title: "Labour Day", cn: "劳动节" },
+  { iso: "2026-06-19", date: "JUN 19", title: "Dragon Boat Festival", cn: "端午节" },
+  { iso: "2026-09-25", date: "SEP 25", title: "Mid-Autumn Festival", cn: "中秋节" },
+  { iso: "2026-10-01", date: "OCT 01", title: "National Day Golden Week", cn: "国庆节" },
+  { iso: "2027-02-05", date: "FEB 05", title: "Spring Festival Eve", cn: "除夕" },
+  { iso: "2027-02-06", date: "FEB 06", title: "Spring Festival (Year of the Fire Goat)", cn: "春节" },
+  { iso: "2027-02-20", date: "FEB 20", title: "Lantern Festival", cn: "元宵节" },
+  { iso: "2027-04-05", date: "APR 05", title: "Qingming Festival", cn: "清明节" },
+  { iso: "2027-05-01", date: "MAY 01", title: "Labour Day", cn: "劳动节" },
+  { iso: "2027-06-09", date: "JUN 09", title: "Dragon Boat Festival", cn: "端午节" },
+  { iso: "2027-09-15", date: "SEP 15", title: "Mid-Autumn Festival", cn: "中秋节" },
+  { iso: "2027-10-01", date: "OCT 01", title: "National Day Golden Week", cn: "国庆节" },
 ];
+
+export function festivalsForSeo(now: Date = new Date()): { year: number; festivals: typeof FESTIVALS } {
+  const today = now.toISOString().slice(0, 10);
+  const next = FESTIVALS.find((f) => f.iso >= today) ?? FESTIVALS[FESTIVALS.length - 1];
+  const year = Number(next.iso.slice(0, 4));
+  return { year, festivals: FESTIVALS.filter((f) => f.iso.startsWith(`${year}-`)) };
+}
 
 const SECTION_LABELS: Record<Lang, { categories: string; brands: string; recipes: string; festivals: string; intro: string }> = {
   en: {
     categories: "Aisles and product groups at Choo Foodstore",
     brands: "Brands you'll find in the store",
     recipes: "Recipes you can make with our shelves",
-    festivals: "Traditional Chinese festivals in 2026",
+    festivals: "Traditional Chinese festivals in {year}",
     intro: "Choo Foodstore is an Asian supermarket at Linke Wienzeile 54 in Vienna 1060, next to Naschmarkt. Over 3,000 products across 11 aisles — from instant noodles and sauces to fresh tofu, frozen dumplings, tea and TCM remedies. Delivery across Vienna via Wolt and foodora.",
   },
   de: {
     categories: "Gänge und Produktgruppen im Choo Foodstore",
     brands: "Marken, die du im Geschäft findest",
     recipes: "Rezepte, die du mit unseren Regalen kochen kannst",
-    festivals: "Traditionelle chinesische Feiertage 2026",
+    festivals: "Traditionelle chinesische Feiertage {year}",
     intro: "Choo Foodstore ist ein Asia Supermarkt an der Linken Wienzeile 54 in Wien 1060, direkt am Naschmarkt. Über 3.000 Produkte in 11 Gängen — von Instantnudeln und Saucen über frischen Tofu, Tiefkühl-Dumplings, Tee und TCM-Produkten. Lieferung in ganz Wien mit Wolt und foodora.",
   },
   zh: {
     categories: "Choo 亚洲超市的货架与商品分类",
     brands: "您可以在店内找到的品牌",
     recipes: "您可以使用我们货架食材烹饪的菜谱",
-    festivals: "2026 年中国传统节日",
+    festivals: "{year} 年中国传统节日",
     intro: "Choo 亚洲超市位于维也纳 1060 区 Linke Wienzeile 54 号，紧邻纳什市场。3000 多种商品分布于 11 个货架——方便面、酱料、新鲜豆腐、冷冻饺子、茶叶与中式养生产品。Wolt 与 foodora 全维也纳配送。",
   },
 };
@@ -221,7 +237,9 @@ export function buildSeoContentHtml(lang: Lang): string {
   }).join("");
 
   const recipes = HEADLINE_RECIPES.map((r) => `<li><strong>${esc(r.name)}</strong> — ${esc(r.blurb)}</li>`).join("");
-  const festivals = FESTIVALS_2026.map((f) => `<li><time>${esc(f.date)}</time> ${esc(f.title)} (${esc(f.cn)})</li>`).join("");
+  const seoFestivals = festivalsForSeo();
+  const festivals = seoFestivals.festivals.map((f) => `<li><time datetime="${f.iso}">${esc(f.date)}</time> ${esc(f.title)} (${esc(f.cn)})</li>`).join("");
+  const festivalsTitle = t.festivals.replace("{year}", String(seoFestivals.year));
 
   return `<aside id="seo-content" aria-hidden="true" hidden style="display:none">
 <p>${esc(t.intro)}</p>
@@ -229,7 +247,7 @@ export function buildSeoContentHtml(lang: Lang): string {
 ${cats}
 <h2>${esc(t.recipes)}</h2>
 <ul>${recipes}</ul>
-<h2>${esc(t.festivals)}</h2>
+<h2>${esc(festivalsTitle)}</h2>
 <ul>${festivals}</ul>
 </aside>`;
 }

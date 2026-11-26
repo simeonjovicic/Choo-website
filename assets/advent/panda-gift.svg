@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 210">
+  <!-- feet + body -->
+  <ellipse cx="66" cy="196" rx="22" ry="12" fill="#1d1a1a"/>
+  <ellipse cx="134" cy="196" rx="22" ry="12" fill="#1d1a1a"/>
+  <ellipse cx="100" cy="152" rx="56" ry="50" fill="#fffdf8"/>
+  <path d="M46 132c10-14 30-20 54-20s44 6 54 20c-12-4-30-6-54-6s-42 2-54 6z" fill="#1d1a1a"/>
+  <!-- ears + head -->
+  <circle cx="58" cy="30" r="17" fill="#1d1a1a"/>
+  <circle cx="142" cy="30" r="17" fill="#1d1a1a"/>
+  <ellipse cx="100" cy="66" rx="52" ry="46" fill="#fffdf8"/>
+  <ellipse cx="80" cy="64" rx="12" ry="17" transform="rotate(32 80 64)" fill="#1d1a1a"/>
+  <ellipse cx="120" cy="64" rx="12" ry="17" transform="rotate(-32 120 64)" fill="#1d1a1a"/>
+  <circle cx="82" cy="62" r="5" fill="#fffdf8"/><circle cx="83" cy="63" r="2.8" fill="#1d1a1a"/>
+  <circle cx="118" cy="62" r="5" fill="#fffdf8"/><circle cx="117" cy="63" r="2.8" fill="#1d1a1a"/>
+  <ellipse cx="68" cy="82" rx="8" ry="5" fill="#f2a3a0" opacity=".6"/>
+  <ellipse cx="132" cy="82" rx="8" ry="5" fill="#f2a3a0" opacity=".6"/>
+  <path d="M94 77c0-3 12-3 12 0s-3 5-6 5-6-2-6-5z" fill="#1d1a1a"/>
+  <path d="M100 82v3m0 0c-2 4-6 4-8 1m8-1c2 4 6 4 8 1" fill="none" stroke="#1d1a1a" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- santa hat -->
+  <path d="M50 36C58 4 100-6 134 8c12 5 20 16 24 30-7-8-16-12-24-12 1 5 1 10 0 14C108 26 76 28 50 36z" fill="#c8372b"/>
+  <path d="M46 34c26-14 66-20 92-8" fill="none" stroke="#fffdf8" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="160" cy="40" r="10" fill="#fffdf8"/>
+  <!-- gift -->
+  <rect x="62" y="128" width="76" height="58" rx="6" fill="#c8372b"/>
+  <rect x="58" y="120" width="84" height="16" rx="4" fill="#d9483a"/>
+  <rect x="94" y="120" width="12" height="66" fill="#f1cf6b"/>
+  <path d="M100 120c-6-14-26-18-26-8 0 6 12 8 26 8zm0 0c6-14 26-18 26-8 0 6-12 8-26 8z" fill="none" stroke="#f1cf6b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- arms hugging the gift -->
+  <ellipse cx="58" cy="150" rx="13" ry="20" transform="rotate(-20 58 150)" fill="#1d1a1a"/>
+  <ellipse cx="142" cy="150" rx="13" ry="20" transform="rotate(20 142 150)" fill="#1d1a1a"/>
+</svg>

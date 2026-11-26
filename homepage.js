@@ -53,7 +53,9 @@
       "filter.spicy": "spicy",
       "filter.quick": "quick",
       "events.eyebrow": "04 - Chinese calendar",
-      "events.title": "Chinese festivals and holidays in 2026.",
+      "events.title": "Chinese festivals and holidays in {year}.",
+      "events.prevYear": "Show {year}",
+      "events.nextYear": "Show {year}",
       "events.text": "See the next dates first, then browse month by month.",
       "fresh.eyebrow": "Fresh in store",
       "fresh.title": "Fresh this week.",
@@ -97,6 +99,52 @@
       "footer.phone": "Phone: <a href=\"tel:019605678\">01 9605678</a>",
       "footer.text": "Asian supermarket in Vienna's sixth district. Carefully sorted, friendly advice.",
       "footer.copy": "© 2026 Choo Foodstore · Linke Wienzeile 54, 1060 Vienna",
+      "advent.eyebrow": "Advent calendar 2026",
+      "advent.title": "24 doors to Christmas.",
+      "advent.text": "From 1 December open one red envelope a day — each offer is valid in store on its day only.",
+      "advent.steps": "How it works",
+      "advent.step1": "Follow Choo",
+      "advent.step1Sub": "on Instagram",
+      "advent.step2": "Share the story",
+      "advent.step2Sub": "Repost the daily post & tag Choo",
+      "advent.step3": "Show it at checkout",
+      "advent.step3Sub": "Redeem the offer right away",
+      "advent.rules": "Valid only on the day of the post · each offer once per person · while stocks last · closed on Sundays",
+      "advent.countdownDays": "{days} days until the first door",
+      "advent.countdownTomorrow": "The first door opens tomorrow!",
+      "advent.countdownToday": "Today: door {day}",
+      "advent.countdownRest": "Closed today — the next door opens tomorrow.",
+      "advent.countdownDone": "Thanks for joining — happy holidays!",
+      "advent.preview": "Preview",
+      "advent.week": "Week {n}",
+      "advent.week1": "Snacks & sweets",
+      "advent.week2": "K-food & Asian basics",
+      "advent.week3": "Drinks & nibbles",
+      "advent.week4": "Holiday kitchen",
+      "advent.decorStart": "December",
+      "advent.decorEnd": "Happy holidays",
+      "advent.today": "Today",
+      "advent.double": "Double treat",
+      "advent.restDay": "Rest day",
+      "advent.ariaLocked": "Door {day}, opens on {date}",
+      "advent.ariaToday": "Door {day}, open now",
+      "advent.ariaOpened": "Door {day}, opened",
+      "advent.ariaPast": "Door {day}, look back",
+      "advent.ariaRest": "{date}, closed on Sundays",
+      "advent.locked": "Patience! Door {day} opens on {date}.",
+      "advent.lockedDays": "Only {days} days to go.",
+      "advent.lockedTomorrow": "Just one more night.",
+      "advent.restToast": "Sundays are our rest day — the shop is closed.",
+      "advent.revealTitle": "Door {day}",
+      "advent.placeholder": "Today's offer will be revealed here.",
+      "advent.placeholderSub": "Products are coming soon.",
+      "advent.validToday": "Valid in store today only — {date}.",
+      "advent.validOn": "Valid in store on {date} only.",
+      "advent.expired": "This offer has expired.",
+      "advent.instagram": "Choo on Instagram ↗",
+      "advent.back": "Back to the calendar",
+      "advent.close": "Close",
+      "advent.walkerHello": "Merry Christmas!",
       "footer.imprint": "Imprint",
       "footer.privacy": "Privacy",
       "lang.aria": "Switch language",
@@ -203,7 +251,9 @@
       "filter.spicy": "scharf",
       "filter.quick": "schnell",
       "events.eyebrow": "04 - Chinesischer Kalender",
-      "events.title": "Chinesische Feste und Feiertage 2026.",
+      "events.title": "Chinesische Feste und Feiertage {year}.",
+      "events.prevYear": "{year} anzeigen",
+      "events.nextYear": "{year} anzeigen",
       "events.text": "Zuerst siehst du die nächsten Termine; danach kannst du dich Monat für Monat durchklicken.",
       "fresh.eyebrow": "Frisch im Markt",
       "fresh.title": "Diese Woche frisch.",
@@ -227,7 +277,7 @@
       "student.step2.text": "5% sparen",
       "student.step3.title": "Einkaufen & profitieren",
       "student.step3.text": "Sofort sparen",
-      "visit.eyebrow": "05 - Find us",
+      "visit.eyebrow": "05 - So findest du uns",
       "visit.title": "Linke Wienzeile 54<br /><em>1060 Wien.</em>",
       "visit.contact": "<strong>Adresse:</strong> Linke Wienzeile 54, 1060 Wien<br /><strong>Telefon:</strong> <a href=\"tel:019605678\">01 9605678</a>",
       "delivery.fab": "Liefern lassen",
@@ -247,6 +297,52 @@
       "footer.phone": "Telefon: <a href=\"tel:019605678\">01 9605678</a>",
       "footer.text": "Asia-Supermarkt im sechsten Wiener Bezirk. Sorgfältig sortiert, freundlich beraten.",
       "footer.copy": "© 2026 Choo Foodstore · Linke Wienzeile 54, 1060 Wien",
+      "advent.eyebrow": "Adventskalender 2026",
+      "advent.title": "24 Türchen bis Weihnachten.",
+      "advent.text": "Ab 1. Dezember jeden Tag ein rotes Kuvert öffnen – das Angebot gilt nur an seinem Tag im Markt.",
+      "advent.steps": "So funktioniert's",
+      "advent.step1": "Choo folgen",
+      "advent.step1Sub": "auf Instagram",
+      "advent.step2": "Story teilen",
+      "advent.step2Sub": "Tagespost teilen & Choo markieren",
+      "advent.step3": "An der Kassa zeigen",
+      "advent.step3Sub": "Angebot sofort einlösen",
+      "advent.rules": "Nur am Tag des Posts gültig · jedes Angebot 1× pro Person · solange der Vorrat reicht · sonntags geschlossen",
+      "advent.countdownDays": "Noch {days} Tage bis zum ersten Türchen",
+      "advent.countdownTomorrow": "Morgen öffnet sich das erste Türchen!",
+      "advent.countdownToday": "Heute: Türchen {day}",
+      "advent.countdownRest": "Heute ist Ruhetag – morgen geht's weiter.",
+      "advent.countdownDone": "Danke fürs Mitmachen – frohe Feiertage!",
+      "advent.preview": "Vorschau",
+      "advent.week": "Woche {n}",
+      "advent.week1": "Snacks & Süßes",
+      "advent.week2": "K-Food & Asia-Basics",
+      "advent.week3": "Drinks & Knabbereien",
+      "advent.week4": "Feiertagsküche",
+      "advent.decorStart": "Dezember",
+      "advent.decorEnd": "Frohe Feiertage",
+      "advent.today": "Heute",
+      "advent.double": "Doppelter Vorteil",
+      "advent.restDay": "Ruhetag",
+      "advent.ariaLocked": "Türchen {day}, öffnet am {date}",
+      "advent.ariaToday": "Türchen {day}, heute geöffnet",
+      "advent.ariaOpened": "Türchen {day}, geöffnet",
+      "advent.ariaPast": "Türchen {day}, nochmal ansehen",
+      "advent.ariaRest": "{date}, sonntags geschlossen",
+      "advent.locked": "Geduld! Türchen {day} öffnet am {date}.",
+      "advent.lockedDays": "Noch {days} Tage.",
+      "advent.lockedTomorrow": "Nur noch einmal schlafen.",
+      "advent.restToast": "Sonntag ist Ruhetag – der Markt hat geschlossen.",
+      "advent.revealTitle": "Türchen {day}",
+      "advent.placeholder": "Hier wird das Tagesangebot enthüllt.",
+      "advent.placeholderSub": "Die Produkte folgen in Kürze.",
+      "advent.validToday": "Nur heute im Markt gültig – {date}.",
+      "advent.validOn": "Nur am {date} im Markt gültig.",
+      "advent.expired": "Dieses Angebot ist abgelaufen.",
+      "advent.instagram": "Choo auf Instagram ↗",
+      "advent.back": "Zurück zum Kalender",
+      "advent.close": "Schließen",
+      "advent.walkerHello": "Frohe Weihnachten!",
       "footer.imprint": "Impressum",
       "footer.privacy": "Datenschutz",
       "lang.aria": "Sprache wechseln",
@@ -353,7 +449,9 @@
       "filter.spicy": "辣",
       "filter.quick": "快速",
       "events.eyebrow": "04 - 中国日历",
-      "events.title": "2026年传统节日。",
+      "events.title": "{year}年传统节日。",
+      "events.prevYear": "查看{year}年",
+      "events.nextYear": "查看{year}年",
       "events.text": "先显示最近的日期，也可以按月份浏览。",
       "fresh.eyebrow": "店内新鲜",
       "fresh.title": "本周新鲜。",
@@ -397,6 +495,52 @@
       "footer.phone": "电话：<a href=\"tel:019605678\">01 9605678</a>",
       "footer.text": "维也纳第六区的亚洲超市。精心陈列，友好建议。",
       "footer.copy": "© 2026 Choo Foodstore · Linke Wienzeile 54, 1060 维也纳",
+      "advent.eyebrow": "2026 降临节日历",
+      "advent.title": "圣诞倒数 24 天。",
+      "advent.text": "12 月 1 日起每天拆一个红包——每个优惠仅限当天在店内使用。",
+      "advent.steps": "参与方式",
+      "advent.step1": "关注 Choo",
+      "advent.step1Sub": "在 Instagram 上",
+      "advent.step2": "分享快拍",
+      "advent.step2Sub": "转发当日帖子并标记 Choo",
+      "advent.step3": "结账时出示",
+      "advent.step3Sub": "当场兑换优惠",
+      "advent.rules": "仅限发帖当天有效 · 每人每个优惠限用一次 · 售完即止 · 周日休息",
+      "advent.countdownDays": "距离第一扇门还有 {days} 天",
+      "advent.countdownTomorrow": "明天开启第一扇门！",
+      "advent.countdownToday": "今天：第 {day} 扇门",
+      "advent.countdownRest": "今天休息——明天继续开门。",
+      "advent.countdownDone": "感谢参与——节日快乐！",
+      "advent.preview": "预览",
+      "advent.week": "第 {n} 周",
+      "advent.week1": "零食与甜点",
+      "advent.week2": "韩食与亚洲基础",
+      "advent.week3": "饮品与小食",
+      "advent.week4": "节日厨房",
+      "advent.decorStart": "十二月",
+      "advent.decorEnd": "节日快乐",
+      "advent.today": "今天",
+      "advent.double": "双重福利",
+      "advent.restDay": "休息日",
+      "advent.ariaLocked": "第 {day} 扇门，{date} 开启",
+      "advent.ariaToday": "第 {day} 扇门，今天开启",
+      "advent.ariaOpened": "第 {day} 扇门，已打开",
+      "advent.ariaPast": "第 {day} 扇门，回顾",
+      "advent.ariaRest": "{date}，周日休息",
+      "advent.locked": "别急！第 {day} 扇门将于 {date} 开启。",
+      "advent.lockedDays": "还有 {days} 天。",
+      "advent.lockedTomorrow": "再睡一晚就到啦。",
+      "advent.restToast": "周日是休息日，门店不营业。",
+      "advent.revealTitle": "第 {day} 扇门",
+      "advent.placeholder": "当天优惠将在这里揭晓。",
+      "advent.placeholderSub": "商品即将公布。",
+      "advent.validToday": "仅限今天（{date}）在店内使用。",
+      "advent.validOn": "仅限 {date} 在店内使用。",
+      "advent.expired": "该优惠已过期。",
+      "advent.instagram": "Choo 的 Instagram ↗",
+      "advent.back": "返回日历",
+      "advent.close": "关闭",
+      "advent.walkerHello": "圣诞快乐！",
       "footer.imprint": "法律信息",
       "footer.privacy": "隐私",
       "lang.aria": "切换语言",
@@ -1130,719 +1274,8 @@
 
 /* ===== Recipes — from test34 ===== */
 (() => {
-  let recipes = [
-    {
-      id: "mapo",
-      name: "Mapo Tofu",
-      tags: ["spicy"],
-      time: "25 min",
-      serves: 2,
-      blurb: "Sichuan classic - silken tofu in a numbing chili-bean sauce.",
-      ingredients: [
-        { name: "400g silken tofu", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Doubanjiang (broad-bean paste)", inStore: true, aisle: "Sauces" },
-        { name: "1 tsp Sichuan peppercorns", inStore: true, aisle: "Spices" },
-        { name: "150g ground pork", inStore: false },
-        { name: "2 scallions", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Garlic + ginger", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Light soy sauce", inStore: true, aisle: "Sauces" },
-        { name: "Cornstarch slurry", inStore: true, aisle: "Pantry" },
-      ],
-      steps: [
-        "Cube tofu, blanch 1 min in salted water, drain.",
-        "Toast Sichuan peppercorns, grind. Set aside.",
-        "Brown pork in oil. Add ginger, garlic, doubanjiang - cook until red oil separates.",
-        "Add stock, soy, tofu. Simmer gently 4 min - don't stir, swirl the pan.",
-        "Thicken with slurry. Off heat, fold in scallions, dust with peppercorn.",
-      ],
-    },
-    {
-      id: "dandan",
-      name: "Dan Dan Noodles",
-      tags: ["spicy", "quick"],
-      time: "15 min",
-      serves: 2,
-      blurb: "Chengdu street bowl - sesame, chili oil, vinegar, crisp pork.",
-      ingredients: [
-        { name: "200g wheat noodles", inStore: true, aisle: "Noodles" },
-        { name: "2 tbsp Chinese sesame paste", inStore: true, aisle: "Sauces" },
-        { name: "2 tbsp chili crisp / chili oil", inStore: true, aisle: "Sauces" },
-        { name: "1 tbsp Chinkiang black vinegar", inStore: true, aisle: "Sauces" },
-        { name: "1 tbsp light soy sauce", inStore: true, aisle: "Sauces" },
-        { name: "Sui mi ya cai (preserved mustard)", inStore: true, aisle: "Pantry" },
-        { name: "100g ground pork", inStore: false },
-        { name: "Scallions", inStore: true, aisle: "Fresh / fridge" },
-      ],
-      steps: [
-        "Whisk sauce: sesame paste, chili oil, vinegar, soy, splash of noodle water.",
-        "Crisp pork in dry pan with ya cai until dark and fragrant.",
-        "Boil noodles to bite. Reserve a ladle of water.",
-        "Pile noodles over sauce. Crown with pork, scallions. Toss at the table.",
-      ],
-    },
-    {
-      id: "garlic-bok-choy",
-      name: "Garlic Bok Choy & Shiitake",
-      tags: ["vegetarian", "quick"],
-      time: "10 min",
-      serves: 2,
-      blurb: "Two ingredients, big flavour. Glossy, garlicky, ready in minutes.",
-      ingredients: [
-        { name: "4 heads baby bok choy", inStore: true, aisle: "Fresh / fridge" },
-        { name: "6 dried shiitake", inStore: true, aisle: "Pantry" },
-        { name: "Vegetarian oyster (mushroom) sauce", inStore: true, aisle: "Sauces" },
-        { name: "1 tbsp Shaoxing wine", inStore: true, aisle: "Pantry" },
-        { name: "4 cloves garlic", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Cornstarch", inStore: true, aisle: "Pantry" },
-        { name: "Sesame oil", inStore: true, aisle: "Sauces" },
-      ],
-      steps: [
-        "Soak shiitake 20 min in warm water - keep the soaking liquid.",
-        "Halve bok choy, blanch 30s, shock in cold water.",
-        "Sizzle garlic in oil. Add shiitake, splash of wine.",
-        "Add bok choy, mushroom sauce, a few tbsp soaking liquid.",
-        "Tighten with cornstarch slurry. Finish with sesame oil.",
-      ],
-    },
-    {
-      id: "fried-rice",
-      name: "Egg & Scallion Fried Rice",
-      tags: ["vegetarian", "quick"],
-      time: "12 min",
-      serves: 2,
-      blurb: "Day-old jasmine rice, hot wok, three ingredients done right.",
-      ingredients: [
-        { name: "400g day-old jasmine rice", inStore: true, aisle: "Pantry" },
-        { name: "3 eggs", inStore: true, aisle: "Fresh / fridge" },
-        { name: "4 scallions", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Light soy sauce", inStore: true, aisle: "Sauces" },
-        { name: "White pepper", inStore: true, aisle: "Spices" },
-        { name: "Sesame oil", inStore: true, aisle: "Sauces" },
-        { name: "Neutral oil", inStore: false },
-      ],
-      steps: [
-        "Beat eggs with a pinch of salt. Slice scallion whites + greens separately.",
-        "Smoking-hot wok, oil, scramble eggs to soft curds. Lift out.",
-        "More oil, scallion whites, then rice. Press, toss, repeat - break clumps.",
-        "Return eggs. Soy down the side of the wok. White pepper.",
-        "Off heat: scallion greens, sesame oil. Serve immediately.",
-      ],
-    },
-    {
-      id: "crispy-chili-beef",
-      name: "Crispy Chili Beef Fillet",
-      tags: ["spicy"],
-      time: "30 min",
-      serves: 2,
-      blurb: "Thin beef strips fried crisp, tossed in a tangy chili-soy glaze.",
-      ingredients: [
-        { name: "400g beef fillet", inStore: false },
-        { name: "2 1/2 tbsp corn starch", inStore: true, aisle: "Pantry" },
-        { name: "2 tbsp cooking oil", inStore: false },
-        { name: "1 tsp sesame seeds", inStore: true, aisle: "Pantry" },
-        { name: "Marinade: 1 tbsp Lee Kum Kee Premium Oyster Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Sauce: 2 tbsp Lee Kum Kee Premium Soy Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Sauce: 2 tbsp Lee Kum Kee Seasoned Rice Vinegar", inStore: true, aisle: "Sauces" },
-        { name: "Sauce: 1 tbsp Lee Kum Kee Chiu Chow Chili Oil", inStore: true, aisle: "Sauces" },
-        { name: "Sauce: 5 tbsp water", inStore: false },
-        { name: "Sauce: 1/2 tbsp sugar", inStore: false },
-        { name: "Sauce: 1/2 tbsp cooking wine", inStore: true, aisle: "Pantry" },
-        { name: "Sauce: 1 tbsp corn starch", inStore: true, aisle: "Pantry" },
-      ],
-      steps: [
-        "Cut the beef into thin strips and marinate with oyster sauce for 15-20 minutes.",
-        "Coat the beef strips in corn starch.",
-        "Heat oil in a pan over medium heat and fry the beef until browned. Remove and set aside.",
-        "Add the sauce mixture to the pan and cook for about 5 minutes until slightly thickened.",
-        "Return the beef to the pan and toss until evenly coated.",
-        "Sprinkle with sesame seeds before serving.",
-      ],
-    },
-    {
-      id: "golden-wonton-pockets",
-      name: "Golden Wonton Pockets / Gyoza",
-      tags: ["quick"],
-      time: "10 min",
-      serves: 2,
-      blurb: "Crisp wonton pockets or gyoza served with bright Lee Kum Kee chili sauces.",
-      ingredients: [
-        { name: "Fried wonton pockets or gyoza", inStore: true, aisle: "Freezer" },
-        { name: "Seaweed salad for garnish", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Lee Kum Kee Chili Sauce with Yuzu Aroma", inStore: true, aisle: "Sauces" },
-        { name: "Lee Kum Kee Sweet Chili Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Lee Kum Kee Chili Sauce with Kaffir Lime Leaf Aroma", inStore: true, aisle: "Sauces" },
-      ],
-      steps: [
-        "Fry the wontons or gyoza until golden brown.",
-        "Arrange three pieces on each plate.",
-        "Place the seaweed salad in the center as garnish.",
-        "Serve with the sauces.",
-      ],
-    },
-    {
-      id: "spicy-eggplant-salad",
-      name: "Spicy Eggplant Salad",
-      tags: ["spicy", "vegetarian"],
-      time: "45 min",
-      serves: 2,
-      blurb: "Steamed eggplant with garlic, spring onion, sesame and a spicy Ma-La sauce.",
-      ingredients: [
-        { name: "2 eggplants, trimmed and cut into 5 cm strips", inStore: true, aisle: "Fresh / fridge" },
-        { name: "1 tbsp sesame seeds", inStore: true, aisle: "Pantry" },
-        { name: "2 tbsp oil", inStore: false },
-        { name: "3 garlic cloves, crushed", inStore: true, aisle: "Fresh / fridge" },
-        { name: "1 spring onion, finely chopped", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Sauce: 2 tbsp Lee Kum Kee soy sauce with shallot aroma", inStore: true, aisle: "Sauces" },
-        { name: "Sauce: Lee Kum Kee Red Ma-La Chili Sauce", inStore: true, aisle: "Sauces" },
-      ],
-      steps: [
-        "Soak the eggplant in water and vinegar for 30 minutes to keep its purple color. Drain and set aside.",
-        "Bring water to a boil, place eggplant in a steamer basket and steam for 10 minutes.",
-        "Put garlic, spring onion and sesame seeds in a bowl. Heat about 2 tbsp oil and pour it over the mixture.",
-        "Stir in the remaining sauce ingredients.",
-        "Arrange the cooled eggplant on a plate, pour the sauce over it and serve.",
-      ],
-    },
-    {
-      id: "garlic-prawns-glass-noodles",
-      name: "Garlic Prawns with Glass Noodles",
-      tags: ["quick"],
-      time: "20 min",
-      serves: 2,
-      blurb: "Tiger prawns steamed over glass noodles with a glossy garlic soy-oyster sauce.",
-      ingredients: [
-        { name: "12-15 tiger prawns with shell", inStore: false },
-        { name: "1 nest vermicelli glass noodles", inStore: true, aisle: "Noodles" },
-        { name: "2 tbsp vegetable oil", inStore: false },
-        { name: "2 garlic cloves, finely chopped", inStore: true, aisle: "Fresh / fridge" },
-        { name: "1 spring onion, finely chopped", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Sauce: 1/2 tbsp Lee Kum Kee Premium Oyster Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Sauce: 1/2 tbsp Lee Kum Kee Premium Light Soy Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Sauce: 1 tsp Lee Kum Kee Pure Sesame Oil", inStore: true, aisle: "Sauces" },
-      ],
-      steps: [
-        "Soak the glass noodles in warm water until soft. Drain and place on a plate.",
-        "Rinse the prawns and pat dry. Peel them, leaving the tail section on.",
-        "Gently fry the garlic in sesame oil until lightly golden. Add oyster sauce and light soy sauce.",
-        "Place the prawns on the glass noodles and pour the garlic sauce over them.",
-        "Steam over boiling water for 5-7 minutes.",
-        "Sprinkle with spring onion. Heat oil and pour it over the prawns before serving.",
-      ],
-    },
-    {
-      id: "honey-lime-soy-chicken",
-      name: "Honey-Lime Soy Chicken",
-      tags: [],
-      time: "45 min + marinating",
-      serves: 3,
-      blurb: "Chicken thigh fillets baked with honey, lime, garlic and light soy sauce.",
-      ingredients: [
-        { name: "500g chicken thigh fillets", inStore: false },
-        { name: "1 handful coriander or spring onions, chopped", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Marinade: 2 tbsp Lee Kum Kee Premium Light Soy Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Marinade: 2 tbsp honey", inStore: false },
-        { name: "Marinade: 2 tbsp fresh lime juice", inStore: false },
-        { name: "Marinade: 2 garlic cloves, crushed", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Marinade: 1/2 tsp ground black pepper", inStore: true, aisle: "Spices" },
-      ],
-      steps: [
-        "Marinate the chicken for at least 2 hours.",
-        "Preheat oven to 180 degrees C.",
-        "Place the chicken on a baking tray and reserve the marinade.",
-        "Bake for 25 minutes. Halfway through, brush the chicken with the reserved marinade.",
-        "Garnish with coriander or spring onions and serve.",
-      ],
-    },
-    {
-      id: "lucky-cabbage-parcels",
-      name: "Lucky Cabbage Parcels",
-      tags: [],
-      time: "35 min",
-      serves: 3,
-      blurb: "Soft Chinese cabbage leaves wrapped around pork, carrot and water chestnut filling.",
-      ingredients: [
-        { name: "300g minced pork", inStore: false },
-        { name: "Chinese cabbage leaves", inStore: true, aisle: "Fresh / fridge" },
-        { name: "40g water chestnuts, finely diced", inStore: true, aisle: "Pantry" },
-        { name: "1 carrot, finely diced", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Marinade: 1 tbsp Lee Kum Kee Premium Oyster Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Marinade: 1 tbsp Lee Kum Kee Premium Light Soy Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Marinade: 1 tbsp Lee Kum Kee Pure Sesame Oil", inStore: true, aisle: "Sauces" },
-        { name: "Marinade: 1 tsp sugar", inStore: false },
-        { name: "Marinade: 1 tsp corn starch", inStore: true, aisle: "Pantry" },
-        { name: "Marinade: 1 tsp water", inStore: false },
-        { name: "Marinade: 1 tsp ground white pepper", inStore: true, aisle: "Spices" },
-        { name: "Sauce: 2 tbsp Lee Kum Kee Premium Oyster Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Sauce: 1 tsp Lee Kum Kee Pure Sesame Oil", inStore: true, aisle: "Sauces" },
-        { name: "Sauce: 2 tbsp water", inStore: false },
-        { name: "Sauce: 1 tsp corn starch", inStore: true, aisle: "Pantry" },
-      ],
-      steps: [
-        "Boil the Chinese cabbage leaves in hot water until soft. Drain and set aside.",
-        "Mix minced pork, diced carrot, water chestnuts and all marinade ingredients thoroughly.",
-        "Fill the soft cabbage leaves with the pork mixture.",
-        "Steam over high heat for 10 minutes until fully cooked.",
-        "Cook the sauce mixture over low heat until thickened.",
-        "Pour the sauce over the parcels and serve.",
-      ],
-    },
-    {
-      id: "steamed-fish-slices",
-      name: "Steamed Fish Slices",
-      tags: ["quick"],
-      time: "30 min",
-      serves: 2,
-      blurb: "Sea bass slices steamed over tofu with black bean garlic oyster sauce.",
-      ingredients: [
-        { name: "250g sea bass fillet", inStore: false },
-        { name: "10 soft tofu cubes", inStore: true, aisle: "Fresh / fridge" },
-        { name: "1/2 pinch salt", inStore: false },
-        { name: "1 tsp Lee Kum Kee Premium Mushroom Seasoning Powder", inStore: true, aisle: "Pantry" },
-        { name: "1 pinch ground white pepper", inStore: true, aisle: "Spices" },
-        { name: "1 tsp water", inStore: false },
-        { name: "1 bunch pak choi, thinly sliced", inStore: true, aisle: "Fresh / fridge" },
-        { name: "2 spring onions, finely chopped", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Sauce: 1 tbsp Lee Kum Kee Black Bean Garlic Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Sauce: 1 tbsp Lee Kum Kee Premium Oyster Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Sauce: 1 tsp sugar", inStore: false },
-        { name: "Sauce: 1 tsp corn starch", inStore: true, aisle: "Pantry" },
-        { name: "Sauce: 1 tbsp water", inStore: false },
-      ],
-      steps: [
-        "Cut the sea bass fillet into 5 thin slices. Marinate for 15 minutes with mushroom seasoning powder, white pepper and water.",
-        "Cut the soft tofu into 10 cubes.",
-        "Spread the tofu cubes on a serving plate and place the marinated fish slices on top.",
-        "Steam over high heat for 8 minutes.",
-        "Meanwhile, mix all sauce ingredients in a small pot and cook over low heat until slightly thickened.",
-        "When the fish is cooked, pour the sauce over the fish and tofu.",
-        "Garnish with chili and spring onions and serve immediately.",
-      ],
-    },
-    {
-      id: "harvest-vegetable-pan",
-      name: "Harvest Vegetable Pan",
-      tags: ["vegetarian", "quick"],
-      time: "15 min",
-      serves: 2,
-      blurb: "Sweet corn, carrot, peas and pine nuts with mushroom seasoning and sesame oil.",
-      ingredients: [
-        { name: "1 small can sweet corn, drained", inStore: true, aisle: "Pantry" },
-        { name: "Carrots, diced", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Frozen peas", inStore: true, aisle: "Freezer" },
-        { name: "Pine nuts", inStore: true, aisle: "Pantry" },
-        { name: "1 tsp cooking oil", inStore: false },
-        { name: "Seasoning: 1 tbsp Lee Kum Kee Premium Mushroom Seasoning Powder", inStore: true, aisle: "Pantry" },
-        { name: "Seasoning: 1 tsp Lee Kum Kee Pure Sesame Oil", inStore: true, aisle: "Sauces" },
-        { name: "Salt, optional", inStore: false },
-      ],
-      steps: [
-        "Toast the pine nuts in a dry pan over low heat until golden and fragrant. Remove and set aside.",
-        "Heat 1 tsp oil in the same pan. Add diced carrots and fry for 2-3 minutes until slightly soft.",
-        "Add peas and corn. Stir-fry for another 2-3 minutes.",
-        "Add 2-3 tbsp water, cover the pan and steam briefly until the carrots are soft.",
-        "Stir in the mushroom seasoning powder and season with salt if needed.",
-        "Drizzle with sesame oil and mix well.",
-        "Add the toasted pine nuts before serving.",
-      ],
-    },
-    {
-      id: "tofu-salad",
-      name: "Tofu Salad",
-      tags: ["vegetarian", "quick"],
-      time: "10 min",
-      serves: 2,
-      blurb: "Firm tofu, cucumber, lettuce and tomatoes with roasted sesame dressing.",
-      ingredients: [
-        { name: "200g firm tofu, drained and diced", inStore: true, aisle: "Fresh / fridge" },
-        { name: "1 cucumber, sliced", inStore: true, aisle: "Fresh / fridge" },
-        { name: "4-6 lettuce leaves, torn into bite-sized pieces", inStore: true, aisle: "Fresh / fridge" },
-        { name: "200g cherry tomatoes, halved", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Dressing: 3 tbsp Lee Kum Kee Roasted Sesame Dressing", inStore: true, aisle: "Sauces" },
-      ],
-      steps: [
-        "Prepare the tofu according to the package instructions.",
-        "Mix all ingredients and the dressing in a large salad bowl.",
-        "Toss well and serve.",
-      ],
-    },
-    {
-      id: "vietnamese-prawn-mango-rolls",
-      name: "Vietnamese Prawn-Mango Summer Rolls",
-      tags: ["quick"],
-      time: "25 min",
-      serves: 4,
-      blurb: "Fresh rice paper rolls with prawns, mango, cucumber, lettuce and mint.",
-      ingredients: [
-        { name: "8 pieces Vietnamese rice paper", inStore: true, aisle: "Pantry" },
-        { name: "16 cooked king prawns", inStore: false },
-        { name: "100g ripe mango, sliced", inStore: true, aisle: "Fresh / fridge" },
-        { name: "80g cucumber, julienned", inStore: true, aisle: "Fresh / fridge" },
-        { name: "80g mild lettuce", inStore: true, aisle: "Fresh / fridge" },
-        { name: "16 mint leaves", inStore: false },
-        { name: "1 red chili, julienned, optional", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Dip: 2 tbsp Lee Kum Kee Seasoned Rice Vinegar", inStore: true, aisle: "Sauces" },
-        { name: "Dip: 1 tbsp Lee Kum Kee Premium Soy Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Dip: 1 tsp Lee Kum Kee Pure Sesame Oil", inStore: true, aisle: "Sauces" },
-        { name: "Dip: 1 tsp honey", inStore: false },
-      ],
-      steps: [
-        "Prepare a shallow bowl with water and a clean kitchen towel.",
-        "Soak one rice paper sheet at a time in cold water for 20-30 seconds until soft. Place it on the towel to drain.",
-        "Place the filling ingredients at one end of the rice paper. Roll tightly, fold in the sides and finish rolling.",
-        "Cut the summer rolls in half and serve with the dip sauce.",
-      ],
-    },
-    {
-      id: "poke-bowl",
-      name: "Poke Bowl",
-      tags: ["quick", "spicy"],
-      time: "20 min",
-      serves: 2,
-      blurb: "Rice, salmon, vegetables, kimchi and a chili-garlic oyster sauce.",
-      ingredients: [
-        { name: "250g cooked rice", inStore: true, aisle: "Rice" },
-        { name: "200g raw salmon, sashimi quality, diced", inStore: false },
-        { name: "2 tbsp edamame, blanched", inStore: true, aisle: "Freezer" },
-        { name: "1 small cucumber, cut into sticks", inStore: true, aisle: "Fresh / fridge" },
-        { name: "1/2 carrot, grated", inStore: true, aisle: "Fresh / fridge" },
-        { name: "1/2 avocado, diced", inStore: true, aisle: "Fresh / fridge" },
-        { name: "2 tbsp kimchi, optional", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Sauce: 1 spring onion, finely sliced", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Sauce: 1 tbsp Lee Kum Kee Premium Oyster Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Sauce: 1 tbsp Lee Kum Kee Chilli Garlic Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Sauce: 1 tsp Lee Kum Kee Dumpling Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Sauce: 1 tsp honey", inStore: false },
-        { name: "Garnish: 1 tsp toasted sesame seeds", inStore: true, aisle: "Pantry" },
-        { name: "Garnish: 2 pieces toasted nori", inStore: true, aisle: "Pantry" },
-      ],
-      steps: [
-        "Cook the rice according to the package instructions.",
-        "Mix the sauce ingredients in a bowl and add the salmon cubes.",
-        "Put the rice in a large bowl. Arrange the vegetables around the rice, leaving space in the middle.",
-        "Place the salmon in the center.",
-        "Sprinkle with sesame seeds and place the nori on the side. Serve.",
-      ],
-    },
-    {
-      id: "noodle-salad-chicken",
-      name: "Noodle Salad with Chicken",
-      tags: ["quick"],
-      time: "15 min",
-      serves: 2,
-      blurb: "Egg noodles topped with chicken, vegetables and Lee Kum Kee peanut sauce.",
-      ingredients: [
-        { name: "300g cooked egg noodles", inStore: true, aisle: "Noodles" },
-        { name: "1 medium carrot, julienned", inStore: true, aisle: "Fresh / fridge" },
-        { name: "100g bean sprouts, blanched", inStore: true, aisle: "Fresh / fridge" },
-        { name: "1 cucumber, sliced", inStore: true, aisle: "Fresh / fridge" },
-        { name: "400g cooked chicken, shredded", inStore: false },
-        { name: "4 tbsp Lee Kum Kee Peanut Sauce", inStore: true, aisle: "Sauces" },
-      ],
-      steps: [
-        "Divide the noodles between two bowls.",
-        "Arrange the remaining ingredients on top of the noodles.",
-        "Toss with peanut sauce.",
-        "Serve and enjoy.",
-      ],
-    },
-    {
-      id: "wasabi-prawns-asparagus",
-      name: "Fried Wasabi King Prawns with Green Asparagus",
-      tags: ["quick"],
-      time: "15 min",
-      serves: 2,
-      blurb: "King prawns and asparagus finished with sesame dressing with wasabi aroma.",
-      ingredients: [
-        { name: "180g raw peeled king prawns", inStore: false },
-        { name: "110g thin green asparagus, cut into 4 cm pieces", inStore: true, aisle: "Fresh / fridge" },
-        { name: "1 tbsp light olive oil", inStore: false },
-        { name: "1 tbsp Lee Kum Kee Sesame Dressing with Wasabi Aroma", inStore: true, aisle: "Sauces" },
-        { name: "Garnish: lime wedges", inStore: false },
-      ],
-      steps: [
-        "Devein the prawns and optionally butterfly them. Blanch the asparagus and drain.",
-        "Blanch asparagus pieces for about 2 minutes in simmering water, then drain.",
-        "Heat oil in a pan. Add prawns and cook until pink.",
-        "Add asparagus and toss everything together.",
-        "Remove from heat and mix with the sesame-wasabi dressing.",
-        "Garnish with lime wedges and serve.",
-      ],
-    },
-    {
-      id: "cold-mixed-vegetables",
-      name: "Cold Mixed Vegetables",
-      tags: ["vegetarian", "quick"],
-      time: "15 min",
-      serves: 2,
-      blurb: "Lotus root, onion, pepper and carrot in a light mushroom-soy dressing.",
-      ingredients: [
-        { name: "200g lotus root, thinly sliced", inStore: true, aisle: "Fresh / fridge" },
-        { name: "20g red onion, thinly sliced", inStore: true, aisle: "Fresh / fridge" },
-        { name: "20g yellow or red bell pepper, sliced", inStore: true, aisle: "Fresh / fridge" },
-        { name: "20g carrot, julienned", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Sauce: 1 tbsp Lee Kum Kee Premium Mushroom Seasoning Powder", inStore: true, aisle: "Pantry" },
-        { name: "Sauce: 2 tsp Lee Kum Kee Premium Light Soy Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Sauce: 1 tsp lemon juice", inStore: false },
-      ],
-      steps: [
-        "Bring water to a boil and blanch the lotus root until almost cooked.",
-        "Cool in cold water and drain.",
-        "Mix the sauce with onion, bell pepper, carrot and lotus root.",
-        "Serve cold.",
-      ],
-    },
-    {
-      id: "tom-yum-chicken-spaghetti",
-      name: "Chicken Basil Spaghetti with Tom Yum Sauce",
-      tags: ["spicy"],
-      time: "25 min",
-      serves: 3,
-      blurb: "Spaghetti with chicken, basil and a coconut Tom Yum sauce.",
-      ingredients: [
-        { name: "350g chicken breast, cut into small pieces", inStore: false },
-        { name: "400g spaghetti", inStore: false },
-        { name: "1 onion, grated", inStore: true, aisle: "Fresh / fridge" },
-        { name: "15 fresh basil leaves, torn", inStore: false },
-        { name: "1 pinch ground black pepper", inStore: true, aisle: "Spices" },
-        { name: "1 tbsp oil", inStore: false },
-        { name: "Marinade: 1 tbsp Lee Kum Kee Tom Yum Bouillon", inStore: true, aisle: "Pantry" },
-        { name: "Sauce: 2 tbsp Lee Kum Kee Tom Yum Bouillon", inStore: true, aisle: "Pantry" },
-        { name: "Sauce: 2 tbsp coconut milk or water", inStore: true, aisle: "Pantry" },
-        { name: "Sauce: 4 tbsp spaghetti cooking water", inStore: false },
-      ],
-      steps: [
-        "Marinate the chicken for 10 minutes.",
-        "Cook the spaghetti 1 minute less than the package instructions. Drain and set aside.",
-        "Heat oil in a pan over medium heat. Saute the onion, then add chicken and stir-fry for about 3 minutes until almost cooked.",
-        "Add sauce mixture and spaghetti. Toss well.",
-        "Sprinkle with basil and black pepper and serve.",
-      ],
-    },
-    {
-      id: "mushroom-asparagus-risotto",
-      name: "Mushroom and Asparagus Risotto",
-      tags: ["vegetarian"],
-      time: "35 min",
-      serves: 3,
-      blurb: "Creamy risotto with mushrooms, asparagus and umami mushroom bouillon.",
-      ingredients: [
-        { name: "300g risotto rice", inStore: false },
-        { name: "200g mushrooms, sliced", inStore: true, aisle: "Fresh / fridge" },
-        { name: "120g asparagus, peeled and halved", inStore: true, aisle: "Fresh / fridge" },
-        { name: "1 onion, chopped", inStore: true, aisle: "Fresh / fridge" },
-        { name: "50g vegan parmesan, grated", inStore: false },
-        { name: "1 tbsp mixed herbs", inStore: true, aisle: "Spices" },
-        { name: "2 tbsp olive oil", inStore: false },
-        { name: "1 pinch freshly ground black pepper", inStore: true, aisle: "Spices" },
-        { name: "Broth: 1 packet Lee Kum Kee Umami Mushroom Bouillon", inStore: true, aisle: "Pantry" },
-        { name: "Broth: 1.2 liters hot water", inStore: false },
-      ],
-      steps: [
-        "Mix the bouillon with hot water and keep warm.",
-        "Blanch asparagus, cool in cold water, drain and set aside.",
-        "Heat oil in a pan over medium heat. Saute onion, mushrooms and rice.",
-        "Gradually add the broth. Each time the rice absorbs the liquid, add more broth and stir.",
-        "Continue until the rice is al dente.",
-        "Add asparagus and parmesan. Stir well.",
-        "Serve with black pepper.",
-      ],
-    },
-    {
-      id: "seafood-rice-soup",
-      name: "Rice Soup with Assorted Seafood",
-      tags: ["quick"],
-      time: "25 min",
-      serves: 2,
-      blurb: "Comforting rice soup with mixed seafood and Lee Kum Kee seafood bouillon.",
-      ingredients: [
-        { name: "250g mixed seafood, for example prawns, clams, squid or scallops", inStore: false },
-        { name: "2 bowls cooked rice", inStore: true, aisle: "Rice" },
-        { name: "1 packet Lee Kum Kee Seafood Bouillon", inStore: true, aisle: "Pantry" },
-        { name: "1 liter hot water", inStore: false },
-        { name: "Chopped spring onion and coriander, optional", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Optional dip: 2 tbsp Lee Kum Kee Premium Soy Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Optional dip: 1 tsp Lee Kum Kee Seasoned Rice Vinegar", inStore: true, aisle: "Sauces" },
-        { name: "Optional dip: 1 tsp Lee Kum Kee Chiu Chow Chili Oil", inStore: true, aisle: "Sauces" },
-      ],
-      steps: [
-        "Add the bouillon to the hot water, mix well and bring to a boil.",
-        "Add cooked rice and cook for at least 15 minutes until the rice has swollen.",
-        "Add the seafood and cook until done.",
-        "Add spring onion and coriander.",
-        "Serve with the optional dip sauce if desired.",
-      ],
-    },
-    {
-      id: "spicy-fish-soup",
-      name: "Spicy Fish Soup with Fish Fillet",
-      tags: ["spicy"],
-      time: "25 min",
-      serves: 3,
-      blurb: "Sichuan-style fish fillet soup with tomatoes, enoki and spicy bouillon.",
-      ingredients: [
-        { name: "400g sea bass or cod fillet", inStore: false },
-        { name: "100g enoki mushrooms", inStore: true, aisle: "Fresh / fridge" },
-        { name: "3 tomatoes", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Coriander for garnish, optional", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Marinade: 1 egg", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Marinade: 2 tbsp corn starch", inStore: true, aisle: "Pantry" },
-        { name: "Marinade: 1 tsp salt", inStore: false },
-        { name: "Marinade: 1 tsp cooking wine", inStore: true, aisle: "Pantry" },
-        { name: "Marinade: 1/2 tsp ground white pepper", inStore: true, aisle: "Spices" },
-        { name: "Bouillon: 1 packet Lee Kum Kee Spicy Bouillon Sichuan Style", inStore: true, aisle: "Pantry" },
-        { name: "Bouillon: 1 tbsp Lee Kum Kee Premium Oyster Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Bouillon: 1 tsp sugar", inStore: false },
-        { name: "Bouillon: 1.2 liters hot water", inStore: false },
-      ],
-      steps: [
-        "Clean the fish fillets, pat dry and cut into thick slices. Marinate for 15 minutes.",
-        "Bring the bouillon mixture to a boil. Add enoki mushrooms and tomatoes and cook for 2 minutes.",
-        "Add the marinated fish and cook for about 3 minutes or until done.",
-        "Serve immediately.",
-      ],
-    },
-    {
-      id: "satay-rice-noodle-soup",
-      name: "Satay Soup with Rice Noodles, Chicken and Vegetables",
-      tags: [],
-      time: "25 min",
-      serves: 3,
-      blurb: "Rice noodles in satay bouillon with chicken, carrot, onion and baby corn.",
-      ingredients: [
-        { name: "400g cooked rice noodles or 200g raw rice noodles", inStore: true, aisle: "Noodles" },
-        { name: "200g chicken breast, cut into pieces", inStore: false },
-        { name: "60g carrot, grated", inStore: true, aisle: "Fresh / fridge" },
-        { name: "40g onion, grated", inStore: true, aisle: "Fresh / fridge" },
-        { name: "60g baby corn, halved", inStore: true, aisle: "Pantry" },
-        { name: "1 tbsp oil", inStore: false },
-        { name: "Marinade: 1 tbsp Lee Kum Kee Premium Oyster Sauce", inStore: true, aisle: "Sauces" },
-        { name: "Bouillon: 1 packet Lee Kum Kee Satay Bouillon", inStore: true, aisle: "Pantry" },
-        { name: "Bouillon: 1.2 liters hot water", inStore: false },
-      ],
-      steps: [
-        "Marinate the chicken for 10 minutes.",
-        "Heat oil in a pan over medium heat and fry the chicken until cooked.",
-        "Add the vegetables and stir-fry for 2 minutes.",
-        "Bring 1.2 liters water and the bouillon to a boil. Add rice noodles and cook for 2 minutes or according to the package instructions.",
-        "Divide the noodles into bowls, add chicken and vegetables, pour the boiling soup over them and serve.",
-      ],
-    },
-    {
-      id: "spicy-oyster-dip",
-      name: "Spicy Oyster Dip Sauce",
-      tags: ["quick", "spicy"],
-      time: "2 min",
-      serves: 2,
-      blurb: "A two-ingredient hot pot dip with oyster sauce and Chiu Chow chili oil.",
-      ingredients: [
-        { name: "1 tbsp Lee Kum Kee Premium Oyster Sauce", inStore: true, aisle: "Sauces" },
-        { name: "1 tbsp Lee Kum Kee Chiu Chow Chili Oil", inStore: true, aisle: "Sauces" },
-      ],
-      steps: ["Mix everything together."],
-    },
-    {
-      id: "spicy-sweet-dip",
-      name: "Spicy-Sweet Dip Sauce",
-      tags: ["quick", "spicy"],
-      time: "2 min",
-      serves: 2,
-      blurb: "Hoisin sauce with chili bean sauce for a fast sweet-spicy dip.",
-      ingredients: [
-        { name: "2 tbsp Lee Kum Kee Hoisin Sauce", inStore: true, aisle: "Sauces" },
-        { name: "1 tsp Lee Kum Kee Chili Bean Sauce", inStore: true, aisle: "Sauces" },
-      ],
-      steps: ["Mix everything together."],
-    },
-    {
-      id: "garlic-sesame-oil-dip",
-      name: "Garlic Sesame Oil Dip Sauce",
-      tags: ["quick", "vegetarian"],
-      time: "2 min",
-      serves: 2,
-      blurb: "Pure sesame oil and minced garlic, built for hot pot dipping.",
-      ingredients: [
-        { name: "3 tbsp Lee Kum Kee Pure Sesame Oil", inStore: true, aisle: "Sauces" },
-        { name: "2 tbsp Lee Kum Kee Minced Garlic", inStore: true, aisle: "Sauces" },
-      ],
-      steps: ["Mix everything together."],
-    },
-    {
-      id: "savory-dip-sauce",
-      name: "Savory Dip Sauce",
-      tags: ["quick", "spicy"],
-      time: "3 min",
-      serves: 2,
-      blurb: "Soy, chili bean sauce, vinegar, peanut butter and sugar stirred smooth.",
-      ingredients: [
-        { name: "1 tbsp Lee Kum Kee Premium Soy Sauce", inStore: true, aisle: "Sauces" },
-        { name: "1 tsp Lee Kum Kee Chili Bean Sauce", inStore: true, aisle: "Sauces" },
-        { name: "1 tsp Lee Kum Kee Seasoned Rice Vinegar", inStore: true, aisle: "Sauces" },
-        { name: "1 tsp peanut butter", inStore: false },
-        { name: "1 tsp sugar", inStore: false },
-      ],
-      steps: ["Mix everything together until smooth."],
-    },
-    {
-      id: "fresh-herb-dip",
-      name: "Fresh Herb Dip Sauce",
-      tags: ["quick"],
-      time: "3 min",
-      serves: 2,
-      blurb: "Oyster sauce, ketchup, fresh tomato and herbs for hot pot.",
-      ingredients: [
-        { name: "2 tbsp Lee Kum Kee Premium Oyster Sauce", inStore: true, aisle: "Sauces" },
-        { name: "2 tbsp ketchup", inStore: false },
-        { name: "1 tbsp fresh tomato, finely chopped", inStore: true, aisle: "Fresh / fridge" },
-        { name: "Fresh herbs, for example coriander, spring onion or basil", inStore: true, aisle: "Fresh / fridge" },
-      ],
-      steps: ["Mix everything together."],
-    },
-    {
-      id: "sesame-peanut-sauce",
-      name: "Sesame Peanut Sauce",
-      tags: ["quick", "spicy"],
-      time: "3 min",
-      serves: 2,
-      blurb: "Sweet soy, chili oil, peanut oil, sesame and herbs mixed creamy.",
-      ingredients: [
-        { name: "2 tbsp Lee Kum Kee Sweet Soy Sauce", inStore: true, aisle: "Sauces" },
-        { name: "1 tsp Lee Kum Kee Chiu Chow Chili Oil", inStore: true, aisle: "Sauces" },
-        { name: "1 tbsp peanut oil", inStore: false },
-        { name: "1 tsp sesame seeds", inStore: true, aisle: "Pantry" },
-        { name: "3 tbsp soup or hot water", inStore: false },
-        { name: "2 tbsp spring onion and coriander, finely chopped", inStore: true, aisle: "Fresh / fridge" },
-      ],
-      steps: ["Mix everything together until creamy."],
-    },
-    {
-      id: "fermented-tofu-sauce",
-      name: "Fermented Tofu Sauce",
-      tags: ["quick", "vegetarian"],
-      time: "3 min",
-      serves: 2,
-      blurb: "Fermented tofu mashed with sesame oil, hot water and sugar.",
-      ingredients: [
-        { name: "2 pieces fermented tofu", inStore: true, aisle: "Pantry" },
-        { name: "1 tbsp Lee Kum Kee Pure Sesame Oil", inStore: true, aisle: "Sauces" },
-        { name: "2 tbsp soup or hot water", inStore: false },
-        { name: "1 tsp sugar", inStore: false },
-      ],
-      steps: ["Mash and mix everything together."],
-    },
-    {
-      id: "spicy-ma-la-sauce",
-      name: "Spicy Ma-La Sauce",
-      tags: ["quick", "spicy"],
-      time: "2 min",
-      serves: 2,
-      blurb: "Dumpling sauce stirred with spicy Sichuan-style bouillon.",
-      ingredients: [
-        { name: "4 tbsp Lee Kum Kee Dumpling Sauce", inStore: true, aisle: "Sauces" },
-        { name: "1 tsp spicy Sichuan-style bouillon", inStore: true, aisle: "Pantry" },
-      ],
-      steps: ["Mix everything together."],
-    },
-  ];
+  // Recipes (incl. text, translations and images) come exclusively from the backend (/api/recipes).
+  let recipes = [];
 
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
     "&": "&amp;",
@@ -1862,198 +1295,13 @@
     wakeWanted: false,
     wakeLock: null,
   };
-  const recipeText = {
-    de: {
-      mapo: {
-        name: "Mapo-Tofu",
-        time: "25 Min.",
-        blurb: "Sichuan-Klassiker - Seidentofu in einer betäubend scharfen Chili-Bohnen-Sauce.",
-        ingredients: [
-          { name: "400 g Seidentofu", aisle: "Frische / Kühlung" },
-          { name: "Doubanjiang (fermentierte Bohnenpaste)", aisle: "Saucen" },
-          { name: "1 TL Sichuanpfeffer", aisle: "Gewürze" },
-          { name: "150 g Schweinefaschiertes" },
-          { name: "2 Frühlingszwiebeln" },
-          { name: "Knoblauch + Ingwer" },
-          { name: "Helle Sojasauce", aisle: "Saucen" },
-          { name: "Speisestärke-Wasser", aisle: "Vorrat" },
-        ],
-        steps: [
-          "Tofu würfeln, 1 Min. in Salzwasser blanchieren und abgießen.",
-          "Sichuanpfeffer rösten, mahlen und beiseitestellen.",
-          "Schweinefaschiertes in Öl anbraten. Ingwer, Knoblauch und Doubanjiang dazugeben und garen, bis sich rotes Öl absetzt.",
-          "Fond, Sojasauce und Tofu zugeben. 4 Min. sanft köcheln; nicht rühren, nur die Pfanne schwenken.",
-          "Mit Stärke-Wasser binden. Vom Herd nehmen, Frühlingszwiebeln unterheben und mit Sichuanpfeffer bestreuen.",
-        ],
-      },
-      dandan: {
-        name: "Dan-Dan-Nudeln",
-        time: "15 Min.",
-        blurb: "Chengdu-Streetfood - Sesam, Chiliöl, Essig und knuspriges Schweinefleisch.",
-        ingredients: [
-          { name: "200 g Weizennudeln", aisle: "Nudelregal" },
-          { name: "2 EL chinesische Sesampaste", aisle: "Saucen" },
-          { name: "2 EL Chili Crisp / Chiliöl", aisle: "Saucen" },
-          { name: "1 EL Chinkiang-Schwarzessig", aisle: "Saucen" },
-          { name: "1 EL helle Sojasauce", aisle: "Saucen" },
-          { name: "Sui Mi Ya Cai (eingelegter Senfkohl)", aisle: "Vorrat" },
-          { name: "100 g Schweinefaschiertes" },
-          { name: "Frühlingszwiebeln" },
-        ],
-        steps: [
-          "Sauce verrühren: Sesampaste, Chiliöl, Essig, Sojasauce und etwas Nudelwasser.",
-          "Schweinefaschiertes in einer trockenen Pfanne mit Ya Cai knusprig braten, bis es dunkel und duftend ist.",
-          "Nudeln bissfest kochen. Eine Kelle Kochwasser aufheben.",
-          "Nudeln auf die Sauce geben. Mit Fleisch und Frühlingszwiebeln toppen und am Tisch vermengen.",
-        ],
-      },
-      "garlic-bok-choy": {
-        name: "Pak Choi mit Knoblauch & Shiitake",
-        time: "10 Min.",
-        blurb: "Zwei Hauptzutaten, viel Geschmack. Glänzend, knoblauchig und in Minuten fertig.",
-        ingredients: [
-          { name: "4 Köpfe Baby-Pak-Choi" },
-          { name: "6 getrocknete Shiitake", aisle: "Vorrat" },
-          { name: "Vegetarische Austernsauce (Pilzsauce)", aisle: "Saucen" },
-          { name: "1 EL Shaoxing-Reiswein", aisle: "Vorrat" },
-          { name: "4 Knoblauchzehen" },
-          { name: "Speisestärke", aisle: "Vorrat" },
-          { name: "Sesamöl", aisle: "Saucen" },
-        ],
-        steps: [
-          "Shiitake 20 Min. in warmem Wasser einweichen; Einweichwasser aufheben.",
-          "Pak Choi halbieren, 30 Sek. blanchieren und kalt abschrecken.",
-          "Knoblauch in Öl anschwitzen. Shiitake zugeben und mit einem Schuss Shaoxing ablöschen.",
-          "Pak Choi, Pilzsauce und ein paar EL Einweichwasser zugeben.",
-          "Mit Stärke-Wasser binden und mit Sesamöl abschließen.",
-        ],
-      },
-      "fried-rice": {
-        name: "Gebratener Reis mit Ei & Frühlingszwiebel",
-        time: "12 Min.",
-        blurb: "Jasminreis vom Vortag, heißer Wok und wenige Zutaten, richtig gemacht.",
-        ingredients: [
-          { name: "400 g Jasminreis vom Vortag", aisle: "Vorrat" },
-          { name: "3 Eier" },
-          { name: "4 Frühlingszwiebeln" },
-          { name: "Helle Sojasauce", aisle: "Saucen" },
-          { name: "Weißer Pfeffer", aisle: "Gewürze" },
-          { name: "Sesamöl", aisle: "Saucen" },
-          { name: "Neutrales Öl" },
-        ],
-        steps: [
-          "Eier mit einer Prise Salz verquirlen. Weiße und grüne Teile der Frühlingszwiebeln getrennt schneiden.",
-          "Wok sehr heiß werden lassen, Öl hinein, Eier weich stocken lassen und herausnehmen.",
-          "Mehr Öl, weiße Frühlingszwiebeln, dann Reis. Andrücken, wenden, wiederholen; Klumpen lösen.",
-          "Eier zurück in den Wok. Sojasauce am Wokrand entlang zugeben und mit weißem Pfeffer würzen.",
-          "Vom Herd nehmen: Frühlingszwiebelgrün und Sesamöl unterheben. Sofort servieren.",
-        ],
-      }
-    },
-    zh: {
-      mapo: {
-        name: "麻婆豆腐",
-        time: "25 分钟",
-        blurb: "四川经典菜：嫩豆腐裹上麻辣豆瓣酱汁。",
-        ingredients: [
-          { name: "400克 嫩豆腐", aisle: "鲜货 / 冷藏" },
-          { name: "豆瓣酱（蚕豆辣酱）", aisle: "酱料区" },
-          { name: "1茶匙 花椒", aisle: "香料区" },
-          { name: "150克 猪肉末" },
-          { name: "2根 葱" },
-          { name: "蒜 + 姜" },
-          { name: "生抽", aisle: "酱料区" },
-          { name: "水淀粉", aisle: "干货区" },
-        ],
-        steps: [
-          "豆腐切块，在盐水中焯1分钟，沥干。",
-          "花椒小火炒香后碾碎，备用。",
-          "锅中加油炒香猪肉末。加入姜、蒜和豆瓣酱，炒到红油析出。",
-          "加入高汤、生抽和豆腐。小火煮4分钟；不要用力搅拌，只轻轻晃锅。",
-          "用水淀粉勾芡。离火后拌入葱花，撒上花椒粉。",
-        ],
-      },
-      dandan: {
-        name: "担担面",
-        time: "15 分钟",
-        blurb: "成都街头风味：芝麻、辣油、香醋和酥香肉末。",
-        ingredients: [
-          { name: "200克 小麦面条", aisle: "面食区" },
-          { name: "2汤匙 芝麻酱", aisle: "酱料区" },
-          { name: "2汤匙 辣椒脆 / 辣椒油", aisle: "酱料区" },
-          { name: "1汤匙 镇江香醋", aisle: "酱料区" },
-          { name: "1汤匙 生抽", aisle: "酱料区" },
-          { name: "碎米芽菜", aisle: "干货区" },
-          { name: "100克 猪肉末" },
-          { name: "葱" },
-        ],
-        steps: [
-          "调酱：芝麻酱、辣椒油、醋、生抽和少量面汤拌匀。",
-          "干锅把猪肉末和芽菜炒到酥香、颜色变深。",
-          "面条煮到有嚼劲，留一勺面汤。",
-          "把面条放在酱汁上，铺上肉末和葱花，上桌后拌匀。",
-        ],
-      },
-      "garlic-bok-choy": {
-        name: "蒜香小白菜与香菇",
-        time: "10 分钟",
-        blurb: "两种主料，味道很足。油亮蒜香，几分钟就能完成。",
-        ingredients: [
-          { name: "4棵 小白菜" },
-          { name: "6朵 干香菇", aisle: "干货区" },
-          { name: "素蚝油（蘑菇酱）", aisle: "酱料区" },
-          { name: "1汤匙 绍兴酒", aisle: "干货区" },
-          { name: "4瓣 蒜" },
-          { name: "玉米淀粉", aisle: "干货区" },
-          { name: "芝麻油", aisle: "酱料区" },
-        ],
-        steps: [
-          "干香菇用温水泡20分钟，保留泡香菇的水。",
-          "小白菜对半切，焯30秒后过冷水。",
-          "锅中热油爆香蒜。加入香菇，再淋一点绍兴酒。",
-          "加入小白菜、素蚝油和几汤匙泡香菇的水。",
-          "用水淀粉收汁，最后淋芝麻油。",
-        ],
-      },
-      "fried-rice": {
-        name: "鸡蛋葱花炒饭",
-        time: "12 分钟",
-        blurb: "隔夜茉莉香米、热锅和简单食材，做出地道炒饭。",
-        ingredients: [
-          { name: "400克 隔夜茉莉香米", aisle: "干货区" },
-          { name: "3个 鸡蛋" },
-          { name: "4根 葱" },
-          { name: "生抽", aisle: "酱料区" },
-          { name: "白胡椒", aisle: "香料区" },
-          { name: "芝麻油", aisle: "酱料区" },
-          { name: "中性食用油" },
-        ],
-        steps: [
-          "鸡蛋加一小撮盐打散。葱白和葱绿分开切。",
-          "锅烧到很热，倒油，把鸡蛋炒成嫩蛋块后盛出。",
-          "再加油，先下葱白，再下米饭。按压、翻炒、重复，炒散饭团。",
-          "鸡蛋回锅。沿锅边淋入生抽，撒白胡椒。",
-          "关火后加入葱绿和芝麻油，马上上桌。",
-        ],
-      }
-    }
-  };
-
   const tr = (key, params) => window.ChooI18n?.t(key, params) || key;
   const currentLang = () => window.ChooI18n?.getLanguage?.() || "en";
-  const recipeCopy = (recipe, key) => recipeText[currentLang()]?.[recipe.id]?.[key] || recipe[key];
-  const recipeName = (recipe) => recipeCopy(recipe, "name");
-  const recipeTime = (recipe) => recipeCopy(recipe, "time");
-  const recipeBlurb = (recipe) => recipeCopy(recipe, "blurb");
-  const recipeSteps = (recipe) => recipeText[currentLang()]?.[recipe.id]?.steps || recipe.steps;
-  const recipeIngredients = (recipe) => {
-    const translated = recipeText[currentLang()]?.[recipe.id]?.ingredients || [];
-    return recipe.ingredients.map((ingredient, index) => ({
-      ...ingredient,
-      name: translated[index]?.name || ingredient.name,
-      aisle: translated[index]?.aisle || ingredient.aisle,
-    }));
-  };
+  const recipeName = (recipe) => recipe.name;
+  const recipeTime = (recipe) => recipe.time;
+  const recipeBlurb = (recipe) => recipe.blurb;
+  const recipeSteps = (recipe) => recipe.steps;
+  const recipeIngredients = (recipe) => recipe.ingredients;
   const tagLabel = (tag) => tr(`filter.${tag}`);
 
   function normalizeApiRecipe(recipe) {
@@ -2094,6 +1342,9 @@
     } catch (error) {
       renderRecipes(filter);
     }
+    // Without any backend recipes the section would be an empty shell, so hide it.
+    const section = document.querySelector("#recipes");
+    if (section) section.style.display = recipes.length ? "" : "none";
   }
 
   async function findRecipeForOpen(id) {
@@ -2747,29 +1998,78 @@
     { n: 12, short: "Dec", label: "December" }
   ];
 
-  const CHINESE_EVENTS = [
-    { month: 1, date: "JAN 01", title: "New Year's Day", cn: "元旦 - Yuandan", symbol: "元", tag: "Public holiday", summary: "China's Gregorian New Year holiday, usually marked by a short winter break.", meaning: "A modern national holiday for rest, travel and the start of the calendar year.", shelf: "Tea, snacks, gift boxes and quick pantry restocks." },
-    { month: 1, date: "JAN 26", title: "Laba Festival", cn: "腊八节 - Laba", symbol: "腊", tag: "Laba porridge", summary: "The eighth day of the twelfth lunar month, known for laba congee and winter blessings.", meaning: "A pre-New-Year marker tied to harvest, gratitude and preparation for Spring Festival.", shelf: "Glutinous rice, red beans, peanuts, lotus seeds, jujubes and grains." },
-    { month: 2, date: "FEB 16", title: "Spring Festival Eve", cn: "除夕 - Chuxi", symbol: "夕", tag: "Reunion dinner", summary: "The night of the big family reunion dinner before Lunar New Year.", meaning: "Family gathers for the year's most important meal before welcoming the new year.", shelf: "Hot pot bases, dumpling wrappers, noodles, sauces and festive sweets." },
-    { month: 2, date: "FEB 17", title: "Spring Festival", cn: "春节 - Year of the Fire Horse", symbol: "春", tag: "Lunar New Year", summary: "Family reunion dinners, red envelopes, door couplets and lion dances mark the first day of the lunar year.", meaning: "Fresh start, family reunion and good fortune for the year ahead.", shelf: "Long-life noodles, red envelopes, sweets, tea and hot pot ingredients." },
-    { month: 3, date: "MAR 03", title: "Lantern Festival", cn: "元宵节 - Yuanxiao", symbol: "宵", tag: "Lantern night", summary: "The New Year period closes with lanterns, riddles and tangyuan.", meaning: "The fifteenth lunar day closes New Year celebrations with light and reunion.", shelf: "Tangyuan, black sesame, peanut fillings, ginger syrup and paper lanterns." },
-    { month: 3, date: "MAR 20", title: "Zhonghe Festival", cn: "中和节 - Blue Dragon", symbol: "龙", tag: "Blue Dragon", summary: "An observance in the second lunar month linked with spring, land and harvest wishes.", meaning: "Traditionally connected to waking the dragon and asking for rain and good harvests.", shelf: "Rice cakes, spring snacks, tea and small pantry gifts." },
-    { month: 4, date: "APR 05", title: "Qingming Festival", cn: "清明节 - Tomb Sweeping Day", symbol: "清", tag: "Ancestors", summary: "A spring day for ancestor remembrance, cemetery visits and outdoor walks.", meaning: "Remembering ancestors, tending graves and marking early spring.", shelf: "Green tea, rice flour, sesame, spring snacks and simple family pantry staples." },
-    { month: 5, date: "MAY 01", title: "Labour Day", cn: "劳动节 - Laodong Jie", symbol: "劳", tag: "Public holiday", summary: "A national public holiday and one of China's major travel breaks.", meaning: "A modern public holiday for workers, rest and domestic travel.", shelf: "Instant noodles, bottled teas, travel snacks and picnic supplies." },
-    { month: 5, date: "MAY 04", title: "Youth Day", cn: "青年节 - Qingnian Jie", symbol: "青", tag: "Youth", summary: "A modern observance linked to youth, education and the May Fourth Movement.", meaning: "Recognizes young people and a major moment in modern Chinese cultural history.", shelf: "Milk tea kits, snacks, candies and easy weeknight noodles." },
-    { month: 6, date: "JUN 01", title: "Children's Day", cn: "儿童节 - Ertong Jie", symbol: "童", tag: "Children", summary: "A day for children, widely marked with school and family activities.", meaning: "A day centered on children, play, gifts and simple celebrations.", shelf: "Mochi, jelly cups, Pocky, shrimp chips and fruit drinks." },
-    { month: 6, date: "JUN 19", title: "Dragon Boat Festival", cn: "端午节 - Duanwu", symbol: "端", tag: "Zongzi season", summary: "Dragon boat racing, zongzi and customs connected with Qu Yuan.", meaning: "Commemoration of Qu Yuan, protective summer customs and racing traditions.", shelf: "Zongzi, sticky rice, bamboo leaves, red bean, mung bean and salted egg yolk." },
-    { month: 7, date: "JUL 01", title: "CPC Founding Day", cn: "建党节 - Jiandang Jie", symbol: "建", tag: "Observance", summary: "A modern political observance in China's official calendar.", meaning: "An official observance rather than a traditional family festival.", shelf: "Gift tea, boxed snacks and pantry staples for gatherings." },
-    { month: 8, date: "AUG 13", title: "Ghost Month Begins", cn: "鬼月 - Gui Yue", symbol: "鬼", tag: "Ghost Month", summary: "The seventh lunar month begins, associated with ancestor and spirit customs.", meaning: "A period of offerings, remembrance and ritual care in folk tradition.", shelf: "Ritual paper goods where available, tea, fruit snacks and rice." },
-    { month: 8, date: "AUG 19", title: "Qixi Festival", cn: "七夕节 - Double Seventh", symbol: "七", tag: "Qixi", summary: "Often called Chinese Valentine's Day, linked to the Cowherd and Weaver Girl story.", meaning: "A romantic festival about reunion, longing and traditional craft.", shelf: "Gift sweets, tea, mochi, candies and elegant snack boxes." },
-    { month: 8, date: "AUG 27", title: "Ghost Festival", cn: "中元节 - Zhongyuan", symbol: "中", tag: "Spirit Festival", summary: "The fifteenth day of Ghost Month, associated with offerings and remembrance.", meaning: "A folk observance for honoring ancestors and wandering spirits.", shelf: "Rice, tea, fruit, sweets and simple pantry items for offerings." },
-    { month: 9, date: "SEP 10", title: "Teachers' Day", cn: "教师节 - Jiaoshi Jie", symbol: "师", tag: "Teachers", summary: "A modern observance recognizing teachers and education.", meaning: "A day for respect, gratitude and small gifts for teachers.", shelf: "Gift teas, biscuits, candies and boxed snacks." },
-    { month: 9, date: "SEP 25", title: "Mid-Autumn Festival", cn: "中秋节 - Moon Festival", symbol: "月", tag: "Mooncakes", summary: "Mooncakes, lanterns and reunion meals under the full moon.", meaning: "Full moon, harvest, family reunion and wishes carried by lantern light.", shelf: "Mooncakes, lotus paste, red bean paste, jasmine tea, oolong and lanterns." },
-    { month: 10, date: "OCT 01", title: "National Day", cn: "国庆节 - Guoqing Jie", symbol: "国", tag: "Golden Week", summary: "China's National Day starts the Golden Week public holiday.", meaning: "A modern national holiday and one of the year's biggest travel periods.", shelf: "Travel snacks, bottled teas, instant noodles and family-size pantry items." },
-    { month: 10, date: "OCT 18", title: "Double Ninth Festival", cn: "重阳节 - Chongyang", symbol: "九", tag: "Longevity", summary: "A day associated with elders, mountain climbing and chrysanthemums.", meaning: "Respect for elders, longevity, autumn climbs and chrysanthemum traditions.", shelf: "Chrysanthemum tea, dried fruit, rice cakes, herbal drinks and gift snacks." },
-    { month: 11, date: "NOV 08", title: "Journalists' Day", cn: "记者节 - Jizhe Jie", symbol: "记", tag: "Observance", summary: "A modern professional observance in China's public calendar.", meaning: "Recognizes journalism and media workers.", shelf: "Desk snacks, tea, instant coffee and quick noodle bowls." },
-    { month: 12, date: "DEC 22", title: "Winter Solstice", cn: "冬至 - Dongzhi", symbol: "冬", tag: "Tangyuan", summary: "The winter solstice is associated with reunion foods such as tangyuan.", meaning: "The longest night turns toward longer days; round foods symbolize togetherness.", shelf: "Tangyuan, glutinous rice flour, ginger syrup, sesame paste and warming teas." }
+  const EVENTS_2026 = [
+    { year: 2026, month: 1, date: "JAN 01", title: "New Year's Day", cn: "元旦 - Yuandan", symbol: "元", tag: "Public holiday", summary: "China's Gregorian New Year holiday, usually marked by a short winter break.", meaning: "A modern national holiday for rest, travel and the start of the calendar year.", shelf: "Tea, snacks, gift boxes and quick pantry restocks." },
+    { year: 2026, month: 1, date: "JAN 26", title: "Laba Festival", cn: "腊八节 - Laba", symbol: "腊", tag: "Laba porridge", summary: "The eighth day of the twelfth lunar month, known for laba congee and winter blessings.", meaning: "A pre-New-Year marker tied to harvest, gratitude and preparation for Spring Festival.", shelf: "Glutinous rice, red beans, peanuts, lotus seeds, jujubes and grains." },
+    { year: 2026, month: 2, date: "FEB 16", title: "Spring Festival Eve", cn: "除夕 - Chuxi", symbol: "夕", tag: "Reunion dinner", summary: "The night of the big family reunion dinner before Lunar New Year.", meaning: "Family gathers for the year's most important meal before welcoming the new year.", shelf: "Hot pot bases, dumpling wrappers, noodles, sauces and festive sweets." },
+    { year: 2026, month: 2, date: "FEB 17", title: "Spring Festival", cn: "春节 - Year of the Fire Horse", symbol: "春", tag: "Lunar New Year", summary: "Family reunion dinners, red envelopes, door couplets and lion dances mark the first day of the lunar year.", meaning: "Fresh start, family reunion and good fortune for the year ahead.", shelf: "Long-life noodles, red envelopes, sweets, tea and hot pot ingredients." },
+    { year: 2026, month: 3, date: "MAR 03", title: "Lantern Festival", cn: "元宵节 - Yuanxiao", symbol: "宵", tag: "Lantern night", summary: "The New Year period closes with lanterns, riddles and tangyuan.", meaning: "The fifteenth lunar day closes New Year celebrations with light and reunion.", shelf: "Tangyuan, black sesame, peanut fillings, ginger syrup and paper lanterns." },
+    { year: 2026, month: 3, date: "MAR 20", title: "Zhonghe Festival", cn: "中和节 - Blue Dragon", symbol: "龙", tag: "Blue Dragon", summary: "An observance in the second lunar month linked with spring, land and harvest wishes.", meaning: "Traditionally connected to waking the dragon and asking for rain and good harvests.", shelf: "Rice cakes, spring snacks, tea and small pantry gifts." },
+    { year: 2026, month: 4, date: "APR 05", title: "Qingming Festival", cn: "清明节 - Tomb Sweeping Day", symbol: "清", tag: "Ancestors", summary: "A spring day for ancestor remembrance, cemetery visits and outdoor walks.", meaning: "Remembering ancestors, tending graves and marking early spring.", shelf: "Green tea, rice flour, sesame, spring snacks and simple family pantry staples." },
+    { year: 2026, month: 5, date: "MAY 01", title: "Labour Day", cn: "劳动节 - Laodong Jie", symbol: "劳", tag: "Public holiday", summary: "A national public holiday and one of China's major travel breaks.", meaning: "A modern public holiday for workers, rest and domestic travel.", shelf: "Instant noodles, bottled teas, travel snacks and picnic supplies." },
+    { year: 2026, month: 5, date: "MAY 04", title: "Youth Day", cn: "青年节 - Qingnian Jie", symbol: "青", tag: "Youth", summary: "A modern observance linked to youth, education and the May Fourth Movement.", meaning: "Recognizes young people and a major moment in modern Chinese cultural history.", shelf: "Milk tea kits, snacks, candies and easy weeknight noodles." },
+    { year: 2026, month: 6, date: "JUN 01", title: "Children's Day", cn: "儿童节 - Ertong Jie", symbol: "童", tag: "Children", summary: "A day for children, widely marked with school and family activities.", meaning: "A day centered on children, play, gifts and simple celebrations.", shelf: "Mochi, jelly cups, Pocky, shrimp chips and fruit drinks." },
+    { year: 2026, month: 6, date: "JUN 19", title: "Dragon Boat Festival", cn: "端午节 - Duanwu", symbol: "端", tag: "Zongzi season", summary: "Dragon boat racing, zongzi and customs connected with Qu Yuan.", meaning: "Commemoration of Qu Yuan, protective summer customs and racing traditions.", shelf: "Zongzi, sticky rice, bamboo leaves, red bean, mung bean and salted egg yolk." },
+    { year: 2026, month: 7, date: "JUL 01", title: "CPC Founding Day", cn: "建党节 - Jiandang Jie", symbol: "建", tag: "Observance", summary: "A modern political observance in China's official calendar.", meaning: "An official observance rather than a traditional family festival.", shelf: "Gift tea, boxed snacks and pantry staples for gatherings." },
+    { year: 2026, month: 8, date: "AUG 13", title: "Ghost Month Begins", cn: "鬼月 - Gui Yue", symbol: "鬼", tag: "Ghost Month", summary: "The seventh lunar month begins, associated with ancestor and spirit customs.", meaning: "A period of offerings, remembrance and ritual care in folk tradition.", shelf: "Ritual paper goods where available, tea, fruit snacks and rice." },
+    { year: 2026, month: 8, date: "AUG 19", title: "Qixi Festival", cn: "七夕节 - Double Seventh", symbol: "七", tag: "Qixi", summary: "Often called Chinese Valentine's Day, linked to the Cowherd and Weaver Girl story.", meaning: "A romantic festival about reunion, longing and traditional craft.", shelf: "Gift sweets, tea, mochi, candies and elegant snack boxes." },
+    { year: 2026, month: 8, date: "AUG 27", title: "Ghost Festival", cn: "中元节 - Zhongyuan", symbol: "中", tag: "Spirit Festival", summary: "The fifteenth day of Ghost Month, associated with offerings and remembrance.", meaning: "A folk observance for honoring ancestors and wandering spirits.", shelf: "Rice, tea, fruit, sweets and simple pantry items for offerings." },
+    { year: 2026, month: 9, date: "SEP 10", title: "Teachers' Day", cn: "教师节 - Jiaoshi Jie", symbol: "师", tag: "Teachers", summary: "A modern observance recognizing teachers and education.", meaning: "A day for respect, gratitude and small gifts for teachers.", shelf: "Gift teas, biscuits, candies and boxed snacks." },
+    { year: 2026, month: 9, date: "SEP 25", title: "Mid-Autumn Festival", cn: "中秋节 - Moon Festival", symbol: "月", tag: "Mooncakes", summary: "Mooncakes, lanterns and reunion meals under the full moon.", meaning: "Full moon, harvest, family reunion and wishes carried by lantern light.", shelf: "Mooncakes, lotus paste, red bean paste, jasmine tea, oolong and lanterns." },
+    { year: 2026, month: 10, date: "OCT 01", title: "National Day", cn: "国庆节 - Guoqing Jie", symbol: "国", tag: "Golden Week", summary: "China's National Day starts the Golden Week public holiday.", meaning: "A modern national holiday and one of the year's biggest travel periods.", shelf: "Travel snacks, bottled teas, instant noodles and family-size pantry items." },
+    { year: 2026, month: 10, date: "OCT 18", title: "Double Ninth Festival", cn: "重阳节 - Chongyang", symbol: "九", tag: "Longevity", summary: "A day associated with elders, mountain climbing and chrysanthemums.", meaning: "Respect for elders, longevity, autumn climbs and chrysanthemum traditions.", shelf: "Chrysanthemum tea, dried fruit, rice cakes, herbal drinks and gift snacks." },
+    { year: 2026, month: 11, date: "NOV 08", title: "Journalists' Day", cn: "记者节 - Jizhe Jie", symbol: "记", tag: "Observance", summary: "A modern professional observance in China's public calendar.", meaning: "Recognizes journalism and media workers.", shelf: "Desk snacks, tea, instant coffee and quick noodle bowls." },
+    { year: 2026, month: 12, date: "DEC 22", title: "Winter Solstice", cn: "冬至 - Dongzhi", symbol: "冬", tag: "Tangyuan", summary: "The winter solstice is associated with reunion foods such as tangyuan.", meaning: "The longest night turns toward longer days; round foods symbolize togetherness.", shelf: "Tangyuan, glutinous rice flour, ginger syrup, sesame paste and warming teas." }
   ];
+
+  // 2027 reuses the 2026 copy; only the dates move. Lunar dates verified against
+  // the Chinese lunisolar calendar (New Year 2027 = Feb 6, Year of the Fire Goat).
+  const DATES_2027 = {
+    "New Year's Day": "JAN 01",
+    "Laba Festival": "JAN 15",
+    "Spring Festival Eve": "FEB 05",
+    "Spring Festival": "FEB 06",
+    "Lantern Festival": "FEB 20",
+    "Zhonghe Festival": "MAR 09",
+    "Qingming Festival": "APR 05",
+    "Labour Day": "MAY 01",
+    "Youth Day": "MAY 04",
+    "Children's Day": "JUN 01",
+    "Dragon Boat Festival": "JUN 09",
+    "CPC Founding Day": "JUL 01",
+    "Ghost Month Begins": "AUG 02",
+    "Qixi Festival": "AUG 08",
+    "Ghost Festival": "AUG 16",
+    "Teachers' Day": "SEP 10",
+    "Mid-Autumn Festival": "SEP 15",
+    "National Day": "OCT 01",
+    "Double Ninth Festival": "OCT 08",
+    "Journalists' Day": "NOV 08",
+    "Winter Solstice": "DEC 22"
+  };
+  const YEAR_OVERRIDES = {
+    2027: {
+      "Spring Festival": {
+        en: { cn: "春节 - Year of the Fire Goat" },
+        de: { cn: "春节 - Jahr der Feuer-Ziege" },
+        zh: { cn: "丁未羊年" }
+      }
+    }
+  };
+  const MONTH_CODES = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  const monthFromDate = (date) => MONTH_CODES.indexOf(date.slice(0, 3)) + 1;
+
+  const EVENTS_2027 = EVENTS_2026
+    .filter((event) => DATES_2027[event.title])
+    .map((event) => {
+      const date = DATES_2027[event.title];
+      return { ...event, year: 2027, date, month: monthFromDate(date) };
+    });
+
+  const CHINESE_EVENTS = [...EVENTS_2026, ...EVENTS_2027]
+    .map((event) => ({ ...event, overrides: YEAR_OVERRIDES[event.year]?.[event.title] }))
+    .sort((left, right) => eventTime(left) - eventTime(right));
+  const EVENT_YEARS = [...new Set(CHINESE_EVENTS.map((event) => event.year))];
 
   const EVENT_TRANSLATIONS = {
     "New Year's Day": {
@@ -2866,7 +2166,6 @@
     "'": "&#39;"
   }[char]));
 
-  const EVENT_YEAR = 2026;
   const DAY_MS = 24 * 60 * 60 * 1000;
   const tr = (key, params) => window.ChooI18n?.t(key, params) || key;
   const currentLanguage = () => window.ChooI18n?.getLanguage?.() || "en";
@@ -2891,11 +2190,16 @@
 
   function eventTime(event) {
     const day = Number(event.date.match(/\d{2}$/)?.[0]);
-    return Date.UTC(EVENT_YEAR, event.month - 1, day);
+    return Date.UTC(event.year, event.month - 1, day);
   }
 
   function eventCopy(event) {
-    return { ...event, ...(EVENT_TRANSLATIONS[event.title]?.[currentLanguage()] || {}) };
+    const lang = currentLanguage();
+    return {
+      ...event,
+      ...(EVENT_TRANSLATIONS[event.title]?.[lang] || {}),
+      ...(event.overrides?.[lang] || {})
+    };
   }
 
   function formatEventDate(event) {
@@ -2930,20 +2234,56 @@
     return source.slice(0, minCount);
   }
 
-  let activeEventMonth = upcomingEvents(1)[0]?.month || Number(new Intl.DateTimeFormat("en-US", {
+  const nextEvent = upcomingEvents(1)[0];
+  let activeEventMonth = nextEvent?.month || Number(new Intl.DateTimeFormat("en-US", {
     timeZone: "Europe/Vienna",
     month: "numeric"
   }).format(new Date()));
+  let activeEventYear = nextEvent?.year || EVENT_YEARS[EVENT_YEARS.length - 1];
   let activeEventMode = "upcoming";
   const mobileMonthQuery = window.matchMedia("(max-width: 980px)");
 
-  function eventsForMonth(month) {
-    return CHINESE_EVENTS.filter((event) => event.month === month);
+  function eventsForMonth(month, year = activeEventYear) {
+    return CHINESE_EVENTS.filter((event) => event.year === year && event.month === month);
   }
 
   function monthName(month, style = "short") {
     return new Intl.DateTimeFormat(currentLocale(), { month: style, timeZone: "UTC" })
-      .format(new Date(Date.UTC(EVENT_YEAR, month - 1, 1)));
+      .format(new Date(Date.UTC(activeEventYear, month - 1, 1)));
+  }
+
+  function updateEventYearUi() {
+    const title = document.querySelector("[data-events-title]");
+    if (title) {
+      // The upcoming list can run across New Year (e.g. Dec 2026 -> Jan 2027): show "2026/27" then.
+      let yearLabel = String(activeEventYear);
+      if (activeEventMode === "upcoming") {
+        const years = [...new Set(upcomingEvents(3).map((event) => event.year))].sort();
+        if (years.length > 1) yearLabel = `${years[0]}/${String(years[years.length - 1]).slice(-2)}`;
+        else if (years.length) yearLabel = String(years[0]);
+      }
+      title.textContent = tr("events.title", { year: yearLabel });
+    }
+    const label = document.querySelector("[data-event-year-label]");
+    if (label) label.textContent = String(activeEventYear);
+    const index = EVENT_YEARS.indexOf(activeEventYear);
+    document.querySelectorAll("[data-event-year-step]").forEach((button) => {
+      const step = Number(button.dataset.eventYearStep);
+      const target = EVENT_YEARS[index + step];
+      button.disabled = !target;
+      button.setAttribute("aria-label", tr(step < 0 ? "events.prevYear" : "events.nextYear", { year: target || "" }));
+    });
+  }
+
+  function setActiveEventYear(year) {
+    if (!EVENT_YEARS.includes(year) || year === activeEventYear) return;
+    activeEventYear = year;
+    const next = upcomingEvents(1)[0];
+    const firstOfYear = CHINESE_EVENTS.find((event) => event.year === year);
+    activeEventMonth = next?.year === year ? next.month : firstOfYear?.month || 1;
+    renderEventFilters();
+    updateEventYearUi();
+    renderEventsForMonth(activeEventMonth, true);
   }
 
   function renderEventFilters() {
@@ -2964,9 +2304,9 @@
   function eventCard(event) {
     const copy = eventCopy(event);
     return `
-      <li class="ev" data-event-month="${event.month}">
+      <li class="ev" data-event-month="${event.month}" data-event-year="${event.year}">
         <span class="ev__symbol" aria-hidden="true">${escapeHtml(event.symbol)}</span>
-        <div class="ev__date"><span class="ev__d">${escapeHtml(formatEventDate(event))}</span><span class="ev__y">${EVENT_YEAR}</span><span class="ev__distance">${escapeHtml(dayDistanceLabel(event))}</span></div>
+        <div class="ev__date"><span class="ev__d">${escapeHtml(formatEventDate(event))}</span><span class="ev__y">${event.year}</span><span class="ev__distance">${escapeHtml(dayDistanceLabel(event))}</span></div>
         <button class="ev__toggle" type="button" aria-expanded="false">
           <span class="ev__body">
             <span class="ev__title">${escapeHtml(copy.title)}</span>
@@ -3005,11 +2345,13 @@
 
   function renderEventsForMonth(month, resetScroll = false) {
     activeEventMode = "month";
+    updateEventYearUi();
     renderEventList(eventsForMonth(month), tr("event.noMonth", { month: monthName(month, "long") }), resetScroll);
   }
 
   function renderUpcomingEvents(resetScroll = false) {
     activeEventMode = "upcoming";
+    updateEventYearUi();
     renderEventList(upcomingEvents(3), tr("event.noUpcoming"), resetScroll);
   }
 
@@ -3046,7 +2388,14 @@
     if (!list || !wheel) return;
     const picker = wheel.parentElement;
     renderEventFilters();
+    updateEventYearUi();
     renderUpcomingEvents();
+    document.querySelectorAll("[data-event-year-step]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = EVENT_YEARS[EVENT_YEARS.indexOf(activeEventYear) + Number(button.dataset.eventYearStep)];
+        if (target) setActiveEventYear(target);
+      });
+    });
     const section = document.querySelector(".events");
     let ticking = false;
     let dragStartY = 0;
@@ -3077,7 +2426,13 @@
       if (currentTitle) currentTitle.textContent = activeCard.querySelector(".ev__title")?.textContent || "";
       if (activeEventMode === "upcoming") {
         const cardMonth = Number(activeCard.dataset.eventMonth);
-        if (cardMonth && cardMonth !== activeEventMonth) {
+        const cardYear = Number(activeCard.dataset.eventYear);
+        if (cardYear && cardYear !== activeEventYear) {
+          activeEventYear = cardYear;
+          activeEventMonth = cardMonth || activeEventMonth;
+          renderEventFilters();
+          updateEventYearUi();
+        } else if (cardMonth && cardMonth !== activeEventMonth) {
           activeEventMonth = cardMonth;
           updateEventWheel();
         }
@@ -3171,6 +2526,7 @@
     updateVisitStatus();
     window.ChooI18n?.onChange(() => {
       renderEventFilters();
+      updateEventYearUi();
       if (activeEventMode === "upcoming") {
         renderUpcomingEvents(false);
       } else {
@@ -4481,4 +3837,961 @@
   if (typeof mq.addEventListener === "function") mq.addEventListener("change", onMQ);
   else if (typeof mq.addListener === "function") mq.addListener(onMQ);
   onMQ();
+})();
+
+/* ===== Advent calendar ===== */
+(() => {
+  const section = document.querySelector("[data-advent]");
+  const board = section?.querySelector("[data-advent-board]");
+  if (!section || !board) return;
+
+  const YEAR = 2026;
+  const SEASON_START = Date.UTC(YEAR, 10, 15); // 15 Nov: teaser with countdown
+  const SEASON_END = Date.UTC(YEAR + 1, 0, 7); // hide again after 6 Jan
+  const STORAGE_KEY = `choo-advent-${YEAR}-opened`;
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // One entry per December day. `offers` stays empty until the products are decided —
+  // the reveal shows a placeholder until then. Shape for later: { title: { de, en, zh }, note: { de, en, zh } }.
+  const DAYS = Array.from({ length: 24 }, (_, index) => {
+    const day = index + 1;
+    const time = Date.UTC(YEAR, 11, day);
+    const weekday = new Date(time).getUTCDay(); // 0 = Sunday
+    const kind = weekday === 0 ? "rest" : day === 24 ? "grand" : weekday === 6 ? "box" : "door";
+    const week = day <= 6 ? 1 : day <= 13 ? 2 : day <= 20 ? 3 : 4;
+    return { day, time, weekday, kind, week, offers: [] };
+  });
+
+  const tr = (key, params) => window.ChooI18n?.t(key, params) || key;
+  const lang = () => window.ChooI18n?.getLanguage?.() || "de";
+  const locale = () => ({ en: "en-GB", de: "de-AT", zh: "zh-Hans-CN" }[lang()] || "de-AT");
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[char]));
+  const formatDate = (time, options) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", ...options }).format(new Date(time));
+  const longDate = (time) => formatDate(time, { weekday: "long", day: "numeric", month: "long" });
+  const shortDate = (time) => formatDate(time, { day: "numeric", month: "long" });
+
+  function viennaToday() {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/Vienna", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date());
+    const get = (type) => Number(parts.find((part) => part.type === type)?.value);
+    return Date.UTC(get("year"), get("month") - 1, get("day"));
+  }
+
+  // Preview (all doors unlocked) only on local/preview hosts, so real offers can't be peeked at on the live site.
+  const params = new URLSearchParams(window.location.search);
+  const previewHost = /^(localhost|127\.0\.0\.1|\[::1\])$|\.pages\.dev$/.test(window.location.hostname);
+  const preview = previewHost && params.get("advent") === "preview";
+  const previewDay = Math.min(24, Math.max(1, Number(params.get("advent-day")) || 24));
+  const today = preview ? Date.UTC(YEAR, 11, previewDay) : viennaToday();
+
+  if (!preview && (today < SEASON_START || today >= SEASON_END)) return;
+  section.hidden = false;
+
+  // Overlay + toast must live outside the section: the section is transformed by the
+  // scroll-reveal animation, which would otherwise trap `position: fixed` children.
+  const toast = section.querySelector("[data-advent-toast]");
+  const reveal = section.querySelector("[data-advent-reveal]");
+  document.body.append(toast, reveal);
+  const card = reveal.querySelector("[data-advent-card]");
+  const canvas = reveal.querySelector("[data-advent-sparks]");
+
+  const readOpened = () => {
+    try {
+      const stored = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "[]");
+      return new Set(Array.isArray(stored) ? stored.map(Number) : []);
+    } catch (error) {
+      return new Set();
+    }
+  };
+  const opened = readOpened();
+  const rememberOpened = (day) => {
+    opened.add(day);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify([...opened]));
+    } catch (error) {
+      // Private mode or blocked storage: the door simply closes again on reload.
+    }
+  };
+
+  function dayState(entry) {
+    if (entry.kind === "rest") return "rest";
+    if (entry.time > today) return "locked";
+    if (entry.time === today) return opened.has(entry.day) ? "open" : "today";
+    return opened.has(entry.day) ? "open" : "past";
+  }
+
+  /* ---------- Rendering ---------- */
+
+  const giftIcon = `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h32v22H8zM5 13h38v7H5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 13v29M24 13c-3-6-11-8-11-3 0 3 6 3 11 3zm0 0c3-6 11-8 11-3 0 3-6 3-11 3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
+
+  const flakeIcon = `<svg viewBox="-12 -12 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><g transform="rotate(0)"><path d="M0 0V-10M0-3.6l-2.4-2.4M0-3.6l2.4-2.4M0-6.8l-1.7-1.7M0-6.8l1.7-1.7"/></g><g transform="rotate(60)"><path d="M0 0V-10M0-3.6l-2.4-2.4M0-3.6l2.4-2.4M0-6.8l-1.7-1.7M0-6.8l1.7-1.7"/></g><g transform="rotate(120)"><path d="M0 0V-10M0-3.6l-2.4-2.4M0-3.6l2.4-2.4M0-6.8l-1.7-1.7M0-6.8l1.7-1.7"/></g><g transform="rotate(180)"><path d="M0 0V-10M0-3.6l-2.4-2.4M0-3.6l2.4-2.4M0-6.8l-1.7-1.7M0-6.8l1.7-1.7"/></g><g transform="rotate(240)"><path d="M0 0V-10M0-3.6l-2.4-2.4M0-3.6l2.4-2.4M0-6.8l-1.7-1.7M0-6.8l1.7-1.7"/></g><g transform="rotate(300)"><path d="M0 0V-10M0-3.6l-2.4-2.4M0-3.6l2.4-2.4M0-6.8l-1.7-1.7M0-6.8l1.7-1.7"/></g></g><circle r="1.5" fill="currentColor"/></svg>`;
+  const bowIcon = `<svg viewBox="0 0 64 34" aria-hidden="true"><path d="M32 27C24 10 6 3 5 15c-1 9 13 12 27 12z" fill="currentColor"/><path d="M32 27C40 10 58 3 59 15c1 9-13 12-27 12z" fill="currentColor"/><path d="M32 27C26 16 15 11 12 15c-2 4 9 9 20 12zm0 0c6-11 17-16 20-12 2 4-9 9-20 12z" fill="#000" opacity=".16"/><path d="M29 28l-9 6M35 28l9 6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><ellipse cx="32" cy="27" rx="5" ry="4.5" fill="currentColor"/><ellipse cx="31" cy="25.6" rx="2" ry="1.4" fill="#fff" opacity=".35"/></svg>`;
+  // Sleeping panda on a lucky cloud (Sundays). Inline so it can breathe.
+  const sleeperIcon = `<svg class="advent-sleeper" viewBox="0 0 160 108" aria-hidden="true">
+    <g class="advent-sleeper__cloud" fill="#f1cf6b">
+      <circle cx="26" cy="96" r="9"/><circle cx="44" cy="92" r="13"/><circle cx="68" cy="95" r="11"/><circle cx="92" cy="91" r="14"/><circle cx="118" cy="95" r="11"/><circle cx="138" cy="97" r="8"/>
+      <rect x="22" y="96" width="120" height="10" rx="5"/>
+    </g>
+    <g class="advent-sleeper__body">
+      <ellipse cx="132" cy="84" rx="16" ry="11" fill="#1d1a1a"/>
+      <ellipse cx="96" cy="70" rx="50" ry="25" fill="#fffdf8"/>
+      <path d="M68 50c12-8 28-8 38-2-4 14-4 30 2 44H76c-6-12-9-28-8-42z" fill="#1d1a1a"/>
+      <circle cx="24" cy="44" r="10" fill="#1d1a1a"/><circle cx="66" cy="42" r="10" fill="#1d1a1a"/>
+      <ellipse cx="38" cy="90" rx="18" ry="8.5" fill="#1d1a1a"/><ellipse cx="62" cy="92" rx="15" ry="7.5" fill="#1d1a1a"/>
+      <circle cx="45" cy="66" r="27" fill="#fffdf8"/>
+      <ellipse cx="35" cy="67" rx="7.5" ry="10" transform="rotate(35 35 67)" fill="#1d1a1a"/>
+      <ellipse cx="55" cy="67" rx="7.5" ry="10" transform="rotate(-35 55 67)" fill="#1d1a1a"/>
+      <path d="M30.5 68.5q4.5 3.6 9 0M50.5 68.5q4.5 3.6 9 0" fill="none" stroke="#fffdf8" stroke-width="1.8" stroke-linecap="round"/>
+      <ellipse cx="45" cy="77" rx="4" ry="2.8" fill="#1d1a1a"/>
+      <ellipse cx="26" cy="77" rx="5" ry="3" fill="#f2a3a0" opacity=".6"/><ellipse cx="64" cy="77" rx="5" ry="3" fill="#f2a3a0" opacity=".6"/>
+      <path d="M20 52c4-20 30-28 50-16 8 5 14 14 16 26-6-6-12-9-18-10-14-6-32-6-48 0z" fill="#c8372b"/>
+      <path d="M19 53c16-9 36-10 52-3" fill="none" stroke="#fffdf8" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="87" cy="64" r="5.5" fill="#fffdf8"/>
+    </g>
+    <g class="advent-sleeper__z" fill="#f1cf6b" font-family="Fraunces, Georgia, serif" font-style="italic">
+      <text x="76" y="30" font-size="12">z</text><text x="88" y="20" font-size="15">z</text><text x="102" y="9" font-size="18">z</text>
+    </g>
+  </svg>`;
+
+  function tileInner(entry) {
+    const plate = `<span class="advent-tile__plate"><i class="advent-seal advent-seal--l"></i><i class="advent-seal advent-seal--r"></i><b>${entry.day}</b></span>`;
+    if (entry.kind === "rest") {
+      return `
+        <span class="advent-rest" aria-hidden="true">
+          ${sleeperIcon}
+          <span class="advent-rest__label"><span class="cn">休</span> ${escapeHtml(tr("advent.restDay"))}</span>
+        </span>
+        <span class="advent-tile__plate advent-tile__plate--rest"><b>${entry.day}</b></span>`;
+    }
+    if (entry.kind === "door") {
+      // A red envelope (红包): flap folds up, a card slides out.
+      return `
+        <span class="advent-env" aria-hidden="true">
+          <span class="advent-env__back"></span>
+          <span class="advent-env__letter"><b>${entry.day}</b><small>${escapeHtml(tr("advent.decorStart"))}</small>${giftIcon}</span>
+          <span class="advent-env__front"><i class="advent-env__flake">${flakeIcon}</i></span>
+          <span class="advent-env__flap"></span>
+        </span>
+        ${plate}`;
+    }
+    const panda = entry.kind === "grand"
+      ? `<img class="advent-box__panda" src="assets/advent/panda-santa.svg" alt="" width="200" height="150" loading="lazy" decoding="async" />`
+      : "";
+    return `
+      <span class="advent-tile__inside" aria-hidden="true"><span class="advent-tile__glow"></span></span>
+      <span class="advent-box" aria-hidden="true">
+        <span class="advent-box__rays"></span>
+        ${panda}
+        <span class="advent-box__tissue"></span>
+        <span class="advent-box__body"><i class="advent-box__ribbon advent-box__ribbon--v"></i></span>
+        <span class="advent-box__lid">
+          <i class="advent-box__ribbon advent-box__ribbon--lid"></i>
+          <span class="advent-box__bow">${bowIcon}</span>
+        </span>
+      </span>
+      ${plate}
+      ${entry.kind === "box" ? `<span class="advent-tile__badge advent-tile__badge--double">2×</span>` : ""}`;
+  }
+
+  function tileLabel(entry, state) {
+    const date = shortDate(entry.time);
+    if (state === "rest") return tr("advent.ariaRest", { date: longDate(entry.time) });
+    if (state === "locked") return tr("advent.ariaLocked", { day: entry.day, date });
+    if (state === "today") return tr("advent.ariaToday", { day: entry.day });
+    if (state === "open") return tr("advent.ariaOpened", { day: entry.day });
+    return tr("advent.ariaPast", { day: entry.day });
+  }
+
+  function tileHtml(entry) {
+    const state = dayState(entry);
+    const isOpen = state === "open" ? " is-open" : "";
+    const theme = entry.kind === "rest" ? "" : tr(`advent.week${entry.week}`);
+    return `
+      <button class="advent-tile advent-tile--${entry.kind}${isOpen}" type="button"
+        data-advent-day="${entry.day}" data-state="${state}" title="${escapeHtml(theme)}"
+        aria-label="${escapeHtml(tileLabel(entry, state))}">
+        ${tileInner(entry)}
+        ${state === "today" ? `<span class="advent-tile__badge advent-tile__badge--today">${escapeHtml(tr("advent.today"))}</span>` : ""}
+      </button>`;
+  }
+
+  function render() {
+    board.innerHTML = DAYS.map(tileHtml).join("");
+    updateCountdown();
+  }
+
+  function updateCountdown() {
+    const node = section.querySelector("[data-advent-countdown]");
+    if (!node) return;
+    const first = DAYS[0].time;
+    const last = DAYS[DAYS.length - 1].time;
+    let text;
+    if (today < first) {
+      const days = Math.round((first - today) / DAY_MS);
+      text = days === 1 ? tr("advent.countdownTomorrow") : tr("advent.countdownDays", { days });
+    } else if (today > last) {
+      text = tr("advent.countdownDone");
+    } else {
+      const entry = DAYS.find((item) => item.time === today);
+      text = entry?.kind === "rest" ? tr("advent.countdownRest") : tr("advent.countdownToday", { day: entry?.day });
+    }
+    node.innerHTML = `${preview ? `<span class="advent__preview">${escapeHtml(tr("advent.preview"))}</span>` : ""}${escapeHtml(text)}`;
+  }
+
+  /* ---------- Toast ---------- */
+
+  let toastTimer = 0;
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2800);
+  }
+
+  function wiggle(tile) {
+    tile.classList.remove("is-denied");
+    void tile.offsetWidth; // restart the keyframes
+    tile.classList.add("is-denied");
+  }
+
+  /* ---------- Sparks (canvas particle burst) ---------- */
+
+  const SPARK_COLORS = ["#d4a72c", "#f1cf6b", "#e8b84a", "#d2502b", "#b7322a", "#fff4d6"];
+  let sparkFrame = 0;
+
+  function burst(originX, originY, amount) {
+    if (reduceMotion.matches || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth * ratio;
+    canvas.height = window.innerHeight * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    const particles = Array.from({ length: amount }, () => {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 4 + Math.random() * 9;
+      const shape = Math.random();
+      return {
+        x: originX,
+        y: originY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 4,
+        size: 3 + Math.random() * 5,
+        rotation: Math.random() * Math.PI,
+        spin: (Math.random() - 0.5) * 0.3,
+        shape: shape < 0.35 ? "petal" : shape < 0.6 ? "dot" : shape < 0.8 ? "star" : "flake",
+        color: SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)],
+        life: 1,
+        decay: 0.008 + Math.random() * 0.01
+      };
+    });
+
+    window.cancelAnimationFrame(sparkFrame);
+    const step = () => {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      let alive = 0;
+      particles.forEach((p) => {
+        if (p.life <= 0) return;
+        alive += 1;
+        p.vx *= 0.985;
+        p.vy = p.vy * 0.985 + 0.22;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.spin;
+        p.life -= p.decay;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.4));
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.fillStyle = p.color;
+        if (p.shape === "flake") {
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          for (let i = 0; i < 3; i += 1) {
+            const a = (i / 3) * Math.PI;
+            ctx.moveTo(Math.cos(a) * p.size * 1.3, Math.sin(a) * p.size * 1.3);
+            ctx.lineTo(-Math.cos(a) * p.size * 1.3, -Math.sin(a) * p.size * 1.3);
+          }
+          ctx.stroke();
+          ctx.restore();
+          return;
+        }
+        ctx.beginPath();
+        if (p.shape === "petal") {
+          ctx.ellipse(0, 0, p.size * 1.1, p.size * 0.55, 0, 0, Math.PI * 2);
+        } else if (p.shape === "dot") {
+          ctx.arc(0, 0, p.size * 0.5, 0, Math.PI * 2);
+        } else {
+          for (let i = 0; i < 8; i += 1) {
+            const radius = i % 2 ? p.size * 0.35 : p.size;
+            const a = (i / 8) * Math.PI * 2;
+            ctx.lineTo(Math.cos(a) * radius, Math.sin(a) * radius);
+          }
+          ctx.closePath();
+        }
+        ctx.fill();
+        ctx.restore();
+      });
+      if (alive) sparkFrame = window.requestAnimationFrame(step);
+      else ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    };
+    sparkFrame = window.requestAnimationFrame(step);
+  }
+
+  /* ---------- Reveal dialog ---------- */
+
+  let activeTile = null;
+
+  function fillReveal(entry) {
+    const isToday = entry.time === today;
+    const expired = entry.time < today;
+    reveal.dataset.kind = entry.kind;
+    reveal.querySelector("[data-advent-reveal-day]").textContent = String(entry.day);
+    reveal.querySelector("[data-advent-reveal-weekday]").textContent = formatDate(entry.time, { weekday: "long" });
+    reveal.querySelector("[data-advent-reveal-month]").textContent = formatDate(entry.time, { month: "long", year: "numeric" });
+    const themeParts = [tr("advent.week", { n: entry.week }), tr(`advent.week${entry.week}`)];
+    if (entry.kind === "box") themeParts.push(tr("advent.double"));
+    reveal.querySelector("[data-advent-reveal-theme]").textContent = themeParts.join(" · ");
+    reveal.querySelector("[data-advent-reveal-title]").textContent = tr("advent.revealTitle", { day: entry.day });
+
+    const stage = reveal.querySelector("[data-advent-reveal-stage]");
+    if (entry.offers.length) {
+      stage.innerHTML = `<ul class="advent-offers">${entry.offers.map((offer) => `
+        <li class="advent-offer">
+          <strong>${escapeHtml(offer.title?.[lang()] || offer.title?.de || "")}</strong>
+          ${offer.note ? `<span>${escapeHtml(offer.note?.[lang()] || offer.note?.de || "")}</span>` : ""}
+        </li>`).join("")}</ul>`;
+    } else {
+      stage.innerHTML = `
+        <div class="advent-mystery">
+          <img class="advent-mystery__panda" src="assets/advent/panda-gift.svg" alt="" width="200" height="210" />
+          <span class="advent-mystery__bubble">${entry.kind === "box" ? "2×?" : "?"}</span>
+        </div>
+        <p class="advent-mystery__text"><strong>${escapeHtml(tr("advent.placeholder"))}</strong><span>${escapeHtml(tr("advent.placeholderSub"))}</span></p>`;
+    }
+
+    const valid = reveal.querySelector("[data-advent-reveal-valid]");
+    valid.classList.toggle("is-expired", expired);
+    valid.textContent = expired
+      ? tr("advent.expired")
+      : isToday
+        ? tr("advent.validToday", { date: longDate(entry.time) })
+        : tr("advent.validOn", { date: longDate(entry.time) });
+  }
+
+  function tileTransform(tile) {
+    const from = tile.getBoundingClientRect();
+    const to = card.getBoundingClientRect();
+    const scale = Math.max(0.15, Math.min(from.width / to.width, from.height / to.height));
+    const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+    const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+    return `translate(${dx}px, ${dy}px) scale(${scale})`;
+  }
+
+  function openReveal(entry, tile) {
+    activeTile = tile;
+    fillReveal(entry);
+    reveal.hidden = false;
+    document.body.classList.add("advent-open");
+    requestAnimationFrame(() => reveal.classList.add("is-visible"));
+
+    if (!reduceMotion.matches && card.animate) {
+      const rect = card.getBoundingClientRect(); // final position, measured before the fly-in transform
+      card.animate([
+        { transform: tileTransform(tile), opacity: 0.4, borderRadius: "18px" },
+        { transform: "none", opacity: 1, borderRadius: "22px" }
+      ], { duration: 640, easing: "cubic-bezier(.18, 1.25, .4, 1)" });
+      window.setTimeout(() => {
+        burst(rect.left + rect.width / 2, rect.top + rect.height * 0.32, entry.kind === "grand" ? 180 : entry.kind === "box" ? 110 : 70);
+      }, 260);
+    }
+    reveal.querySelector(".advent-reveal__close")?.focus({ preventScroll: true });
+  }
+
+  function closeReveal() {
+    if (reveal.hidden) return;
+    const tile = activeTile;
+    const finish = () => {
+      reveal.hidden = true;
+      reveal.classList.remove("is-visible");
+      document.body.classList.remove("advent-open");
+      tile?.focus({ preventScroll: true });
+    };
+    reveal.classList.remove("is-visible");
+    if (!reduceMotion.matches && card.animate && tile) {
+      const animation = card.animate([
+        { transform: "none", opacity: 1 },
+        { transform: tileTransform(tile), opacity: 0 }
+      ], { duration: 380, easing: "cubic-bezier(.5, 0, .75, 0)", fill: "forwards" });
+      animation.onfinish = () => {
+        animation.cancel();
+        finish();
+      };
+    } else {
+      finish();
+    }
+    activeTile = null;
+  }
+
+  /* ---------- Opening sequence ---------- */
+
+  const OPEN_DURATION = { door: 820, box: 1050, grand: 1350 };
+  let busy = false;
+
+  function openTile(tile, entry) {
+    const state = tile.dataset.state;
+    if (state === "open") {
+      openReveal(entry, tile);
+      return;
+    }
+    if (busy) return;
+    busy = true;
+    const delay = reduceMotion.matches ? 0 : OPEN_DURATION[entry.kind];
+    tile.classList.add("is-opening");
+    window.setTimeout(() => {
+      tile.classList.remove("is-opening");
+      tile.classList.add("is-open");
+      tile.dataset.state = "open";
+      tile.setAttribute("aria-label", tileLabel(entry, "open"));
+      tile.querySelector(".advent-tile__badge--today")?.remove();
+      rememberOpened(entry.day);
+      openReveal(entry, tile);
+      busy = false;
+    }, delay);
+  }
+
+  board.addEventListener("click", (event) => {
+    const tile = event.target.closest("[data-advent-day]");
+    if (!tile) return;
+    const entry = DAYS[Number(tile.dataset.adventDay) - 1];
+    const state = tile.dataset.state;
+    if (state === "rest") {
+      wiggle(tile);
+      showToast(tr("advent.restToast"));
+      return;
+    }
+    if (state === "locked") {
+      wiggle(tile);
+      const days = Math.round((entry.time - today) / DAY_MS);
+      const extra = days === 1 ? tr("advent.lockedTomorrow") : tr("advent.lockedDays", { days });
+      showToast(`${tr("advent.locked", { day: entry.day, date: shortDate(entry.time) })} ${extra}`);
+      return;
+    }
+    openTile(tile, entry);
+  });
+
+  reveal.addEventListener("click", (event) => {
+    if (event.target.closest("[data-advent-close]")) closeReveal();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (reveal.hidden) return;
+    if (event.key === "Escape") {
+      closeReveal();
+      return;
+    }
+    if (event.key === "Tab") {
+      // Keep focus inside the dialog.
+      const focusable = [...card.querySelectorAll("a[href], button:not([disabled])")];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  /* ---------- Gentle snowfall on the card ---------- */
+
+  function setupSnow() {
+    const snow = section.querySelector("[data-advent-snow]");
+    if (!snow?.getContext || reduceMotion.matches) return;
+    const ctx = snow.getContext("2d");
+
+    // Pre-rendered soft flake: bright core fading to transparent, so flakes look like real snow, not dots.
+    const sprite = document.createElement("canvas");
+    sprite.width = sprite.height = 32;
+    const sctx = sprite.getContext("2d");
+    const gradient = sctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+    gradient.addColorStop(0, "rgba(255,255,255,1)");
+    gradient.addColorStop(0.35, "rgba(255,255,255,0.85)");
+    gradient.addColorStop(1, "rgba(255,255,255,0)");
+    sctx.fillStyle = gradient;
+    sctx.fillRect(0, 0, 32, 32);
+
+    let flakes = [];
+    let frame = 0;
+    let running = false;
+    let width = 0;
+    let height = 0;
+    let last = 0;
+
+    const makeFlake = (anywhere) => {
+      const depth = Math.random() ** 1.6; // most flakes far away, a few close
+      return {
+        x: Math.random() * width,
+        y: anywhere ? Math.random() * height : -10 - Math.random() * 40,
+        depth,
+        size: 2 + depth * 7 + (depth > 0.9 ? 3 : 0),
+        speed: 18 + depth * 55, // px per second
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: 0.6 + Math.random() * 1.2,
+        alpha: 0.35 + depth * 0.6
+      };
+    };
+
+    const resize = () => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = snow.clientWidth;
+      height = snow.clientHeight;
+      snow.width = width * ratio;
+      snow.height = height * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const count = Math.min(240, Math.round((width * height) / 3600));
+      flakes = Array.from({ length: count }, () => makeFlake(true));
+    };
+
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - (last || now)) / 1000);
+      last = now;
+      const t = now / 1000;
+      const wind = Math.sin(t * 0.23) * 14 + Math.sin(t * 0.71) * 6; // slow gusts
+      ctx.clearRect(0, 0, width, height);
+      flakes.forEach((flake, index) => {
+        flake.sway += flake.swaySpeed * dt;
+        flake.y += flake.speed * dt;
+        flake.x += (wind * (0.4 + flake.depth) + Math.sin(flake.sway) * 10 * (0.3 + flake.depth)) * dt;
+        if (flake.y > height + 10) flakes[index] = makeFlake(false);
+        if (flake.x > width + 10) flake.x = -10;
+        if (flake.x < -10) flake.x = width + 10;
+        ctx.globalAlpha = flake.alpha;
+        ctx.drawImage(sprite, flake.x - flake.size / 2, flake.y - flake.size / 2, flake.size, flake.size);
+      });
+      ctx.globalAlpha = 1;
+      if (running) frame = window.requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (running) return;
+      running = true;
+      last = 0;
+      frame = window.requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      running = false;
+      window.cancelAnimationFrame(frame);
+    };
+
+    resize();
+    window.addEventListener("resize", resize);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop())).observe(snow);
+    } else {
+      start();
+    }
+  }
+
+  /* ---------- Panda follows the cursor with its eyes ---------- */
+
+  function setupPandaEyes() {
+    const panda = section.querySelector("[data-advent-panda]");
+    const pupils = panda ? [...panda.querySelectorAll("[data-pupil]")] : [];
+    if (!pupils.length) return;
+    const MAX = 3.4; // how far a pupil may travel inside the eye (SVG units)
+    const VIEW_WIDTH = 200;
+    let target = { x: 0, y: 0 };
+    let current = { x: 0, y: 0 };
+    let pointer = null;
+    let idleTimer = 0;
+    let frame = 0;
+    let visible = false;
+
+    const aim = () => {
+      if (!pointer) {
+        target = { x: 0, y: 0 };
+        return;
+      }
+      const rect = panda.getBoundingClientRect();
+      const scale = rect.width / VIEW_WIDTH;
+      // Aim from the point between both eyes so they move together.
+      const cx = rect.left + 100 * scale;
+      const cy = rect.top + 94 * scale;
+      const dx = pointer.x - cx;
+      const dy = pointer.y - cy;
+      const distance = Math.hypot(dx, dy) || 1;
+      const strength = Math.min(1, distance / 140);
+      target = { x: (dx / distance) * MAX * strength, y: (dy / distance) * MAX * strength };
+    };
+
+    const loop = () => {
+      aim();
+      current.x += (target.x - current.x) * 0.18;
+      current.y += (target.y - current.y) * 0.18;
+      const transform = `translate(${current.x.toFixed(2)} ${current.y.toFixed(2)})`;
+      pupils.forEach((pupil) => pupil.setAttribute("transform", transform));
+      if (visible) frame = window.requestAnimationFrame(loop);
+    };
+
+    const track = (event) => {
+      pointer = { x: event.clientX, y: event.clientY };
+      window.clearTimeout(idleTimer);
+      // After a while without movement the panda looks back at you.
+      idleTimer = window.setTimeout(() => { pointer = null; }, 4000);
+    };
+    window.addEventListener("pointermove", track, { passive: true });
+    window.addEventListener("pointerdown", track, { passive: true });
+
+    const start = () => {
+      if (visible) return;
+      visible = true;
+      frame = window.requestAnimationFrame(loop);
+    };
+    const stop = () => {
+      visible = false;
+      window.cancelAnimationFrame(frame);
+    };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop())).observe(panda);
+    } else {
+      start();
+    }
+  }
+
+  /* ---------- Golden Christmas tree (generated once, deterministic) ---------- */
+
+  function treeSvg() {
+    let seed = 20261224;
+    const rand = () => {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const f = (n) => n.toFixed(1);
+    const cx = 80;
+    const tiers = [];
+    const TIER_COUNT = 6;
+    for (let k = 0; k < TIER_COUNT; k += 1) {
+      const apex = 22 + k * 21;
+      const base = 58 + k * 24;
+      const half = 20 + k * 11.5;
+      tiers.push({ apex, base, half });
+    }
+
+    const tierPath = ({ apex, base, half }) => {
+      const tips = Math.round(half / 4.2) * 2;
+      let d = `M${cx} ${apex} Q${f(cx - half * 0.32)} ${f(apex + (base - apex) * 0.55)} ${f(cx - half)} ${f(base)}`;
+      for (let i = 1; i <= tips; i += 1) {
+        const x = cx - half + (2 * half * i) / tips;
+        const sag = 3 * (1 - ((x - cx) / half) ** 2);
+        const y = base + sag + (i % 2 ? 6 + rand() * 4 : rand() * 1.5);
+        d += ` L${f(x)} ${f(y)}`;
+      }
+      d += ` Q${f(cx + half * 0.32)} ${f(apex + (base - apex) * 0.55)} ${cx} ${apex}Z`;
+      return d;
+    };
+
+    let foliage = "";
+    let needles = "";
+    let snow = "";
+    // draw bottom tiers first so upper tiers overlap them
+    [...tiers].reverse().forEach((tier) => {
+      const d = tierPath(tier);
+      foliage += `<path d="${d}" fill="url(#atFoliage)"/><path d="${d}" fill="url(#atShade)"/><path d="${d}" fill="none" stroke="#7a520c" stroke-width=".7" stroke-opacity=".55" stroke-linejoin="round"/>`;
+      const count = 10 + Math.round(tier.half / 2);
+      for (let i = 0; i < count; i += 1) {
+        const v = 0.45 + rand() * 0.5; // vertical position inside the tier
+        const y = tier.apex + (tier.base - tier.apex) * v;
+        const span = tier.half * v * 0.9;
+        const x = cx - span + rand() * span * 2;
+        const dir = x < cx ? -1 : 1;
+        const len = 4 + rand() * 5;
+        needles += `<path d="M${f(x)} ${f(y)} l${f(dir * len * 0.7)} ${f(len)}" />`;
+      }
+      // snow resting on the upper surface, light comes from the left
+      const blobs = 2 + Math.round(tier.half / 14);
+      for (let i = 0; i < blobs; i += 1) {
+        const t = 0.15 + rand() * 0.6;
+        const x = cx - tier.half * 0.85 + tier.half * 1.5 * t;
+        const y = tier.apex + (tier.base - tier.apex) * (0.42 + Math.abs(x - cx) / tier.half * 0.35);
+        snow += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(3 + rand() * 4)}" ry="${f(1.3 + rand() * 1.2)}"/>`;
+      }
+    });
+
+    // String of fairy lights: one sagging arc per tier
+    let wires = "";
+    let lights = "";
+    tiers.slice(1).forEach((tier, index) => {
+      const y0 = tier.apex + (tier.base - tier.apex) * 0.52;
+      const span = tier.half * 0.86;
+      const x1 = cx - span;
+      const x2 = cx + span;
+      const yl = y0 - 4 + (index % 2 ? 4 : 0);
+      const yr = y0 + (index % 2 ? -4 : 4);
+      const cy = Math.max(yl, yr) + 9;
+      wires += `<path d="M${f(x1)} ${f(yl)} Q${cx} ${f(cy)} ${f(x2)} ${f(yr)}"/>`;
+      const bulbs = Math.round(span / 7);
+      for (let i = 1; i < bulbs; i += 1) {
+        const t = i / bulbs;
+        const x = (1 - t) ** 2 * x1 + 2 * (1 - t) * t * cx + t * t * x2;
+        const y = (1 - t) ** 2 * yl + 2 * (1 - t) * t * cy + t * t * yr;
+        const delay = (-rand() * 3).toFixed(2);
+        lights += `<g class="advent-tree__light" style="animation-delay:${delay}s"><circle cx="${f(x)}" cy="${f(y)}" r="5" fill="url(#atGlow)"/><circle cx="${f(x)}" cy="${f(y)}" r="1.5" fill="#fff6d0"/></g>`;
+      }
+    });
+
+    // Ornaments hanging from branch tips: red glass baubles and tiny lanterns
+    const spots = [[52, 86, "b"], [104, 104, "b"], [66, 128, "l"], [118, 150, "b"], [40, 152, "b"], [88, 160, "l"], [58, 178, "b"], [110, 182, "b"], [30, 182, "l"], [130, 176, "l"]];
+    const ornaments = spots.map(([x, y, kind]) => kind === "b"
+      ? `<g class="advent-tree__bauble"><path d="M${x} ${y - 8}v3" stroke="#e3b445" stroke-width=".8"/><rect x="${x - 1.6}" y="${y - 5.5}" width="3.2" height="2" rx=".5" fill="#e3b445"/><circle cx="${x}" cy="${y}" r="4.3" fill="url(#atBauble)"/><ellipse cx="${x - 1.5}" cy="${y - 1.6}" rx="1.3" ry=".8" fill="#fff" opacity=".8"/></g>`
+      : `<g class="advent-tree__lantern"><path d="M${x} ${y - 9}v3" stroke="#e3b445" stroke-width=".8"/><rect x="${x - 2.6}" y="${y - 6.5}" width="5.2" height="1.6" rx=".4" fill="#e3b445"/><ellipse cx="${x}" cy="${y - 1}" rx="4" ry="4.8" fill="#c8372b"/><path d="M${x - 2} ${y - 5}q-1.5 4 0 8M${x + 2} ${y - 5}q1.5 4 0 8" stroke="#8a2219" stroke-width=".5" fill="none"/><rect x="${x - 2.6}" y="${y + 3.4}" width="5.2" height="1.6" rx=".4" fill="#e3b445"/><path d="M${x} ${y + 5}v4" stroke="#e3b445" stroke-width=".9" stroke-linecap="round"/></g>`).join("");
+
+    const rays = Array.from({ length: 12 }, (_, i) => `<path d="M80 16L${f(80 + Math.cos((i / 12) * Math.PI * 2) * 22)} ${f(16 + Math.sin((i / 12) * Math.PI * 2) * 22)}"/>`).join("");
+
+    return `<svg viewBox="0 0 160 228" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="atFoliage" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#f6dc8a"/><stop offset=".35" stop-color="#e3b445"/><stop offset=".7" stop-color="#b9861d"/><stop offset="1" stop-color="#7a520c"/>
+        </linearGradient>
+        <linearGradient id="atShade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset=".45" stop-color="#5e3a06" stop-opacity="0"/><stop offset="1" stop-color="#5e3a06" stop-opacity=".45"/>
+        </linearGradient>
+        <radialGradient id="atGlow"><stop offset="0" stop-color="#fff2b8" stop-opacity=".95"/><stop offset=".4" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="atBauble" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ff7a62"/><stop offset=".5" stop-color="#c8372b"/><stop offset="1" stop-color="#6e1e16"/></radialGradient>
+        <radialGradient id="atCoin" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff4c9"/><stop offset=".45" stop-color="#e3b445"/><stop offset="1" stop-color="#9a6d12"/></radialGradient>
+        <linearGradient id="atPot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9483a"/><stop offset=".6" stop-color="#b8352a"/><stop offset="1" stop-color="#7a2219"/></linearGradient>
+      </defs>
+      <ellipse cx="80" cy="224" rx="44" ry="4" fill="#5e1913" opacity=".18"/>
+      <rect x="73" y="190" width="14" height="14" fill="#5e3a1a"/>
+      <path d="M50 202h60l-6 22H56z" fill="url(#atPot)"/>
+      <rect x="47" y="198" width="66" height="7" rx="2" fill="#e3b445"/>
+      <text x="80" y="219.5" text-anchor="middle" font-size="11" font-family="Noto Serif SC, serif" fill="#f1cf6b">福</text>
+      ${foliage}
+      <g stroke="#8a5e0f" stroke-width=".8" stroke-linecap="round" opacity=".55">${needles}</g>
+      <g fill="#fffdf8" opacity=".92">${snow}</g>
+      <g fill="none" stroke="#6e4a0a" stroke-width=".6" opacity=".7">${wires}</g>
+      ${lights}
+      ${ornaments}
+      <g class="advent-tree__rays" stroke="#f6dc8a" stroke-width="1.2" stroke-linecap="round" opacity=".55">${rays}</g>
+      <circle cx="80" cy="16" r="13" fill="url(#atGlow)"/>
+      <circle cx="80" cy="16" r="9" fill="url(#atCoin)" stroke="#9a6d12" stroke-width=".8"/>
+      <circle cx="80" cy="16" r="6.4" fill="none" stroke="#9a6d12" stroke-width=".6" opacity=".6"/>
+      <rect x="77" y="13" width="6" height="6" fill="#8e2a1f"/>
+    </svg>`;
+  }
+
+  function setupTree() {
+    const host = section.querySelector("[data-advent-tree]");
+    if (host) host.innerHTML = treeSvg();
+  }
+
+  /* ---------- Twinkling gold stars in the background ---------- */
+
+  function setupStars() {
+    const bg = section.querySelector(".advent__bg");
+    if (!bg) return;
+    const stars = Array.from({ length: 14 }, () => {
+      const size = 6 + Math.random() * 8;
+      return `<i class="advent-star" style="left:${(3 + Math.random() * 94).toFixed(1)}%;top:${(4 + Math.random() * 84).toFixed(1)}%;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;animation-delay:${(-Math.random() * 5).toFixed(2)}s;animation-duration:${(3 + Math.random() * 3).toFixed(2)}s"></i>`;
+    }).join("");
+    bg.insertAdjacentHTML("beforeend", stars);
+  }
+
+  /* ---------- A panda that wanders across the snow now and then ---------- */
+
+  // Side view, facing right. Legs move in a real four-beat walk (see CSS).
+  const walkerSvg = `<svg class="advent-walker__svg" viewBox="0 0 164 104" aria-hidden="true">
+    <defs>
+      <linearGradient id="awFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset=".7" stop-color="#f1ece3"/><stop offset="1" stop-color="#d9d1c4"/></linearGradient>
+      <linearGradient id="awBlack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3533"/><stop offset=".5" stop-color="#1d1a1a"/><stop offset="1" stop-color="#0f0d0d"/></linearGradient>
+      <linearGradient id="awScarf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a52a20"/><stop offset="1" stop-color="#d9483a"/></linearGradient>
+    </defs>
+    <g class="advent-walker__leg advent-walker__leg--rh"><path d="M40 50c-7 12-4 30-2 40 0 5 3 7 8 7h8c4 0 6-3 4-7-2-8 0-21 5-32 1-7-14-13-23-8z" fill="#0f0d0d"/></g>
+    <g class="advent-walker__leg advent-walker__leg--rf"><path d="M96 52c-2 14 0 28 1 38 0 5 3 7 7 7h8c4 0 5-3 3-7-3-8-3-22-2-36z" fill="#0f0d0d"/></g>
+    <g class="advent-walker__body">
+      <path class="advent-walker__scarf-tail" d="M106 38c-7 0-14 3-19 8l4 2c3-2 7-3 11-3l-2 9 5-1c1-5 3-10 5-14z" fill="url(#awScarf)"/>
+      <path d="M114 60c3-15-3-30-18-34-16-5-38-5-54 1-14 6-21 18-18 31 3 12 16 17 34 18 18 1 38 0 49-5 4-3 6-7 7-11z" fill="url(#awFur)"/>
+      <path d="M86 23c11-3 22 1 27 10 5 10 5 25 0 36l-17 5c0-12-2-24-5-34-1-6-3-12-5-17z" fill="url(#awBlack)"/>
+      <circle cx="23" cy="44" r="5" fill="#fffdf8"/>
+    </g>
+    <g class="advent-walker__leg advent-walker__leg--lh"><path d="M32 48c-8 12-5 31-3 42 0 5 3 7 8 7h9c4 0 6-3 4-7-2-8-1-22 5-33 2-8-14-15-23-9z" fill="url(#awBlack)"/></g>
+    <g class="advent-walker__leg advent-walker__leg--lf"><path d="M100 50c-2 14 0 29 1 40 0 5 3 7 7 7h9c4 0 5-3 3-7-3-8-4-24-2-38z" fill="url(#awBlack)"/></g>
+    <g class="advent-walker__head">
+      <circle cx="117" cy="17" r="8" fill="#0f0d0d"/>
+      <circle cx="134" cy="16" r="8.5" fill="url(#awBlack)"/>
+      <path d="M108 36c0-13 10-22 23-22 12 0 21 8 22 19 5 2 9 6 9 11 0 6-6 10-14 10-6 4-14 5-21 3-11-3-19-11-19-21z" fill="url(#awFur)"/>
+      <path d="M131 26c5-2 10 2 10 8s-3 11-7 11-6-4-6-9c0-4 1-8 3-10z" fill="url(#awBlack)" transform="rotate(-18 135 35)"/>
+      <circle cx="137" cy="32" r="1.9" fill="#0f0d0d"/>
+      <circle cx="137.7" cy="31.3" r=".8" fill="#fffdf8"/>
+      <ellipse cx="158.5" cy="42" rx="3.6" ry="2.8" fill="#1d1a1a"/>
+      <path d="M157 46c-2 3-6 4-9 3" fill="none" stroke="#2a2524" stroke-width="1.2" stroke-linecap="round"/>
+      <ellipse cx="139" cy="46" rx="4" ry="2.4" fill="#f2a3a0" opacity=".45"/>
+    </g>
+    <path d="M106 34c5-3 11-3 15 0l1 3c-1 4-1 8 1 12l-2 2c-6 1-11 0-15-3-2-4-2-9 0-14z" fill="url(#awScarf)"/>
+    <path d="M108 37c3-1 7-1 11 0M107 45c4 1 9 1 13 0" stroke="#f1cf6b" stroke-width="1" stroke-linecap="round" fill="none" opacity=".85"/>
+  </svg>`;
+
+  function setupWalker() {
+    const bg = section.querySelector(".advent__bg");
+    const prints = section.querySelector("[data-advent-prints]");
+    if (!bg || !prints || reduceMotion.matches) return;
+
+    const walker = document.createElement("button");
+    walker.type = "button";
+    walker.className = "advent-walker";
+    walker.tabIndex = -1;
+    walker.setAttribute("aria-hidden", "true");
+    walker.innerHTML = `<span class="advent-walker__bubble"></span>${walkerSvg}`;
+    bg.append(walker);
+    const bubble = walker.querySelector(".advent-walker__bubble");
+
+    let x = 0;
+    let dir = 1;
+    let speed = 48;
+    let state = "hidden";
+    let frame = 0;
+    let last = 0;
+    let lastPrint = 0;
+    let stopAt = null;
+    let timer = 0;
+    let visible = false;
+    let talkTimer = 0;
+
+    const schedule = (delay) => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(start, delay);
+    };
+
+    const say = (text, duration = 2200) => {
+      bubble.textContent = text;
+      walker.classList.add("is-talking");
+      window.clearTimeout(talkTimer);
+      talkTimer = window.setTimeout(() => walker.classList.remove("is-talking"), duration);
+    };
+
+    function start() {
+      if (!visible || document.hidden) {
+        schedule(5000);
+        return;
+      }
+      const width = bg.clientWidth;
+      dir = Math.random() < 0.5 ? 1 : -1;
+      x = dir === 1 ? -walker.offsetWidth - 10 : width + 10;
+      speed = 34 + Math.random() * 10;
+      stopAt = Math.random() < 0.65 ? width * (0.3 + Math.random() * 0.4) : null;
+      walker.classList.toggle("is-left", dir === -1);
+      walker.classList.remove("is-idle", "is-startled");
+      walker.classList.add("is-walking", "is-visible");
+      state = "walking";
+      last = 0;
+      lastPrint = x;
+      frame = window.requestAnimationFrame(step);
+    }
+
+    function step(now) {
+      const dt = Math.min(0.05, (now - (last || now)) / 1000);
+      last = now;
+      const width = bg.clientWidth;
+      if (state === "walking" || state === "running") {
+        x += dir * speed * dt;
+        if (Math.abs(x - lastPrint) > 18) {
+          lastPrint = x;
+          footprint();
+        }
+        const center = x + walker.offsetWidth / 2;
+        if (state === "walking" && stopAt !== null && (dir === 1 ? center >= stopAt : center <= stopAt)) {
+          stopAt = null;
+          pause();
+        }
+      }
+      walker.style.transform = `translateX(${x.toFixed(1)}px)`;
+      if (dir === 1 ? x > width + 20 : x < -walker.offsetWidth - 20) {
+        finish();
+        return;
+      }
+      frame = window.requestAnimationFrame(step);
+    }
+
+    function pause() {
+      state = "idle";
+      walker.classList.remove("is-walking");
+      walker.classList.add("is-idle");
+      say(tr("advent.walkerHello"), 2400);
+      window.setTimeout(() => {
+        if (state !== "idle") return;
+        walker.classList.remove("is-idle");
+        walker.classList.add("is-walking");
+        state = "walking";
+      }, 2800);
+    }
+
+    function finish() {
+      state = "hidden";
+      window.cancelAnimationFrame(frame);
+      walker.classList.remove("is-walking", "is-idle", "is-startled", "is-visible", "is-talking");
+      schedule(20000 + Math.random() * 25000);
+    }
+
+    function footprint() {
+      const print = document.createElement("i");
+      print.className = "advent-print";
+      print.style.left = `${(x + walker.offsetWidth * (dir === 1 ? 0.3 : 0.7)).toFixed(0)}px`;
+      footprint.flip = !footprint.flip;
+      if (footprint.flip) print.classList.add("advent-print--far");
+      print.addEventListener("animationend", () => print.remove(), { once: true });
+      prints.append(print);
+    }
+
+    walker.addEventListener("click", () => {
+      if (state === "hidden" || state === "running") return;
+      state = "running";
+      speed *= 3.4;
+      walker.classList.remove("is-idle");
+      walker.classList.add("is-walking", "is-startled");
+      say("!", 900);
+    });
+
+    // Expose a tiny hook so the preview can summon the panda right away.
+    section.adventWalk = () => {
+      if (state === "hidden") start();
+    };
+
+    if ("IntersectionObserver" in window) {
+      let first = true;
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && first) {
+          first = false;
+          schedule(preview ? 1500 : 6000 + Math.random() * 5000);
+        }
+      }).observe(bg);
+    } else {
+      visible = true;
+      schedule(8000);
+    }
+  }
+
+  render();
+  setupTree();
+  setupSnow();
+  setupStars();
+  setupPandaEyes();
+  setupWalker();
+  window.ChooI18n?.onChange(() => {
+    render();
+    if (!reveal.hidden && activeTile) {
+      const entry = DAYS[Number(activeTile.dataset.adventDay) - 1];
+      fillReveal(entry);
+      activeTile = board.querySelector(`[data-advent-day="${entry.day}"]`);
+    }
+  });
 })();
