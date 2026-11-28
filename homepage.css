@@ -5943,13 +5943,13 @@ body.menu-open .delivery-fab {
 .advent-tile[data-state="rest"] { cursor: help; }
 
 .advent-tile:is([data-state="past"], [data-state="today"]) {
-  --envelope-front: linear-gradient(145deg, #ff5739, #d52338 80%);
-  --envelope-flap: linear-gradient(145deg, #ff8050, #f03942 85%);
+  --envelope-front: linear-gradient(145deg, #ba4b4c, #913339 80%);
+  --envelope-flap: linear-gradient(145deg, #ce6960, #ac4247 85%);
 }
 .advent-tile:is([data-state="past"], [data-state="today"]) .advent-box {
-  --box: #ffe790;
-  --box-shade: #ffb63d;
-  --ribbon: #007b68;
+  --box: #dec499;
+  --box-shade: #b69565;
+  --ribbon: #385c50;
 }
 @media (prefers-reduced-motion: no-preference) {
   .advent-tile:is([data-state="past"], [data-state="today"]):not(.is-opening) {
