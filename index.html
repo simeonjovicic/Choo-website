@@ -326,7 +326,9 @@
         <p class="section-eyebrow"><span class="cn" aria-hidden="true">圣诞</span> · <span data-i18n="advent.eyebrow">Advent calendar 2026</span></p>
         <h2 id="advent-title" class="advent__title" data-i18n="advent.title">24 doors to Christmas.</h2>
         <p class="advent__text" data-i18n="advent.text">From 1 December open one red envelope a day — each offer is valid in store on its day only.</p>
-        <p class="advent__countdown" data-advent-countdown aria-live="polite"></p>
+        <div class="advent__status">
+          <p class="advent__countdown" data-advent-countdown aria-live="polite"></p>
+        </div>
       </header>
 
       <div class="advent__stage">
@@ -395,10 +397,12 @@
               <span data-advent-reveal-month>December</span>
             </span>
           </div>
-          <p class="advent-reveal__theme" data-advent-reveal-theme></p>
-          <h3 id="advent-reveal-title" class="advent-reveal__title" data-advent-reveal-title></h3>
-          <div class="advent-reveal__stage" data-advent-reveal-stage></div>
-          <p class="advent-reveal__valid" data-advent-reveal-valid></p>
+          <div class="advent-reveal__content">
+            <p class="advent-reveal__theme" data-advent-reveal-theme></p>
+            <h3 id="advent-reveal-title" class="advent-reveal__title" data-advent-reveal-title></h3>
+            <div class="advent-reveal__stage" data-advent-reveal-stage></div>
+            <p class="advent-reveal__valid" data-advent-reveal-valid></p>
+          </div>
           <div class="advent-reveal__actions">
             <a class="btn btn-dark" href="https://www.instagram.com/choo.asiamarket/" target="_blank" rel="noopener" data-i18n="advent.instagram">Choo on Instagram ↗</a>
             <button class="btn advent-reveal__secondary" type="button" data-advent-close data-i18n="advent.back">Back to the calendar</button>

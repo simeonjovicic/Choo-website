@@ -1263,6 +1263,21 @@
     });
 
     const footer = document.querySelector(".footer");
+    const advent = document.querySelector("[data-advent]");
+    if (advent && "IntersectionObserver" in window) {
+      const phone = window.matchMedia("(max-width: 640px), (max-width: 980px) and (max-height: 500px)");
+      let inCalendar = false;
+      const syncCalendar = () => {
+        const hide = inCalendar && phone.matches;
+        root.classList.toggle("delivery-fab--calendar-visible", hide);
+        if (hide) close();
+      };
+      phone.addEventListener("change", syncCalendar);
+      new IntersectionObserver(([entry]) => {
+        inCalendar = entry.isIntersecting;
+        syncCalendar();
+      }).observe(advent);
+    }
     if (footer && "IntersectionObserver" in window) {
       const footerObserver = new IntersectionObserver((entries) => {
         const footerVisible = entries.some((entry) => entry.isIntersecting);
@@ -4268,6 +4283,7 @@
     fillReveal(entry);
     reveal.hidden = false;
     card.scrollTop = 0;
+    card.querySelector(".advent-reveal__content").scrollTop = 0;
     reveal.classList.toggle("is-unwrapping", firstOpening);
     document.body.classList.add("advent-open");
     requestAnimationFrame(() => reveal.classList.add("is-visible"));
@@ -4434,6 +4450,7 @@
     let width = 0;
     let height = 0;
     let last = 0;
+    let minFrameTime = 0;
 
     const makeFlake = (anywhere) => {
       const depth = Math.random() ** 1.6; // most flakes far away, a few close
@@ -4450,17 +4467,26 @@
     };
 
     const resize = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
       width = snow.clientWidth;
       height = snow.clientHeight;
-      snow.width = width * ratio;
-      snow.height = height * ratio;
+      const compact = width <= 640;
+      const ratio = Math.min(window.devicePixelRatio || 1, compact ? 1.25 : 2);
+      const pixelsWide = Math.round(width * ratio);
+      const pixelsHigh = Math.round(height * ratio);
+      if (snow.width === pixelsWide && snow.height === pixelsHigh && flakes.length) return;
+      snow.width = pixelsWide;
+      snow.height = pixelsHigh;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const count = Math.min(240, Math.round((width * height) / 3600));
+      minFrameTime = compact ? 1000 / 30 - 1 : 0;
+      const count = Math.min(compact ? 48 : 240, Math.round((width * height) / 3600));
       flakes = Array.from({ length: count }, () => makeFlake(true));
     };
 
     const tick = (now) => {
+      if (last && now - last < minFrameTime) {
+        frame = window.requestAnimationFrame(tick);
+        return;
+      }
       const dt = Math.min(0.05, (now - (last || now)) / 1000);
       last = now;
       const t = now / 1000;
@@ -4492,7 +4518,8 @@
     };
 
     resize();
-    window.addEventListener("resize", resize);
+    if ("ResizeObserver" in window) new ResizeObserver(resize).observe(snow);
+    else window.addEventListener("resize", resize);
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop())).observe(snow);
     } else {
