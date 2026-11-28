@@ -110,6 +110,7 @@
       "advent.step3": "Show it at checkout",
       "advent.step3Sub": "Redeem the offer right away",
       "advent.rules": "Valid only on the day of the post · each offer once per person · while stocks last · closed on Sundays",
+      "advent.bag": "Every shopping day · Free Choo bag with a €10 purchase",
       "advent.countdownDays": "{days} days until the first door",
       "advent.countdownTomorrow": "The first door opens tomorrow!",
       "advent.countdownToday": "Today: door {day}",
@@ -308,6 +309,7 @@
       "advent.step3": "An der Kassa zeigen",
       "advent.step3Sub": "Angebot sofort einlösen",
       "advent.rules": "Nur am Tag des Posts gültig · jedes Angebot 1× pro Person · solange der Vorrat reicht · sonntags geschlossen",
+      "advent.bag": "An jedem Einkaufstag · Choo Sackerl gratis ab 10 € Einkauf",
       "advent.countdownDays": "Noch {days} Tage bis zum ersten Türchen",
       "advent.countdownTomorrow": "Morgen öffnet sich das erste Türchen!",
       "advent.countdownToday": "Heute: Türchen {day}",
@@ -506,6 +508,7 @@
       "advent.step3": "结账时出示",
       "advent.step3Sub": "当场兑换优惠",
       "advent.rules": "仅限发帖当天有效 · 每人每个优惠限用一次 · 售完即止 · 周日休息",
+      "advent.bag": "每个营业日 · 购物满 10 欧元即赠 Choo 购物袋",
       "advent.countdownDays": "距离第一扇门还有 {days} 天",
       "advent.countdownTomorrow": "明天开启第一扇门！",
       "advent.countdownToday": "今天：第 {day} 扇门",
@@ -3848,19 +3851,54 @@
   const YEAR = 2026;
   const SEASON_START = Date.UTC(YEAR, 10, 15); // 15 Nov: teaser with countdown
   const SEASON_END = Date.UTC(YEAR + 1, 0, 7); // hide again after 6 Jan
-  const STORAGE_KEY = `choo-advent-${YEAR}-opened`;
+  const STORAGE_KEY = `choo-advent-opened-${YEAR}`;
   const DAY_MS = 24 * 60 * 60 * 1000;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // One entry per December day. `offers` stays empty until the products are decided —
-  // the reveal shows a placeholder until then. Shape for later: { title: { de, en, zh }, note: { de, en, zh } }.
+  const copy = (de, en, zh) => ({ de, en, zh });
+  const free = copy("Gratis", "Free", "免费");
+  const threshold = (amount) => copy(`ab ${amount} € Einkauf`, `with a €${amount} purchase`, `购物满 ${amount} 欧元`);
+  const multi = (quantity) => copy(`${quantity}+1 gratis`, `Buy ${quantity}, get 1 free`, `买 ${quantity} 送 1`);
+  const offer = (title, benefit, note, photo) => ({ title, benefit, note, photo });
+  const OFFERS = {
+    1: [offer(copy("Lee Kum Kee Stäbchen", "Lee Kum Kee chopsticks", "李锦记筷子"), free, copy("ohne Mindesteinkauf", "no minimum purchase", "无最低消费"))],
+    2: [offer("Mogu Mogu", multi(1), null, "mogu-mogu")],
+    3: [offer("Hello Panda", free, threshold(19), "hello-panda")],
+    4: [offer(copy("Konjac Jelly · Mango & Pfirsich", "Konjac jelly · Mango & peach", "蒟蒻果冻 · 芒果和蜜桃"), multi(1), null, "konjac-mango")],
+    5: [
+      offer("Cokoc", "−50 %", copy("Alle Sorten · Pineapple, Green Grape, Peelable Mixed, 5D Halloween, 5D Easter, Coconut Latte", "All varieties · Pineapple, Green Grape, Peelable Mixed, 5D Halloween, 5D Easter, Coconut Latte", "全口味 · 菠萝、青提、混合剥皮、5D 万圣节、5D 复活节、椰子拿铁"), "cokoc-pineapple"),
+      offer("Pocky Choco Mint", free, threshold(29), "pocky-choco-mint")
+    ],
+    7: [offer("Na Cheese Cream", free, threshold(25), "na-cheese")],
+    8: [offer("Shin Ramyun", multi(2), copy("alle Sorten", "all varieties", "全口味"), "shin-ramyun")],
+    9: [offer("Bibigo K-Chicken Ramyun", multi(1), null, "bibigo-k-chicken")],
+    10: [offer(copy("Laoganma Chili-Öl", "Laoganma chilli oil", "老干妈辣椒油"), "−20 %", null, "laoganma")],
+    11: [offer("Bibigo K-BBQ Ramyun", free, threshold(15), "bibigo-k-bbq")],
+    12: [
+      offer("Yopokki", multi(1), null, "yopokki"),
+      offer(copy("Reispapier", "Rice paper", "米纸"), free, threshold(20), "rice-paper")
+    ],
+    14: [offer("JiaDuoBao", free, threshold(15), "jiaduobao")],
+    15: [offer(copy("Chinesische Cola", "Chinese cola", "中国可乐"), free, threshold(15))],
+    16: [offer(copy("Konjac Jelly · Traube & Litschi", "Konjac jelly · Grape & lychee", "蒟蒻果冻 · 葡萄和荔枝"), free, threshold(15), "konjac-grape")],
+    17: [offer(copy("ChaCha Sonnenblumenkerne", "ChaCha sunflower seeds", "洽洽瓜子"), free, threshold(15), "chacha")],
+    18: [offer(copy("Oishi Grape oder Melon", "Oishi Grape or Melon", "Oishi 葡萄或蜜瓜味"), free, threshold(15), "oishi-grape")],
+    19: [
+      offer("Mochi", multi(3), copy("alle Sorten", "all varieties", "全口味"), "mochi"),
+      offer(copy("Eis", "Ice cream", "冰淇淋"), "−10 %", "ShaoMei · Buono · Binggrae", "ice-cream")
+    ],
+    21: [offer(copy("Yamama Matcha-Pulver", "Yamama matcha powder", "Yamama 抹茶粉"), "−20 %", "40 g", "yamama-matcha")],
+    22: [offer(copy("Vegane Teigtaschen", "Vegan dumplings", "纯素饺子"), "−10 %", null, "vegan-dumplings")],
+    23: [offer(copy("Tiefkühl-Hot-Pot", "Frozen hot pot items", "冷冻火锅食材"), "−10 %", "Chiu Chow · Authentic · Meng Fu · Cheong Lee", "hot-pot")],
+    24: [offer("Bibigo Kimchi Ramyun", multi(1), null, "bibigo-kimchi")]
+  };
   const DAYS = Array.from({ length: 24 }, (_, index) => {
     const day = index + 1;
     const time = Date.UTC(YEAR, 11, day);
     const weekday = new Date(time).getUTCDay(); // 0 = Sunday
     const kind = weekday === 0 ? "rest" : day === 24 ? "grand" : weekday === 6 ? "box" : "door";
     const week = day <= 6 ? 1 : day <= 13 ? 2 : day <= 20 ? 3 : 4;
-    return { day, time, weekday, kind, week, offers: [] };
+    return { day, time, weekday, kind, week, offers: OFFERS[day] || [] };
   });
 
   const tr = (key, params) => window.ChooI18n?.t(key, params) || key;
@@ -3901,6 +3939,9 @@
 
   const readOpened = () => {
     try {
+      // Clear doors left by previews that used to share the live campaign's storage.
+      window.localStorage.removeItem(`choo-advent-${YEAR}-opened`);
+      if (preview) return new Set();
       const stored = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "[]");
       return new Set(Array.isArray(stored) ? stored.map(Number) : []);
     } catch (error) {
@@ -3910,6 +3951,7 @@
   const opened = readOpened();
   const rememberOpened = (day) => {
     opened.add(day);
+    if (preview) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify([...opened]));
     } catch (error) {
@@ -3926,38 +3968,53 @@
 
   /* ---------- Rendering ---------- */
 
-  const giftIcon = `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h32v22H8zM5 13h38v7H5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 13v29M24 13c-3-6-11-8-11-3 0 3 6 3 11 3zm0 0c3-6 11-8 11-3 0 3-6 3-11 3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
 
-  const flakeIcon = `<svg viewBox="-12 -12 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><g transform="rotate(0)"><path d="M0 0V-10M0-3.6l-2.4-2.4M0-3.6l2.4-2.4M0-6.8l-1.7-1.7M0-6.8l1.7-1.7"/></g><g transform="rotate(60)"><path d="M0 0V-10M0-3.6l-2.4-2.4M0-3.6l2.4-2.4M0-6.8l-1.7-1.7M0-6.8l1.7-1.7"/></g><g transform="rotate(120)"><path d="M0 0V-10M0-3.6l-2.4-2.4M0-3.6l2.4-2.4M0-6.8l-1.7-1.7M0-6.8l1.7-1.7"/></g><g transform="rotate(180)"><path d="M0 0V-10M0-3.6l-2.4-2.4M0-3.6l2.4-2.4M0-6.8l-1.7-1.7M0-6.8l1.7-1.7"/></g><g transform="rotate(240)"><path d="M0 0V-10M0-3.6l-2.4-2.4M0-3.6l2.4-2.4M0-6.8l-1.7-1.7M0-6.8l1.7-1.7"/></g><g transform="rotate(300)"><path d="M0 0V-10M0-3.6l-2.4-2.4M0-3.6l2.4-2.4M0-6.8l-1.7-1.7M0-6.8l1.7-1.7"/></g></g><circle r="1.5" fill="currentColor"/></svg>`;
   const bowIcon = `<svg viewBox="0 0 64 34" aria-hidden="true"><path d="M32 27C24 10 6 3 5 15c-1 9 13 12 27 12z" fill="currentColor"/><path d="M32 27C40 10 58 3 59 15c1 9-13 12-27 12z" fill="currentColor"/><path d="M32 27C26 16 15 11 12 15c-2 4 9 9 20 12zm0 0c6-11 17-16 20-12 2 4-9 9-20 12z" fill="#000" opacity=".16"/><path d="M29 28l-9 6M35 28l9 6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><ellipse cx="32" cy="27" rx="5" ry="4.5" fill="currentColor"/><ellipse cx="31" cy="25.6" rx="2" ry="1.4" fill="#fff" opacity=".35"/></svg>`;
-  // Sleeping panda on a lucky cloud (Sundays). Inline so it can breathe.
-  const sleeperIcon = `<svg class="advent-sleeper" viewBox="0 0 160 108" aria-hidden="true">
-    <g class="advent-sleeper__cloud" fill="#f1cf6b">
-      <circle cx="26" cy="96" r="9"/><circle cx="44" cy="92" r="13"/><circle cx="68" cy="95" r="11"/><circle cx="92" cy="91" r="14"/><circle cx="118" cy="95" r="11"/><circle cx="138" cy="97" r="8"/>
-      <rect x="22" y="96" width="120" height="10" rx="5"/>
+  // Paint the paws and resting head separately so the sleeping bear breathes through its flank.
+  const pandaPart = (name) => `<use href="assets/advent/pandas.svg?v=4#${name}"></use>`;
+  const sleeperIcon = `<svg class="advent-sleeper" viewBox="0 -12 181 125" aria-hidden="true" focusable="false">
+    <path fill="#f5d58f" d="M8 101c0-3 6-5 13-5 11-7 20-7 34-5 26-3 46-3 68-1 18-4 28-2 39 3 7 0 13 3 13 6 0 6-34 10-81 10-43 0-86-2-86-8z"/>
+    <ellipse cx="93" cy="100" rx="73" ry="5" fill="#9d6e39" opacity=".5"/>
+    <g class="advent-sleeper__body">${pandaPart("sleep-body")}</g>
+    ${pandaPart("sleep-limbs")}${pandaPart("sleep-head")}
+    <path class="advent-sleeper__lid" d="M27 67c2 3 5 3 9 1M61 69c4 4 8 3 13-1" fill="none" stroke="#d1c7b9" stroke-width="1.65" stroke-linecap="round"/>
+    <g class="advent-sleeper__eye">
+      <path fill="#d9c9ad" d="M26 67q5-7 11-1-5 8-11 1z"/>
+      <circle cx="32" cy="66.5" r="2.9" fill="#19191d"/><circle cx="33" cy="65.3" r="1" fill="#fff9eb"/>
     </g>
-    <g class="advent-sleeper__body">
-      <ellipse cx="132" cy="84" rx="16" ry="11" fill="#1d1a1a"/>
-      <ellipse cx="96" cy="70" rx="50" ry="25" fill="#fffdf8"/>
-      <path d="M68 50c12-8 28-8 38-2-4 14-4 30 2 44H76c-6-12-9-28-8-42z" fill="#1d1a1a"/>
-      <circle cx="24" cy="44" r="10" fill="#1d1a1a"/><circle cx="66" cy="42" r="10" fill="#1d1a1a"/>
-      <ellipse cx="38" cy="90" rx="18" ry="8.5" fill="#1d1a1a"/><ellipse cx="62" cy="92" rx="15" ry="7.5" fill="#1d1a1a"/>
-      <circle cx="45" cy="66" r="27" fill="#fffdf8"/>
-      <ellipse cx="35" cy="67" rx="7.5" ry="10" transform="rotate(35 35 67)" fill="#1d1a1a"/>
-      <ellipse cx="55" cy="67" rx="7.5" ry="10" transform="rotate(-35 55 67)" fill="#1d1a1a"/>
-      <path d="M30.5 68.5q4.5 3.6 9 0M50.5 68.5q4.5 3.6 9 0" fill="none" stroke="#fffdf8" stroke-width="1.8" stroke-linecap="round"/>
-      <ellipse cx="45" cy="77" rx="4" ry="2.8" fill="#1d1a1a"/>
-      <ellipse cx="26" cy="77" rx="5" ry="3" fill="#f2a3a0" opacity=".6"/><ellipse cx="64" cy="77" rx="5" ry="3" fill="#f2a3a0" opacity=".6"/>
-      <path d="M20 52c4-20 30-28 50-16 8 5 14 14 16 26-6-6-12-9-18-10-14-6-32-6-48 0z" fill="#c8372b"/>
-      <path d="M19 53c16-9 36-10 52-3" fill="none" stroke="#fffdf8" stroke-width="7" stroke-linecap="round"/>
-      <circle cx="87" cy="64" r="5.5" fill="#fffdf8"/>
+    <g class="advent-sleeper__eye">
+      <path fill="#d9c9ad" d="M60 69q6-9 15-2-7 9-15 2z"/>
+      <circle cx="68" cy="67.8" r="3.4" fill="#19191d"/><circle cx="69.2" cy="66.5" r="1.15" fill="#fff9eb"/>
     </g>
-    <g class="advent-sleeper__z" fill="#f1cf6b" font-family="Fraunces, Georgia, serif" font-style="italic">
-      <text x="76" y="30" font-size="12">z</text><text x="88" y="20" font-size="15">z</text><text x="102" y="9" font-size="18">z</text>
+    <g class="advent-sleeper__zzz" fill="#f4d390" font-family="Georgia, serif" font-style="italic">
+      <text x="104" y="12" font-size="13">z</text><text x="116" y="7" font-size="16">z</text><text x="131" y="3" font-size="19">z</text>
     </g>
   </svg>`;
 
-  function tileInner(entry) {
+  function envelopeLetter(entry, opened) {
+    const detail = opened ? offerText(entry.offers[0].title) : tr("advent.decorStart");
+    return `<b>${entry.day}</b><small>${escapeHtml(detail)}</small>`;
+  }
+
+  const openParcel = `<svg class="advent-box__opened" viewBox="0 0 100 132" preserveAspectRatio="none" aria-hidden="true">
+    <g transform="rotate(-16 44 50)">
+      <path fill="var(--box-shade)" d="M12 39l60-5 14 7-2 11-70 5z"/>
+      <path fill="var(--box)" d="M12 39l61-5 13 7-65 6z"/>
+      <path fill="var(--ribbon)" d="M37 37l10-1 12 7-10 1zM49 44l10-1-1 10-10 1z"/>
+      <path fill="none" stroke="var(--ribbon)" stroke-width="3" d="M45 37c-17-2-17-13-11-12 5 1 9 7 11 12zm0 0c1-8 6-15 10-13 5 4-3 11-10 13z"/>
+    </g>
+    <path fill="var(--box-shade)" d="M6 60l19-13 69 5-13 17z"/>
+    <path fill="#846249" d="M11 59l15-9 61 4-9 11z"/>
+    <path fill="#ac8969" d="M26 50l1 10 51 5 9-11z"/>
+    <path fill="#fbf0dd" d="M17 60c8-3 10-8 14-9 5-1 10 5 17 6l12 5-8 5z"/>
+    <path fill="#ddcbb1" d="M31 51c3 6 8 9 17 12l8 2-8-8z"/>
+    <path fill="var(--box)" d="M6 60l74 6v60l-70-7z"/>
+    <path fill="var(--box-shade)" d="M80 66l14-14-3 61-11 13z"/>
+    <path fill="var(--ribbon)" d="M37 62.5l13 1v59l-13-1.3z"/>
+    <path fill="none" stroke="#fff8e5" stroke-opacity=".8" stroke-width="1.2" d="M7 60l73 6 13-13"/>
+  </svg>`;
+
+  function tileInner(entry, opened) {
     const plate = `<span class="advent-tile__plate"><i class="advent-seal advent-seal--l"></i><i class="advent-seal advent-seal--r"></i><b>${entry.day}</b></span>`;
     if (entry.kind === "rest") {
       return `
@@ -3972,21 +4029,17 @@
       return `
         <span class="advent-env" aria-hidden="true">
           <span class="advent-env__back"></span>
-          <span class="advent-env__letter"><b>${entry.day}</b><small>${escapeHtml(tr("advent.decorStart"))}</small>${giftIcon}</span>
-          <span class="advent-env__front"><i class="advent-env__flake">${flakeIcon}</i></span>
+          <span class="advent-env__letter">${envelopeLetter(entry, opened)}</span>
+          <span class="advent-env__front"></span>
           <span class="advent-env__flap"></span>
         </span>
         ${plate}`;
     }
-    const panda = entry.kind === "grand"
-      ? `<img class="advent-box__panda" src="assets/advent/panda-santa.svg" alt="" width="200" height="150" loading="lazy" decoding="async" />`
-      : "";
     return `
       <span class="advent-tile__inside" aria-hidden="true"><span class="advent-tile__glow"></span></span>
       <span class="advent-box" aria-hidden="true">
         <span class="advent-box__rays"></span>
-        ${panda}
-        <span class="advent-box__tissue"></span>
+        ${openParcel}
         <span class="advent-box__body"><i class="advent-box__ribbon advent-box__ribbon--v"></i></span>
         <span class="advent-box__lid">
           <i class="advent-box__ribbon advent-box__ribbon--lid"></i>
@@ -4014,13 +4067,27 @@
       <button class="advent-tile advent-tile--${entry.kind}${isOpen}" type="button"
         data-advent-day="${entry.day}" data-state="${state}" title="${escapeHtml(theme)}"
         aria-label="${escapeHtml(tileLabel(entry, state))}">
-        ${tileInner(entry)}
+        ${tileInner(entry, state === "open")}
         ${state === "today" ? `<span class="advent-tile__badge advent-tile__badge--today">${escapeHtml(tr("advent.today"))}</span>` : ""}
       </button>`;
   }
 
+  // Run the reflection when today's seal actually enters the viewport, including on a tall mobile board.
+  let glintPlayed = false;
+  const glintObserver = "IntersectionObserver" in window && !reduceMotion.matches
+    ? new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || !entry.target.isConnected) return;
+      entry.target.classList.add("has-glint");
+      glintPlayed = true;
+      glintObserver.disconnect();
+    }, { threshold: 0.6 })
+    : null;
+
   function render() {
+    glintObserver?.disconnect();
     board.innerHTML = DAYS.map(tileHtml).join("");
+    const todaysDoor = board.querySelector('[data-state="today"]');
+    if (todaysDoor && !glintPlayed) glintObserver?.observe(todaysDoor);
     updateCountdown();
   }
 
@@ -4050,12 +4117,6 @@
     toast.classList.add("is-visible");
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2800);
-  }
-
-  function wiggle(tile) {
-    tile.classList.remove("is-denied");
-    void tile.offsetWidth; // restart the keyframes
-    tile.classList.add("is-denied");
   }
 
   /* ---------- Sparks (canvas particle burst) ---------- */
@@ -4092,7 +4153,7 @@
 
     window.cancelAnimationFrame(sparkFrame);
     const step = () => {
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.clearRect(0, 0, canvas.width / ratio, canvas.height / ratio);
       let alive = 0;
       particles.forEach((p) => {
         if (p.life <= 0) return;
@@ -4138,7 +4199,7 @@
         ctx.restore();
       });
       if (alive) sparkFrame = window.requestAnimationFrame(step);
-      else ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      else ctx.clearRect(0, 0, canvas.width / ratio, canvas.height / ratio);
     };
     sparkFrame = window.requestAnimationFrame(step);
   }
@@ -4146,6 +4207,24 @@
   /* ---------- Reveal dialog ---------- */
 
   let activeTile = null;
+  let closing = false;
+  let burstTimer = 0;
+
+  function offerText(value) {
+    return typeof value === "string" ? value : value?.[lang()] || value?.de || "";
+  }
+
+  function offerTicket(item) {
+    const image = item.photo ? `<img class="advent-offer__photo" src="assets/advent/products/${item.photo}.webp" alt="" decoding="async">` : "";
+    const note = item.note ? `<small>${escapeHtml(offerText(item.note))}</small>` : "";
+    return `<li class="advent-offer${image ? " has-photo" : ""}">
+      ${image}
+      <div class="advent-offer__copy">
+        <strong class="advent-offer__benefit">${escapeHtml(offerText(item.benefit))}</strong>
+        <b class="advent-offer__name">${escapeHtml(offerText(item.title))}</b>${note}
+      </div>
+    </li>`;
+  }
 
   function fillReveal(entry) {
     const isToday = entry.time === today;
@@ -4157,23 +4236,12 @@
     const themeParts = [tr("advent.week", { n: entry.week }), tr(`advent.week${entry.week}`)];
     if (entry.kind === "box") themeParts.push(tr("advent.double"));
     reveal.querySelector("[data-advent-reveal-theme]").textContent = themeParts.join(" · ");
-    reveal.querySelector("[data-advent-reveal-title]").textContent = tr("advent.revealTitle", { day: entry.day });
+    const title = reveal.querySelector("[data-advent-reveal-title]");
+    title.textContent = entry.kind === "grand" ? tr("advent.walkerHello") : tr("advent.revealTitle", { day: entry.day });
+    title.classList.toggle("visually-hidden", entry.kind !== "grand");
 
     const stage = reveal.querySelector("[data-advent-reveal-stage]");
-    if (entry.offers.length) {
-      stage.innerHTML = `<ul class="advent-offers">${entry.offers.map((offer) => `
-        <li class="advent-offer">
-          <strong>${escapeHtml(offer.title?.[lang()] || offer.title?.de || "")}</strong>
-          ${offer.note ? `<span>${escapeHtml(offer.note?.[lang()] || offer.note?.de || "")}</span>` : ""}
-        </li>`).join("")}</ul>`;
-    } else {
-      stage.innerHTML = `
-        <div class="advent-mystery">
-          <img class="advent-mystery__panda" src="assets/advent/panda-gift.svg" alt="" width="200" height="210" />
-          <span class="advent-mystery__bubble">${entry.kind === "box" ? "2×?" : "?"}</span>
-        </div>
-        <p class="advent-mystery__text"><strong>${escapeHtml(tr("advent.placeholder"))}</strong><span>${escapeHtml(tr("advent.placeholderSub"))}</span></p>`;
-    }
+    stage.innerHTML = `<ul class="advent-offers">${entry.offers.map(offerTicket).join("")}</ul>`;
 
     const valid = reveal.querySelector("[data-advent-reveal-valid]");
     valid.classList.toggle("is-expired", expired);
@@ -4193,33 +4261,42 @@
     return `translate(${dx}px, ${dy}px) scale(${scale})`;
   }
 
-  function openReveal(entry, tile) {
+  function openReveal(entry, tile, firstOpening) {
     activeTile = tile;
+    toast.classList.remove("is-visible");
+    window.clearTimeout(toastTimer);
     fillReveal(entry);
     reveal.hidden = false;
+    card.scrollTop = 0;
+    reveal.classList.toggle("is-unwrapping", firstOpening);
     document.body.classList.add("advent-open");
     requestAnimationFrame(() => reveal.classList.add("is-visible"));
 
-    if (!reduceMotion.matches && card.animate) {
+    if (firstOpening && !reduceMotion.matches && card.animate) {
       const rect = card.getBoundingClientRect(); // final position, measured before the fly-in transform
       card.animate([
-        { transform: tileTransform(tile), opacity: 0.4, borderRadius: "18px" },
-        { transform: "none", opacity: 1, borderRadius: "22px" }
-      ], { duration: 640, easing: "cubic-bezier(.18, 1.25, .4, 1)" });
-      window.setTimeout(() => {
-        burst(rect.left + rect.width / 2, rect.top + rect.height * 0.32, entry.kind === "grand" ? 180 : entry.kind === "box" ? 110 : 70);
-      }, 260);
+        { transform: tileTransform(tile), opacity: 0.55 },
+        { transform: "none", opacity: 1 }
+      ], { duration: 360, easing: "cubic-bezier(.16,.84,.22,1)" });
+      burstTimer = window.setTimeout(() => {
+        burst(rect.left + rect.width / 2, rect.top + rect.height * 0.28, entry.kind === "grand" ? 58 : entry.kind === "box" ? 28 : 12);
+      }, 120);
     }
     reveal.querySelector(".advent-reveal__close")?.focus({ preventScroll: true });
   }
 
   function closeReveal() {
-    if (reveal.hidden) return;
+    if (reveal.hidden || closing) return;
+    closing = true;
+    window.clearTimeout(burstTimer);
+    cancelAnimationFrame(sparkFrame);
+    canvas.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
     const tile = activeTile;
     const finish = () => {
       reveal.hidden = true;
       reveal.classList.remove("is-visible");
       document.body.classList.remove("advent-open");
+      closing = false;
       tile?.focus({ preventScroll: true });
     };
     reveal.classList.remove("is-visible");
@@ -4227,7 +4304,7 @@
       const animation = card.animate([
         { transform: "none", opacity: 1 },
         { transform: tileTransform(tile), opacity: 0 }
-      ], { duration: 380, easing: "cubic-bezier(.5, 0, .75, 0)", fill: "forwards" });
+      ], { duration: 220, easing: "cubic-bezier(.5, 0, .75, 0)", fill: "forwards" });
       animation.onfinish = () => {
         animation.cancel();
         finish();
@@ -4240,43 +4317,66 @@
 
   /* ---------- Opening sequence ---------- */
 
-  const OPEN_DURATION = { door: 820, box: 1050, grand: 1350 };
+  const OPEN_DURATION = { door: 480, box: 560, grand: 830 };
   let busy = false;
 
   function openTile(tile, entry) {
+    if (busy || !reveal.hidden) return;
     const state = tile.dataset.state;
     if (state === "open") {
-      openReveal(entry, tile);
+      openReveal(entry, tile, false);
       return;
     }
-    if (busy) return;
     busy = true;
     const delay = reduceMotion.matches ? 0 : OPEN_DURATION[entry.kind];
+    if (delay) {
+      const parcel = tile.querySelector(".advent-box, .advent-env");
+      const slips = entry.offers.map((item) => `<span class="advent-slip">
+        ${escapeHtml(offerText(item.benefit))}
+        ${item.photo ? `<img src="assets/advent/products/${item.photo}.webp" alt="">` : ""}
+      </span>`).join("");
+      parcel.insertAdjacentHTML("afterbegin", `<span class="advent-slips" aria-hidden="true">${slips}</span>`);
+      if (entry.kind === "grand") {
+        tile.insertAdjacentHTML("beforeend", `<span class="advent-visitor is-walking" aria-hidden="true">${walkerSvg}</span>`);
+      }
+    }
     tile.classList.add("is-opening");
     window.setTimeout(() => {
+      tile.querySelector(".advent-slips")?.remove();
+      tile.querySelector(".advent-visitor")?.remove();
+      tile = board.querySelector(`[data-advent-day="${entry.day}"]`);
       tile.classList.remove("is-opening");
       tile.classList.add("is-open");
       tile.dataset.state = "open";
       tile.setAttribute("aria-label", tileLabel(entry, "open"));
       tile.querySelector(".advent-tile__badge--today")?.remove();
+      const letter = tile.querySelector(".advent-env__letter");
+      if (letter) letter.innerHTML = envelopeLetter(entry, true);
       rememberOpened(entry.day);
-      openReveal(entry, tile);
+      openReveal(entry, tile, true);
       busy = false;
     }, delay);
   }
 
+  const sleepTimers = new WeakMap();
   board.addEventListener("click", (event) => {
     const tile = event.target.closest("[data-advent-day]");
     if (!tile) return;
     const entry = DAYS[Number(tile.dataset.adventDay) - 1];
     const state = tile.dataset.state;
     if (state === "rest") {
-      wiggle(tile);
+      tile.classList.add("is-awake");
+      window.clearTimeout(sleepTimers.get(tile));
+      sleepTimers.set(tile, window.setTimeout(() => tile.classList.remove("is-awake"), 2800));
       showToast(tr("advent.restToast"));
       return;
     }
     if (state === "locked") {
-      wiggle(tile);
+      if (!reduceMotion.matches && tile.animate) {
+        tile.getAnimations().find(animation => animation.id === "advent-locked")?.cancel();
+        tile.animate([0, -3, 3, -2, 2, 0].map(x => ({ transform: `translateX(${x}px)` })),
+          { id: "advent-locked", duration: 300, easing: "ease-in-out" });
+      }
       const days = Math.round((entry.time - today) / DAY_MS);
       const extra = days === 1 ? tr("advent.lockedTomorrow") : tr("advent.lockedDays", { days });
       showToast(`${tr("advent.locked", { day: entry.day, date: shortDate(entry.time) })} ${extra}`);
@@ -4400,13 +4500,112 @@
     }
   }
 
+  // Only the strip beneath the paws uses WebGL. The SVG bank also covers context loss.
+  function setupSnowbank() {
+    const canvas = section.querySelector("[data-advent-drift]");
+    if (!canvas) return;
+    const bank = canvas.parentElement;
+    let gl, program, scaleUniform, timeUniform;
+    let inView = false;
+    let timer = 0;
+    let attempted = false;
+
+    function initialize() {
+      attempted = true;
+      gl = canvas.getContext("webgl2", { alpha: true, antialias: false, depth: false, premultipliedAlpha: false, powerPreference: "low-power" });
+      if (!gl) return;
+      const vertex = `#version 300 es
+        void main() {
+          vec2 p = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0);
+          gl_Position = vec4(p, 0.0, 1.0);
+        }`;
+      const fragment = `#version 300 es
+        precision highp float;
+        uniform float pixelScale, seconds;
+        out vec4 color;
+        void main() {
+          vec2 p = gl_FragCoord.xy / pixelScale;
+          float x = p.x, t = seconds * 0.12;
+          float rear = 24.0 + 3.9*sin(x*.021 + .4) + 2.4*sin(x*.047) + .6*sin(x*.019+t);
+          float front = 16.0 + 3.2*sin(x*.016 + 1.6) + 2.1*sin(x*.038 + .3) + .5*sin(x*.03-t);
+          float backDepth = max(0.0, rear - p.y);
+          float frontDepth = max(0.0, front - p.y);
+          vec3 back = mix(vec3(.99,.968,.927),vec3(.74,.80,.84),smoothstep(0.,12.,backDepth));
+          vec3 snow = mix(vec3(1.,.984,.951),vec3(.855,.888,.899),smoothstep(0.,23.,frontDepth));
+          float grain = fract(sin(dot(floor(p),vec2(12.9898,78.233)))*43758.5453);
+          snow += (grain-.5)*.014 + .014*exp(-frontDepth*.19)*sin(x*.062+t);
+          float aa = 1.0/pixelScale;
+          float foreground = 1.-smoothstep(front-aa,front+aa,p.y);
+          float alpha = 1.-smoothstep(max(rear,front)-aa,max(rear,front)+aa,p.y);
+          color = vec4(mix(back,snow,foreground),alpha);
+        }`;
+      const candidate = gl.createProgram();
+      for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        gl.attachShader(candidate, shader);
+        gl.deleteShader(shader);
+      }
+      gl.linkProgram(candidate);
+      if (!gl.getProgramParameter(candidate, gl.LINK_STATUS)) {
+        gl.deleteProgram(candidate);
+        return;
+      }
+      program = candidate;
+      gl.useProgram(program);
+      scaleUniform = gl.getUniformLocation(program, "pixelScale");
+      timeUniform = gl.getUniformLocation(program, "seconds");
+    }
+
+    function draw() {
+      window.clearTimeout(timer);
+      if (!inView || document.hidden || reduceMotion.matches) {
+        bank.classList.remove("has-shader");
+        canvas.hidden = true;
+        return;
+      }
+      if (!attempted) initialize();
+      if (!program || gl.isContextLost()) return;
+      canvas.hidden = false;
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      const width = Math.round(bank.clientWidth * ratio);
+      const height = Math.round(bank.clientHeight * ratio);
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+        gl.viewport(0, 0, width, height);
+      }
+      gl.uniform1f(scaleUniform, ratio);
+      gl.uniform1f(timeUniform, performance.now() / 1000);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      bank.classList.add("has-shader");
+      timer = window.setTimeout(draw, 80);
+    }
+    canvas.addEventListener("webglcontextlost", event => {
+      event.preventDefault();
+      window.clearTimeout(timer);
+      program = null;
+      bank.classList.remove("has-shader");
+    });
+    canvas.addEventListener("webglcontextrestored", () => { attempted = false; draw(); });
+    document.addEventListener("visibilitychange", draw);
+    reduceMotion.addEventListener("change", draw);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; draw(); }).observe(bank);
+    } else {
+      inView = true;
+      draw();
+    }
+  }
+
   /* ---------- Panda follows the cursor with its eyes ---------- */
 
   function setupPandaEyes() {
     const panda = section.querySelector("[data-advent-panda]");
     const pupils = panda ? [...panda.querySelectorAll("[data-pupil]")] : [];
     if (!pupils.length) return;
-    const MAX = 3.4; // how far a pupil may travel inside the eye (SVG units)
+    const MAX = 1.8; // how far a pupil may travel inside the eye (SVG units)
     const VIEW_WIDTH = 200;
     let target = { x: 0, y: 0 };
     let current = { x: 0, y: 0 };
@@ -4466,7 +4665,7 @@
     }
   }
 
-  /* ---------- Golden Christmas tree (generated once, deterministic) ---------- */
+  /* ---------- Snow-dusted fir (generated once, deterministic) ---------- */
 
   function treeSvg() {
     let seed = 20261224;
@@ -4488,16 +4687,16 @@
     }
 
     const tierPath = ({ apex, base, half }) => {
-      const tips = Math.round(half / 4.2) * 2;
-      let d = `M${cx} ${apex} Q${f(cx - half * 0.32)} ${f(apex + (base - apex) * 0.55)} ${f(cx - half)} ${f(base)}`;
-      for (let i = 1; i <= tips; i += 1) {
-        const x = cx - half + (2 * half * i) / tips;
-        const sag = 3 * (1 - ((x - cx) / half) ** 2);
-        const y = base + sag + (i % 2 ? 6 + rand() * 4 : rand() * 1.5);
-        d += ` L${f(x)} ${f(y)}`;
+      const depth = base - apex;
+      let d = `M${cx} ${apex}q${f(-half*.35)} ${f(depth*.74)} ${-half} ${depth}`;
+      const sprigs = Math.round(half / 6);
+      for (let n = 1; n <= sprigs; n++) {
+        const span = 2 * half / sprigs;
+        const x = cx - half + n * span;
+        const y = base + 7 * Math.sin(n / sprigs * Math.PI);
+        d += `Q${f(x-span*.7)} ${f(y+2)} ${f(x-span*.25)} ${f(y-4)}l${f(span*.25)} ${f(4+rand()*3)}`;
       }
-      d += ` Q${f(cx + half * 0.32)} ${f(apex + (base - apex) * 0.55)} ${cx} ${apex}Z`;
-      return d;
+      return d + `Q${f(cx+half*.4)} ${f(apex+depth*.73)} ${cx} ${apex}Z`;
     };
 
     let foliage = "";
@@ -4506,7 +4705,7 @@
     // draw bottom tiers first so upper tiers overlap them
     [...tiers].reverse().forEach((tier) => {
       const d = tierPath(tier);
-      foliage += `<path d="${d}" fill="url(#atFoliage)"/><path d="${d}" fill="url(#atShade)"/><path d="${d}" fill="none" stroke="#7a520c" stroke-width=".7" stroke-opacity=".55" stroke-linejoin="round"/>`;
+      foliage += `<path d="${d}" fill="url(#atFoliage)"/><path d="${d}" fill="url(#atShade)"/><path d="${d}" fill="none" stroke="#23473d" stroke-width=".7" stroke-opacity=".55" stroke-linejoin="round"/>`;
       const count = 10 + Math.round(tier.half / 2);
       for (let i = 0; i < count; i += 1) {
         const v = 0.45 + rand() * 0.5; // vertical position inside the tier
@@ -4523,7 +4722,8 @@
         const t = 0.15 + rand() * 0.6;
         const x = cx - tier.half * 0.85 + tier.half * 1.5 * t;
         const y = tier.apex + (tier.base - tier.apex) * (0.42 + Math.abs(x - cx) / tier.half * 0.35);
-        snow += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(3 + rand() * 4)}" ry="${f(1.3 + rand() * 1.2)}"/>`;
+        const sweep = (x < cx ? -1 : 1) * (4 + rand() * 5);
+        snow += `<path d="M${f(x)} ${f(y)}q${f(sweep*.35)} 1 ${f(sweep)} 3.3q${f(-sweep*.65)} .9 ${f(-sweep)}-3.3z"/>`;
       }
     });
 
@@ -4555,15 +4755,14 @@
       ? `<g class="advent-tree__bauble"><path d="M${x} ${y - 8}v3" stroke="#e3b445" stroke-width=".8"/><rect x="${x - 1.6}" y="${y - 5.5}" width="3.2" height="2" rx=".5" fill="#e3b445"/><circle cx="${x}" cy="${y}" r="4.3" fill="url(#atBauble)"/><ellipse cx="${x - 1.5}" cy="${y - 1.6}" rx="1.3" ry=".8" fill="#fff" opacity=".8"/></g>`
       : `<g class="advent-tree__lantern"><path d="M${x} ${y - 9}v3" stroke="#e3b445" stroke-width=".8"/><rect x="${x - 2.6}" y="${y - 6.5}" width="5.2" height="1.6" rx=".4" fill="#e3b445"/><ellipse cx="${x}" cy="${y - 1}" rx="4" ry="4.8" fill="#c8372b"/><path d="M${x - 2} ${y - 5}q-1.5 4 0 8M${x + 2} ${y - 5}q1.5 4 0 8" stroke="#8a2219" stroke-width=".5" fill="none"/><rect x="${x - 2.6}" y="${y + 3.4}" width="5.2" height="1.6" rx=".4" fill="#e3b445"/><path d="M${x} ${y + 5}v4" stroke="#e3b445" stroke-width=".9" stroke-linecap="round"/></g>`).join("");
 
-    const rays = Array.from({ length: 12 }, (_, i) => `<path d="M80 16L${f(80 + Math.cos((i / 12) * Math.PI * 2) * 22)} ${f(16 + Math.sin((i / 12) * Math.PI * 2) * 22)}"/>`).join("");
 
     return `<svg viewBox="0 0 160 228" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="atFoliage" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#f6dc8a"/><stop offset=".35" stop-color="#e3b445"/><stop offset=".7" stop-color="#b9861d"/><stop offset="1" stop-color="#7a520c"/>
+          <stop offset="0" stop-color="#709283"/><stop offset=".35" stop-color="#456e5e"/><stop offset=".7" stop-color="#305548"/><stop offset="1" stop-color="#25483e"/>
         </linearGradient>
         <linearGradient id="atShade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset=".45" stop-color="#5e3a06" stop-opacity="0"/><stop offset="1" stop-color="#5e3a06" stop-opacity=".45"/>
+          <stop offset=".45" stop-color="#142f2a" stop-opacity="0"/><stop offset="1" stop-color="#142f2a" stop-opacity=".45"/>
         </linearGradient>
         <radialGradient id="atGlow"><stop offset="0" stop-color="#fff2b8" stop-opacity=".95"/><stop offset=".4" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
         <radialGradient id="atBauble" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ff7a62"/><stop offset=".5" stop-color="#c8372b"/><stop offset="1" stop-color="#6e1e16"/></radialGradient>
@@ -4576,16 +4775,14 @@
       <rect x="47" y="198" width="66" height="7" rx="2" fill="#e3b445"/>
       <text x="80" y="219.5" text-anchor="middle" font-size="11" font-family="Noto Serif SC, serif" fill="#f1cf6b">福</text>
       ${foliage}
-      <g stroke="#8a5e0f" stroke-width=".8" stroke-linecap="round" opacity=".55">${needles}</g>
-      <g fill="#fffdf8" opacity=".92">${snow}</g>
-      <g fill="none" stroke="#6e4a0a" stroke-width=".6" opacity=".7">${wires}</g>
+      <g stroke="#a9c2ac" stroke-width=".8" stroke-linecap="round" opacity=".55">${needles}</g>
+      <g fill="#ecf2e7" opacity=".85">${snow}</g>
+      <g fill="none" stroke="#c6ac73" stroke-width=".6" opacity=".7">${wires}</g>
       ${lights}
       ${ornaments}
-      <g class="advent-tree__rays" stroke="#f6dc8a" stroke-width="1.2" stroke-linecap="round" opacity=".55">${rays}</g>
-      <circle cx="80" cy="16" r="13" fill="url(#atGlow)"/>
-      <circle cx="80" cy="16" r="9" fill="url(#atCoin)" stroke="#9a6d12" stroke-width=".8"/>
-      <circle cx="80" cy="16" r="6.4" fill="none" stroke="#9a6d12" stroke-width=".6" opacity=".6"/>
-      <rect x="77" y="13" width="6" height="6" fill="#8e2a1f"/>
+      <circle cx="80" cy="16" r="18" fill="url(#atGlow)"/>
+      <path fill="url(#atCoin)" stroke="#a97a36" stroke-width=".7" d="m80 3 3.7 8.6 9.4.9-7.1 6.2 2.2 9.1-8.2-4.8-8.2 4.8 2.2-9.1-7.1-6.2 9.4-.9z"/>
+      <path fill="#fff1ba" d="m80 5 0 11-11-3.1 8.2-.7zm0 11 7.4 9.7-1.8-7.5z"/>
     </svg>`;
   }
 
@@ -4608,56 +4805,35 @@
 
   /* ---------- A panda that wanders across the snow now and then ---------- */
 
-  // Side view, facing right. Legs move in a real four-beat walk (see CSS).
-  const walkerSvg = `<svg class="advent-walker__svg" viewBox="0 0 164 104" aria-hidden="true">
-    <defs>
-      <linearGradient id="awFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset=".7" stop-color="#f1ece3"/><stop offset="1" stop-color="#d9d1c4"/></linearGradient>
-      <linearGradient id="awBlack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3533"/><stop offset=".5" stop-color="#1d1a1a"/><stop offset="1" stop-color="#0f0d0d"/></linearGradient>
-      <linearGradient id="awScarf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a52a20"/><stop offset="1" stop-color="#d9483a"/></linearGradient>
-    </defs>
-    <g class="advent-walker__leg advent-walker__leg--rh"><path d="M40 50c-7 12-4 30-2 40 0 5 3 7 8 7h8c4 0 6-3 4-7-2-8 0-21 5-32 1-7-14-13-23-8z" fill="#0f0d0d"/></g>
-    <g class="advent-walker__leg advent-walker__leg--rf"><path d="M96 52c-2 14 0 28 1 38 0 5 3 7 7 7h8c4 0 5-3 3-7-3-8-3-22-2-36z" fill="#0f0d0d"/></g>
-    <g class="advent-walker__body">
-      <path class="advent-walker__scarf-tail" d="M106 38c-7 0-14 3-19 8l4 2c3-2 7-3 11-3l-2 9 5-1c1-5 3-10 5-14z" fill="url(#awScarf)"/>
-      <path d="M114 60c3-15-3-30-18-34-16-5-38-5-54 1-14 6-21 18-18 31 3 12 16 17 34 18 18 1 38 0 49-5 4-3 6-7 7-11z" fill="url(#awFur)"/>
-      <path d="M86 23c11-3 22 1 27 10 5 10 5 25 0 36l-17 5c0-12-2-24-5-34-1-6-3-12-5-17z" fill="url(#awBlack)"/>
-      <circle cx="23" cy="44" r="5" fill="#fffdf8"/>
-    </g>
-    <g class="advent-walker__leg advent-walker__leg--lh"><path d="M32 48c-8 12-5 31-3 42 0 5 3 7 8 7h9c4 0 6-3 4-7-2-8-1-22 5-33 2-8-14-15-23-9z" fill="url(#awBlack)"/></g>
-    <g class="advent-walker__leg advent-walker__leg--lf"><path d="M100 50c-2 14 0 29 1 40 0 5 3 7 7 7h9c4 0 5-3 3-7-3-8-4-24-2-38z" fill="url(#awBlack)"/></g>
-    <g class="advent-walker__head">
-      <circle cx="117" cy="17" r="8" fill="#0f0d0d"/>
-      <circle cx="134" cy="16" r="8.5" fill="url(#awBlack)"/>
-      <path d="M108 36c0-13 10-22 23-22 12 0 21 8 22 19 5 2 9 6 9 11 0 6-6 10-14 10-6 4-14 5-21 3-11-3-19-11-19-21z" fill="url(#awFur)"/>
-      <path d="M131 26c5-2 10 2 10 8s-3 11-7 11-6-4-6-9c0-4 1-8 3-10z" fill="url(#awBlack)" transform="rotate(-18 135 35)"/>
-      <circle cx="137" cy="32" r="1.9" fill="#0f0d0d"/>
-      <circle cx="137.7" cy="31.3" r=".8" fill="#fffdf8"/>
-      <ellipse cx="158.5" cy="42" rx="3.6" ry="2.8" fill="#1d1a1a"/>
-      <path d="M157 46c-2 3-6 4-9 3" fill="none" stroke="#2a2524" stroke-width="1.2" stroke-linecap="round"/>
-      <ellipse cx="139" cy="46" rx="4" ry="2.4" fill="#f2a3a0" opacity=".45"/>
-    </g>
-    <path d="M106 34c5-3 11-3 15 0l1 3c-1 4-1 8 1 12l-2 2c-6 1-11 0-15-3-2-4-2-9 0-14z" fill="url(#awScarf)"/>
-    <path d="M108 37c3-1 7-1 11 0M107 45c4 1 9 1 13 0" stroke="#f1cf6b" stroke-width="1" stroke-linecap="round" fill="none" opacity=".85"/>
+  // The same bear walks along the snow and visits the Christmas Eve gift.
+  const walkerSvg = `<svg class="advent-walker__svg" viewBox="5 4 197 113" aria-hidden="true" focusable="false">
+    <g class="advent-walker__leg advent-walker__leg--rh">${pandaPart("walk-hind-far")}</g>
+    <g class="advent-walker__leg advent-walker__leg--rf">${pandaPart("walk-fore-far")}</g>
+    <g class="advent-walker__body">${pandaPart("walk-trunk")}</g>
+    <g class="advent-walker__leg advent-walker__leg--lh">${pandaPart("walk-hind-near")}</g>
+    <g class="advent-walker__leg advent-walker__leg--lf">${pandaPart("walk-fore-near")}</g>
+    <g class="advent-walker__head">${pandaPart("walk-head")}</g>
   </svg>`;
 
   function setupWalker() {
-    const bg = section.querySelector(".advent__bg");
+    const lane = section.querySelector("[data-advent-walkway]");
     const prints = section.querySelector("[data-advent-prints]");
-    if (!bg || !prints || reduceMotion.matches) return;
+    if (!lane || !prints) return;
 
     const walker = document.createElement("button");
     walker.type = "button";
-    walker.className = "advent-walker";
+    walker.className = "advent-walker is-visible";
     walker.tabIndex = -1;
     walker.setAttribute("aria-hidden", "true");
     walker.innerHTML = `<span class="advent-walker__bubble"></span>${walkerSvg}`;
-    bg.append(walker);
+    lane.append(walker);
+    if (reduceMotion.matches) return;
     const bubble = walker.querySelector(".advent-walker__bubble");
 
     let x = 0;
     let dir = 1;
     let speed = 48;
-    let state = "hidden";
+    let state = "parked";
     let frame = 0;
     let last = 0;
     let lastPrint = 0;
@@ -4679,17 +4855,19 @@
     };
 
     function start() {
+      if (state !== "parked") return;
+      window.clearTimeout(timer);
       if (!visible || document.hidden) {
         schedule(5000);
         return;
       }
-      const width = bg.clientWidth;
-      dir = Math.random() < 0.5 ? 1 : -1;
-      x = dir === 1 ? -walker.offsetWidth - 10 : width + 10;
+      const width = lane.clientWidth;
+      x = dir === 1 ? 0 : Math.max(0, width - walker.offsetWidth);
       speed = 34 + Math.random() * 10;
       stopAt = Math.random() < 0.65 ? width * (0.3 + Math.random() * 0.4) : null;
       walker.classList.toggle("is-left", dir === -1);
-      walker.classList.remove("is-idle", "is-startled");
+      walker.classList.remove("is-idle", "is-startled", "is-parked-right");
+      walker.style.transform = `translateX(${x}px)`;
       walker.classList.add("is-walking", "is-visible");
       state = "walking";
       last = 0;
@@ -4700,7 +4878,7 @@
     function step(now) {
       const dt = Math.min(0.05, (now - (last || now)) / 1000);
       last = now;
-      const width = bg.clientWidth;
+      const end = Math.max(0, lane.clientWidth - walker.offsetWidth);
       if (state === "walking" || state === "running") {
         x += dir * speed * dt;
         if (Math.abs(x - lastPrint) > 18) {
@@ -4713,8 +4891,9 @@
           pause();
         }
       }
+      x = Math.max(0, Math.min(end, x));
       walker.style.transform = `translateX(${x.toFixed(1)}px)`;
-      if (dir === 1 ? x > width + 20 : x < -walker.offsetWidth - 20) {
+      if (dir === 1 ? x >= end : x <= 0) {
         finish();
         return;
       }
@@ -4735,9 +4914,13 @@
     }
 
     function finish() {
-      state = "hidden";
+      state = "parked";
       window.cancelAnimationFrame(frame);
-      walker.classList.remove("is-walking", "is-idle", "is-startled", "is-visible", "is-talking");
+      walker.classList.remove("is-walking", "is-idle", "is-startled", "is-talking");
+      walker.classList.toggle("is-parked-right", dir === 1);
+      walker.style.transform = "";
+      dir *= -1;
+      walker.classList.toggle("is-left", dir === -1);
       schedule(20000 + Math.random() * 25000);
     }
 
@@ -4752,7 +4935,8 @@
     }
 
     walker.addEventListener("click", () => {
-      if (state === "hidden" || state === "running") return;
+      if (state === "parked") start();
+      if (state === "parked" || state === "running") return;
       state = "running";
       speed *= 3.4;
       walker.classList.remove("is-idle");
@@ -4761,9 +4945,7 @@
     });
 
     // Expose a tiny hook so the preview can summon the panda right away.
-    section.adventWalk = () => {
-      if (state === "hidden") start();
-    };
+    section.adventWalk = start;
 
     if ("IntersectionObserver" in window) {
       let first = true;
@@ -4773,7 +4955,7 @@
           first = false;
           schedule(preview ? 1500 : 6000 + Math.random() * 5000);
         }
-      }).observe(bg);
+      }).observe(lane);
     } else {
       visible = true;
       schedule(8000);
@@ -4783,6 +4965,7 @@
   render();
   setupTree();
   setupSnow();
+  setupSnowbank();
   setupStars();
   setupPandaEyes();
   setupWalker();

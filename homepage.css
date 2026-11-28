@@ -5664,7 +5664,7 @@ body.menu-open .delivery-fab {
 /* The calendar board: a red lacquer object on the paper page */
 .advent__stage {
   position: relative;
-  padding: 58px 56px 84px;
+  padding: 58px 56px 94px;
   border-radius: 20px;
   background: radial-gradient(ellipse at 20% 0%, #b23a2a 0%, #8a271d 55%, #6a1d15 100%);
   box-shadow: 0 24px 50px rgba(94, 25, 19, 0.22), 0 2px 0 rgba(255, 255, 255, 0.6) inset;
@@ -5703,12 +5703,12 @@ body.menu-open .delivery-fab {
   right: 0;
   bottom: 0;
   left: 0;
-  height: 34px;
-  background:
-    radial-gradient(ellipse 52px 22px at 50% 100%, #fffdf8 97%, transparent 100%) 0 100% / 84px 34px repeat-x,
-    radial-gradient(ellipse 34px 15px at 50% 100%, #fffdf8 97%, transparent 100%) 42px 100% / 84px 24px repeat-x;
-  opacity: 0.95;
+  height: 46px;
+  background: url("assets/advent/snowbank.svg") center bottom / 100% 100% no-repeat;
 }
+.advent__drift canvas { display: block; width: 100%; height: 100%; }
+.advent__drift canvas[hidden] { display: none; }
+.advent__drift.has-shader { background: none; }
 .advent__panda {
   position: absolute;
   top: -94px;
@@ -5729,13 +5729,14 @@ body.menu-open .delivery-fab {
 }
 .advent-eye__lid + .advent-eye__lid { animation-delay: 0.04s; }
 
-/* Golden tree standing next to the board */
+/* Snow-dusted fir at the edge of the board */
 .advent__tree {
   position: absolute;
-  bottom: -30px;
-  left: -104px;
+  --tree-width: clamp(92px, 8vw, 134px);
+  bottom: -11px;
+  left: calc(53px - var(--tree-width));
   z-index: 3;
-  width: 168px;
+  width: var(--tree-width);
   pointer-events: none;
 }
 .advent__tree svg {
@@ -5746,7 +5747,6 @@ body.menu-open .delivery-fab {
   filter: drop-shadow(0 10px 14px rgba(94, 25, 19, 0.22));
 }
 .advent-tree__light { animation: advent-bulb 2.4s ease-in-out infinite; }
-.advent-tree__rays { transform-box: fill-box; transform-origin: center; animation: advent-rays-spin 24s linear infinite; }
 
 /* Twinkling stars */
 .advent-star {
@@ -5758,6 +5758,13 @@ body.menu-open .delivery-fab {
 }
 
 /* Wandering panda + footprints */
+.advent__walkway {
+  position: absolute;
+  inset: auto 16px 0 76px;
+  height: 86px;
+  z-index: 8;
+  pointer-events: none;
+}
 .advent__prints {
   position: absolute;
   right: 0;
@@ -5776,7 +5783,7 @@ body.menu-open .delivery-fab {
 }
 .advent-print--far { bottom: 4px; opacity: 0.7; }
 .advent-walker {
-  --gait: 1s;
+  --gait: 1.18s;
   position: absolute;
   bottom: 12px;
   left: 0;
@@ -5791,6 +5798,7 @@ body.menu-open .delivery-fab {
   will-change: transform;
 }
 .advent-walker.is-visible { opacity: 1; }
+.advent-walker.is-parked-right { left: auto; right: 0; }
 .advent-walker.is-startled { --gait: 0.42s; }
 .advent-walker__svg {
   display: block;
@@ -5806,15 +5814,15 @@ body.menu-open .delivery-fab {
 .advent-walker__body { transform-origin: 50% 100%; }
 .advent-walker__head { transform-origin: 10% 80%; }
 /* Four-beat walk: left hind, left fore, right hind, right fore — a quarter cycle apart */
-.advent-walker.is-walking .advent-walker__leg { animation: advent-gait var(--gait) linear infinite; }
-.advent-walker.is-walking .advent-walker__leg--lf { animation-delay: calc(var(--gait) * -0.25); }
-.advent-walker.is-walking .advent-walker__leg--rh { animation-delay: calc(var(--gait) * -0.5); }
-.advent-walker.is-walking .advent-walker__leg--rf { animation-delay: calc(var(--gait) * -0.75); }
-.advent-walker.is-walking .advent-walker__body { animation: advent-bob calc(var(--gait) / 2) ease-in-out infinite alternate; }
-.advent-walker.is-walking .advent-walker__head { animation: advent-head calc(var(--gait) / 2) ease-in-out infinite alternate; }
-.advent-walker__scarf-tail { transform-box: fill-box; transform-origin: 100% 30%; animation: advent-scarf 0.7s ease-in-out infinite alternate; }
+:is(.advent-walker, .advent-visitor).is-walking .advent-walker__leg { animation: advent-gait var(--gait, 1.18s) linear infinite; }
+:is(.advent-walker, .advent-visitor).is-walking .advent-walker__leg--lf { animation-delay: calc(var(--gait, 1.18s) * -0.25); }
+:is(.advent-walker, .advent-visitor).is-walking .advent-walker__leg--rh { animation-delay: calc(var(--gait, 1.18s) * -0.5); }
+:is(.advent-walker, .advent-visitor).is-walking .advent-walker__leg--rf { animation-delay: calc(var(--gait, 1.18s) * -0.75); }
+:is(.advent-walker, .advent-visitor).is-walking .advent-walker__body { animation: advent-bob calc(var(--gait, 1.18s) / 2) ease-in-out infinite alternate; }
+:is(.advent-walker, .advent-visitor).is-walking .advent-walker__head { animation: advent-head calc(var(--gait, 1.18s) / 2) ease-in-out infinite alternate; }
 .advent-walker.is-idle .advent-walker__head { animation: advent-nod 1.3s ease-in-out 2; }
 .advent-walker__bubble {
+  z-index: 2;
   position: absolute;
   bottom: 100%;
   left: 50%;
@@ -5897,9 +5905,16 @@ body.menu-open .delivery-fab {
   font-size: 18px;
   line-height: 1;
 }
+.advent__bag {
+  margin: 20px auto 0;
+  text-align: center;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
 .advent__rules {
   max-width: 640px;
-  margin: 22px auto 0;
+  margin: 6px auto 0;
   color: var(--dim);
   font-size: 12px;
   line-height: 1.6;
@@ -5920,12 +5935,13 @@ body.menu-open .delivery-fab {
   transition: transform 0.25s ease, filter 0.3s ease;
 }
 .advent-tile:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 4px; }
-.advent-tile:not([data-state="rest"]):hover { transform: translateY(-4px) rotate(-1.5deg); }
+@media (hover: hover) and (pointer: fine) {
+  .advent-tile:is([data-state="today"],[data-state="past"],[data-state="open"]):hover { transform: translateY(-2px); }
+}
 .advent-tile.is-opening { z-index: 5; }
 .advent-tile[data-state="locked"] { filter: saturate(0.9) brightness(0.94); }
 .advent-tile[data-state="past"] { filter: grayscale(0.45) brightness(0.85); }
 .advent-tile[data-state="rest"] { cursor: help; }
-.advent-tile.is-denied { animation: advent-wiggle 0.45s ease; }
 
 /* Gold seal with the day number */
 .advent-tile__plate {
@@ -6000,28 +6016,16 @@ body.menu-open .delivery-fab {
 }
 .advent-tile.is-open .advent-tile__badge--double { opacity: 0; }
 
-/* Snow caps on every closed envelope; they slide off when it opens */
-.advent-tile--door::after,
-.advent-tile--rest::after {
+.advent-tile[data-state="today"] { box-shadow: 0 0 0 2px var(--gold-soft); }
+.advent-tile.has-glint .advent-tile__plate::after {
   content: "";
   position: absolute;
-  top: -5px;
-  right: 5%;
-  left: 5%;
-  z-index: 5;
-  height: 11px;
-  border-radius: 6px 6px 3px 3px;
-  background:
-    radial-gradient(ellipse 9px 7px at 50% 100%, #fffdf8 92%, transparent 100%) 0 100% / 15px 9px repeat-x,
-    radial-gradient(ellipse 6px 5px at 50% 100%, #fffdf8 92%, transparent 100%) 7px 100% / 15px 11px repeat-x,
-    linear-gradient(#fffdf8, #f3eee6) 0 100% / 100% 5px no-repeat;
-  filter: drop-shadow(0 1px 1px rgba(60, 10, 0, 0.25));
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(115deg, transparent 35%, #fff8d9 48%, transparent 60%) 140% 0 / 300% 100% no-repeat;
+  animation: advent-glint 1s ease-in-out both;
   pointer-events: none;
 }
-.advent-tile--door.is-opening::after { animation: advent-snow-off 0.5s ease-in forwards; }
-.advent-tile--door.is-open::after { display: none; }
-.advent-box__lid { box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25), inset 0 3px 0 rgba(255, 255, 255, 0.95); }
-.advent-tile[data-state="today"] { animation: advent-today 2.2s ease-in-out infinite; border-radius: 8px; }
 
 /* --- Red envelope (红包) --- */
 .advent-env {
@@ -6029,23 +6033,20 @@ body.menu-open .delivery-fab {
   inset: 0;
   isolation: isolate;
   perspective: 500px;
+  border-radius: 7px;
+  box-shadow: 0 3px 4px #3c120e55, 0 9px 14px -9px #290b0bcc;
 }
-/* Inside of the envelope: dark lining with a fine gold lattice, seen once it is open */
 .advent-env__back {
   position: absolute;
   inset: 0;
-  border-radius: 8px;
-  background:
-    repeating-linear-gradient(45deg, rgba(241, 207, 107, 0.16) 0 1px, transparent 1px 6px),
-    repeating-linear-gradient(-45deg, rgba(241, 207, 107, 0.16) 0 1px, transparent 1px 6px),
-    linear-gradient(180deg, #4e140f, #6e1e16);
-  box-shadow: inset 0 0 0 1px rgba(241, 207, 107, 0.3);
+  border-radius: 7px;
+  background: #78251e;
 }
 .advent-env__letter {
   position: absolute;
   top: 8%;
-  right: 10%;
-  left: 10%;
+  right: 7%;
+  left: 7%;
   height: 62%;
   display: flex;
   flex-direction: column;
@@ -6053,8 +6054,8 @@ body.menu-open .delivery-fab {
   padding-top: 5%;
   border-radius: 4px;
   z-index: 1;
-  background: linear-gradient(180deg, #fffdf8, #f6ead0);
-  box-shadow: inset 0 0 0 1px rgba(212, 167, 44, 0.55), inset 0 0 0 3px #fffdf8, inset 0 0 0 4px rgba(212, 167, 44, 0.3), 0 2px 6px rgba(0, 0, 0, 0.25);
+  background: #fbefda;
+  box-shadow: 0 2px 4px #40100b40;
   color: var(--red);
   transition: transform 0.6s cubic-bezier(0.2, 1.3, 0.4, 1) 0.45s;
 }
@@ -6072,39 +6073,29 @@ body.menu-open .delivery-fab {
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
-.advent-env__letter svg { width: 38%; margin-top: 6%; }
+.advent-tile.is-open .advent-env__letter small {
+  display: block;
+  margin: 3px 5px 0;
+  max-width: 90%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #68462e;
+  font: 500 clamp(.54rem,.72vw,.68rem)/1.2 "Fraunces",Georgia,serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
 .advent-env__front {
   position: absolute;
   z-index: 2;
   right: 0;
   bottom: 0;
   left: 0;
-  height: 74%;
-  border-radius: 0 0 8px 8px;
-  background: linear-gradient(170deg, #d24a36 0%, #b8352a 55%, #9c2c22 100%);
-  -webkit-mask-image: radial-gradient(circle 10px at 50% 0, transparent 96%, #000 100%);
-  mask-image: radial-gradient(circle 10px at 50% 0, transparent 96%, #000 100%);
-  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.18), inset 0 0 0 1px rgba(241, 207, 107, 0.35);
+  height: 80%;
+  clip-path: polygon(0 0,50% 28%,100% 0,100% 100%,0 100%);
+  border-radius: 0 0 7px 7px;
+  background: linear-gradient(155deg, #c64737, #a3352a);
 }
-.advent-env__front::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(241, 207, 107, 0.42);
-  border-radius: 4px;
-  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.04), inset 0 0 0 3px rgba(241, 207, 107, 0.16);
-}
-.advent-env__flake {
-  position: absolute;
-  bottom: 13%;
-  left: 50%;
-  width: 30%;
-  color: #f1cf6b;
-  opacity: 0.85;
-  transform: translateX(-50%);
-  filter: drop-shadow(0 1px 0 rgba(90, 20, 10, 0.35));
-}
-.advent-env__flake svg { width: 100%; height: auto; }
 .advent-env__flap {
   position: absolute;
   top: 0;
@@ -6122,7 +6113,7 @@ body.menu-open .delivery-fab {
   content: "";
   position: absolute;
   inset: 0 1.5px 2.5px;
-  background: linear-gradient(180deg, #d9533e, #b8352a);
+  background: linear-gradient(155deg, #d55946, #b03b2e);
   clip-path: polygon(0 0, 100% 0, 100% 50%, 60% 93%, 50% 100%, 40% 93%, 0 50%);
   border-radius: 7px 7px 0 0;
 }
@@ -6134,19 +6125,16 @@ body.menu-open .delivery-fab {
   transform: rotateX(180deg);
 }
 .advent-tile.is-open .advent-env__flap {
-  z-index: -1;
-  transform: rotateX(360deg);
-  transition: transform 0.55s cubic-bezier(0.5, 0, 0.3, 1), z-index 0s linear 0.22s;
+  z-index: 0;
+  transform: scaleY(.26);
+  transition: none;
 }
 .advent-tile.is-opening .advent-env__flap::before,
 .advent-tile.is-open .advent-env__flap::before {
-  background:
-    repeating-linear-gradient(45deg, rgba(241, 207, 107, 0.22) 0 1px, transparent 1px 6px),
-    repeating-linear-gradient(-45deg, rgba(241, 207, 107, 0.22) 0 1px, transparent 1px 6px),
-    linear-gradient(0deg, #7a2219, #4e140f);
+  background: #792820;
 }
 .advent-tile.is-opening .advent-env__letter { transform: translateY(-24%); }
-.advent-tile.is-open .advent-env__letter { transform: translateY(-12%); transition-delay: 0s; }
+.advent-tile.is-open .advent-env__letter { transform: translateY(-15%) rotate(-2deg); transition-delay: 0s; }
 .advent-tile.is-open .advent-env__front { box-shadow: 0 -3px 6px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(241, 207, 107, 0.35); }
 
 /* --- Gift boxes (Saturdays) and the 24th --- */
@@ -6233,62 +6221,83 @@ body.menu-open .delivery-fab {
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
 }
 .advent-box__bow svg { display: block; width: 100%; height: auto; }
-.advent-box__tissue {
+.advent-box__opened {
   position: absolute;
-  top: 24%;
-  right: 16%;
-  left: 16%;
-  height: 20%;
-  background: linear-gradient(160deg, #fffdf8 0%, #f6dc8a 100%);
-  clip-path: polygon(0 100%, 8% 30%, 22% 70%, 36% 5%, 50% 60%, 64% 0, 78% 65%, 92% 20%, 100% 100%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   opacity: 0;
-  transform: translateY(70%);
-  transition: transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) 0.9s, opacity 0.3s ease 0.9s;
+  filter: drop-shadow(0 4px 3px #46190e55);
 }
-.advent-tile.is-opening .advent-box__tissue,
-.advent-tile.is-open .advent-box__tissue { opacity: 1; transform: translateY(0); }
-.advent-tile--grand .advent-box__tissue { display: none; }
-.advent-box__panda {
-  position: absolute;
-  bottom: 40%;
-  left: 50%;
-  width: 92%;
-  height: auto;
-  opacity: 0;
-  transform: translate(-50%, 50%) scale(0.6);
-  transition: transform 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) 0.9s, opacity 0.3s ease 0.9s;
+.advent-tile.is-open .advent-box__opened { opacity: 1; }
+.advent-tile.is-open .advent-box__body,
+.advent-tile.is-open .advent-box__lid { visibility: hidden; }
+.advent-tile:is(.advent-tile--box,.advent-tile--grand).is-open .advent-tile__plate {
+  top: 69%;
+  left: 44%;
+  width: clamp(22px,35%,43px);
 }
-.advent-tile--box.is-opening,
-.advent-tile--grand.is-opening { animation: advent-shake 0.4s ease; }
-.advent-tile.is-opening .advent-box__bow,
-.advent-tile.is-open .advent-box__bow { transform: translateX(-50%) scale(0) rotate(-40deg); }
-.advent-tile.is-opening .advent-box__ribbon--lid,
-.advent-tile.is-open .advent-box__ribbon--lid { transform: translateX(-50%) scaleY(0); }
+/* The bow travels with the lid so the parcel opens as one object. */
+.advent-box__body, .advent-box__lid { z-index: 2; }
 .advent-tile.is-opening .advent-box__lid,
 .advent-tile.is-open .advent-box__lid {
   opacity: 0;
-  transform: translate(-10%, -150%) rotate(-18deg);
+  transform: translate(14%, -155%) rotate(15deg);
+  transition: transform .38s cubic-bezier(.2,.76,.25,1) .04s, opacity .2s ease .2s;
 }
-.advent-tile.is-opening .advent-box__rays { animation: advent-rays 1.2s ease 0.55s forwards; }
-.advent-tile.is-opening .advent-box__panda,
-.advent-tile.is-open .advent-box__tissue {
+.advent-tile--grand.is-opening .advent-box__lid { transition-delay: .34s, .54s; }
+.advent-tile.is-opening .advent-box__rays { animation: advent-rays .65s ease .22s both; }
+.advent-slips { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.advent-slip {
+  --rise-x: 0%;
+  --tilt: -3deg;
   position: absolute;
-  top: 24%;
-  right: 16%;
-  left: 16%;
-  height: 20%;
-  background: linear-gradient(160deg, #fffdf8 0%, #f6dc8a 100%);
-  clip-path: polygon(0 100%, 8% 30%, 22% 70%, 36% 5%, 50% 60%, 64% 0, 78% 65%, 92% 20%, 100% 100%);
-  opacity: 0;
-  transform: translateY(70%);
-  transition: transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) 0.9s, opacity 0.3s ease 0.9s;
+  left: 12%;
+  top: 26%;
+  width: 76%;
+  min-height: 46%;
+  padding: 7% 2%;
+  border-radius: 3px;
+  background: linear-gradient(140deg,#fffaf0,#f6e3bb);
+  box-shadow: 0 2px 7px #46181855, inset 0 0 0 1px #d0aa65;
+  font: 500 clamp(.68rem,1.4vw,1.15rem)/1.2 "Fraunces",Georgia,serif;
+  color: #8b3128;
+  transform-origin: 50% 100%;
+  animation: advent-slip-rise .32s cubic-bezier(.18,.79,.28,1) .12s both;
 }
-.advent-tile.is-opening .advent-box__tissue,
-.advent-tile.is-open .advent-box__tissue { opacity: 1; transform: translateY(0); }
-.advent-tile--grand .advent-box__tissue { display: none; }
-.advent-box__panda {
-  opacity: 1;
-  transform: translate(-50%, 12%) scale(1);
+.advent-tile--door .advent-slip { top: 8%; }
+.advent-slip img { display: block; width: 65%; height: clamp(20px,3.5vw,46px); margin: 2% auto 0; object-fit: contain; mix-blend-mode: multiply; }
+.advent-tile--door.is-opening .advent-env__letter { visibility: hidden; }
+.advent-tile--box .advent-slip:first-child { --rise-x: -16%; --tilt: -13deg; }
+.advent-tile--box .advent-slip + .advent-slip { --rise-x: 20%; --tilt: 12deg; animation-delay: .19s; background: #f5e9cc; }
+.advent-tile--grand .advent-slip { animation-delay: .39s; }
+.advent-visitor {
+  --gait: .42s;
+  position: absolute;
+  z-index: 6;
+  bottom: 57%;
+  left: -46%;
+  width: 72%;
+  pointer-events: none;
+  animation: advent-nudge .82s ease-in-out both;
+}
+.advent-visitor.is-walking .advent-walker__leg--lf { animation: advent-paw-tap .82s ease-in-out both; }
+@keyframes advent-paw-tap {
+  0%, 27%, 80%, 100% { transform: rotate(0deg); }
+  14% { transform: rotate(12deg); }
+  42% { transform: rotate(-38deg); }
+  54% { transform: rotate(-23deg); }
+}
+@keyframes advent-nudge {
+  0% { opacity: 0; transform: translateX(-80%); }
+  15% { opacity: 1; }
+  42% { transform: translateX(-8%) rotate(-4deg); }
+  53% { transform: translateX(3%) rotate(5deg); }
+  78%, 100% { opacity: 1; transform: translateX(-4%) rotate(-2deg); }
+}
+@keyframes advent-slip-rise {
+  from { opacity: 0; transform: translate(0,30%) scale(.7); }
+  to { opacity: 1; transform: translate(var(--rise-x),-56%) rotate(var(--tilt)); }
 }
 
 /* --- Sundays: sleeping panda --- */
@@ -6305,18 +6314,29 @@ body.menu-open .delivery-fab {
   box-shadow: inset 0 0 0 1px rgba(241, 207, 107, 0.18);
 }
 .advent-sleeper { width: 100%; height: auto; overflow: visible; }
+.advent-sleeper__zzz text { animation: advent-sleep-drift 2.7s ease-in-out infinite; }
+.advent-sleeper__zzz text:nth-child(2) { animation-delay: -.5s; }
+.advent-sleeper__zzz text:nth-child(3) { animation-delay: -1s; }
+.advent-sleeper__eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(0);
+  transition: transform .16s ease-out;
+}
+.advent-tile.is-awake .advent-sleeper__eye { transform: scaleY(1); }
+.advent-tile.is-awake .advent-sleeper__lid,
+.advent-tile.is-awake .advent-sleeper__zzz { visibility: hidden; }
+.advent-tile.is-awake .advent-sleeper__zzz text,
+.advent-tile.is-awake .advent-sleeper__body { animation-play-state: paused; }
+@keyframes advent-sleep-drift {
+  0%, 100% { opacity: .55; transform: translateY(1px); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
 .advent-sleeper__body {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: advent-breathe 3.4s ease-in-out infinite;
+  animation: advent-breathe 4s ease-in-out infinite;
 }
-.advent-sleeper__z text {
-  opacity: 0;
-  animation: advent-z 3.4s ease-in-out infinite;
-}
-.advent-sleeper__z text:nth-child(2) { animation-delay: 0.5s; }
-.advent-sleeper__z text:nth-child(3) { animation-delay: 1s; }
-.advent-sleeper__cloud { opacity: 0.9; }
 .advent-rest__label {
   color: rgba(251, 238, 224, 0.7);
   font-size: 9px;
@@ -6451,39 +6471,51 @@ body.advent-open { overflow: hidden; }
   font-weight: 400;
 }
 .advent-reveal__stage {
+  margin: 15px 0;
+  padding: 17px;
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 7px, #ffcc8b09 7px 8px),
+    linear-gradient(140deg, #a44033, #702321 70%, #562021);
+  box-shadow: inset 0 0 0 1px #74322c;
+}
+.advent-offers { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.advent-offer {
+  --tilt: 0deg;
   position: relative;
-  margin: 16px 0 14px;
-  padding: 18px 18px 20px;
-  overflow: hidden;
-  border-radius: 16px;
-  background: radial-gradient(circle at 50% 30%, #fff6dc, #f6ead0);
-  text-align: center;
-}
-.advent-mystery { position: relative; display: inline-block; }
-.advent-mystery__panda { display: block; width: 116px; height: auto; margin: 0 auto; }
-.advent-mystery__bubble {
-  position: absolute;
-  top: 6px;
-  right: -26px;
   display: grid;
-  place-items: center;
-  min-width: 34px;
-  height: 34px;
-  padding: 0 8px;
-  border-radius: 999px;
-  background: var(--red);
-  color: #fff7e8;
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 1.1rem;
+  align-items: center;
+  padding: 18px 20px;
+  border-radius: 4px;
+  color: #40291f;
+  background: radial-gradient(ellipse at 0% 100%, #f4d89e60, transparent 65%), #fff7e6;
+  box-shadow: inset 0 0 0 1px #bf924b, inset 0 0 0 4px #fff7e6, inset 0 0 0 5px #ba90464d, 0 4px 10px #370d1040;
+  transform: rotate(var(--tilt));
 }
-.advent-reveal.is-visible .advent-mystery__panda { animation: advent-pop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) both 0.2s; }
-.advent-reveal.is-visible .advent-mystery__bubble { animation: advent-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both 0.55s; }
-.advent-mystery__text { display: grid; gap: 4px; margin: 12px 0 0; }
-.advent-mystery__text strong { font-size: 15px; }
-.advent-mystery__text span { color: var(--dim); font-size: 13px; }
-.advent-offers { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; text-align: left; }
-.advent-offer { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: #fffaf0; }
-.advent-offer span { color: var(--dim); font-size: 13px; }
+.advent-offer.has-photo { grid-template-columns: minmax(68px,.78fr) minmax(0,1.4fr); gap: 14px; }
+.advent-offer__photo {
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.advent-offer__copy { display: grid; gap: 4px; overflow-wrap: anywhere; }
+.advent-offer__benefit {
+  color: #922e25;
+  font: 500 clamp(1.8rem,4.5vw,2.65rem)/1.04 "Fraunces", Georgia, serif;
+  letter-spacing: -.045em;
+}
+.advent-offer__name { font-size: 1rem; line-height: 1.25; }
+.advent-offer small { color: #645348; font-size: .81rem; line-height: 1.38; }
+.advent-reveal[data-kind="box"] .advent-offer:first-child { --tilt: -1.3deg; }
+.advent-reveal[data-kind="box"] .advent-offer + .advent-offer { --tilt: 1.25deg; }
+.advent-reveal[data-kind="box"] .advent-offer__photo { height: 94px; }
+.advent-reveal.is-unwrapping .advent-offer { animation: advent-ticket-arrive .35s cubic-bezier(.18,.8,.27,1) both; }
+.advent-reveal.is-unwrapping .advent-offer + .advent-offer { animation-delay: .06s; }
+@keyframes advent-ticket-arrive {
+  from { opacity: .3; transform: translateY(16px) rotate(calc(var(--tilt) * 4)); }
+  to { opacity: 1; transform: rotate(var(--tilt)); }
+}
 .advent-reveal__valid { margin: 0 0 18px; color: var(--green); font-size: 13px; font-weight: 600; }
 .advent-reveal__valid.is-expired { color: var(--dim); }
 .advent-reveal__actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -6491,16 +6523,10 @@ body.advent-open { overflow: hidden; }
 .advent-reveal__secondary { border-color: var(--line); background: transparent; }
 
 /* --- Keyframes --- */
-@keyframes advent-snow-off {
-  to { opacity: 0; transform: translate(8px, 26px) rotate(14deg); }
-}
 @keyframes advent-bulb {
   0%, 100% { opacity: 1; }
   45% { opacity: 0.45; }
   60% { opacity: 0.9; }
-}
-@keyframes advent-rays-spin {
-  to { transform: rotate(360deg); }
 }
 @keyframes advent-twinkle {
   0%, 100% { opacity: 1; transform: scale(1); }
@@ -6519,28 +6545,23 @@ body.advent-open { overflow: hidden; }
   100% { opacity: 0; }
 }
 @keyframes advent-gait {
-  0% { transform: rotate(-17deg) translateY(0); }
-  55% { transform: rotate(15deg) translateY(0); }
-  72% { transform: rotate(6deg) translateY(-4px); }
-  88% { transform: rotate(-10deg) translateY(-3px); }
-  100% { transform: rotate(-17deg) translateY(0); }
+  0%, 100% { transform: translateY(0) rotate(-17deg); }
+  49% { transform: translateY(1px) rotate(16deg); }
+  64% { transform: translateY(-3px) rotate(20deg); }
+  81% { transform: translateY(-5px) rotate(-3deg); }
 }
 @keyframes advent-bob {
-  from { transform: translateY(0) rotate(-0.8deg); }
-  to { transform: translateY(1.6px) rotate(0.8deg); }
+  from { transform: translateY(-0.7px) rotate(-0.65deg); }
+  to { transform: translateY(1.2px) rotate(0.65deg); }
 }
 @keyframes advent-head {
-  from { transform: rotate(-2deg) translateY(0); }
-  to { transform: rotate(2deg) translateY(1px); }
+  from { transform: translateY(-0.5px) rotate(-1.6deg); }
+  to { transform: translateY(1.5px) rotate(1.8deg); }
 }
 @keyframes advent-nod {
   0%, 100% { transform: rotate(0); }
   30% { transform: rotate(8deg); }
   60% { transform: rotate(-3deg); }
-}
-@keyframes advent-scarf {
-  from { transform: rotate(-6deg) skewY(-4deg); }
-  to { transform: rotate(8deg) skewY(4deg); }
 }
 @keyframes advent-blink {
   0%, 92%, 100% { transform: scaleY(0); }
@@ -6549,12 +6570,6 @@ body.advent-open { overflow: hidden; }
 @keyframes advent-breathe {
   0%, 100% { transform: scale(1, 1); }
   50% { transform: scale(1.015, 1.045); }
-}
-@keyframes advent-z {
-  0% { opacity: 0; transform: translate(0, 4px); }
-  30% { opacity: 1; }
-  80% { opacity: 0.2; }
-  100% { opacity: 0; transform: translate(6px, -8px); }
 }
 @keyframes advent-peek {
   0%, 70%, 100% { transform: translateY(0) rotate(0); }
@@ -6573,13 +6588,6 @@ body.advent-open { overflow: hidden; }
   60% { transform: rotate(-3deg) scale(1.04); }
   80% { transform: rotate(2deg) scale(1.02); }
 }
-@keyframes advent-wiggle {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-4px) rotate(-2deg); }
-  40% { transform: translateX(4px) rotate(2deg); }
-  60% { transform: translateX(-3px); }
-  80% { transform: translateX(3px); }
-}
 @keyframes advent-glow {
   0% { opacity: 0; transform: scale(0.5); }
   55% { opacity: 1; transform: scale(1.15); }
@@ -6590,39 +6598,29 @@ body.advent-open { overflow: hidden; }
   40% { opacity: 1; }
   100% { opacity: 0; transform: scale(1.3) rotate(40deg); }
 }
-@keyframes advent-today {
-  0%, 100% { box-shadow: 0 0 0 2px var(--gold-soft), 0 0 0 0 rgba(241, 207, 107, 0.5); }
-  50% { box-shadow: 0 0 0 2px var(--gold-soft), 0 0 0 9px rgba(241, 207, 107, 0); }
-}
-@keyframes advent-pop {
-  0% { opacity: 0; transform: scale(0.4) rotate(-10deg); }
-  100% { opacity: 1; transform: scale(1) rotate(0); }
+@keyframes advent-glint {
+  from { opacity: 0; background-position: 120% 0; }
+  18%, 70% { opacity: .9; }
+  to { opacity: 0; background-position: -20% 0; }
 }
 
 /* --- Responsive --- */
-@media (max-width: 1360px) {
-  .advent__tree { left: -80px; width: 138px; }
-}
 @media (max-width: 1180px) {
-  .advent__tree { display: none; }
+  .advent__tree { --tree-width: 56px; left: 8px; bottom: 0; }
 }
 @media (max-width: 980px) {
-  .advent__stage { padding: 52px 32px 76px; }
-  .advent__tree { display: none; }
+  .advent__stage { padding: 52px 32px 94px; }
   .advent__board { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 14px; }
 }
 @media (max-width: 640px) {
   .advent { padding: 72px 16px 64px; }
   .advent__head { margin-bottom: 92px; }
-  .advent__stage { padding: 40px 18px 64px; border-radius: 18px; }
-  .advent__tree { display: none; }
+  .advent__panda { top: -76px; right: 22px; width: 130px; }
+  .advent__stage { padding: 40px 18px 76px; border-radius: 18px; }
+  .advent__walkway { height: 70px; left: 54px; }
+  .advent__tree { --tree-width: 45px; left: 4px; }
   .advent-walker { width: 86px; }
   .advent-env__letter small { display: none; }
-  .advent-env__front {
-    -webkit-mask-image: radial-gradient(circle 6px at 50% 0, transparent 96%, #000 100%);
-    mask-image: radial-gradient(circle 6px at 50% 0, transparent 96%, #000 100%);
-  }
-  .advent__panda { top: -76px; right: 22px; width: 130px; }
   .advent__cloud { width: 120px; }
   .advent__cloud--a { display: none; }
   .advent__board { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 12px; }
@@ -6630,6 +6628,17 @@ body.advent-open { overflow: hidden; }
   .advent-steps__sep { display: none; }
   .advent-reveal__card { padding: 30px 20px 22px; }
   .advent-reveal__day { font-size: 3.2rem; }
+}
+
+@media (max-width: 460px) {
+  .advent-reveal__stage { padding: 12px; }
+  .advent-offer { padding: 13px 15px; }
+  .advent-offer.has-photo { grid-template-columns: minmax(60px,.68fr) minmax(0,1.4fr); gap: 3px 12px; }
+  .advent-offer.has-photo .advent-offer__copy { display: contents; }
+  .advent-offer.has-photo .advent-offer__photo { grid-row: 1 / 3; height: 84px; }
+  .advent-offer.has-photo .advent-offer__benefit { grid-column: 2; align-self: end; }
+  .advent-offer.has-photo .advent-offer__name { grid-column: 2; align-self: start; }
+  .advent-offer.has-photo small { grid-column: 1 / -1; margin-top: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
