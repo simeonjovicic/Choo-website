@@ -3934,11 +3934,14 @@
     return Date.UTC(get("year"), get("month") - 1, get("day"));
   }
 
-  // Preview (all doors unlocked) only on local/preview hosts, so real offers can't be peeked at on the live site.
+  // Keep the client’s branch preview on December 5, even outside the campaign season.
   const params = new URLSearchParams(window.location.search);
-  const previewHost = /^(localhost|127\.0\.0\.1|\[::1\])$|\.pages\.dev$/.test(window.location.hostname);
-  const preview = previewHost && params.get("advent") === "preview";
-  const previewDay = Math.min(24, Math.max(1, Number(params.get("advent-day")) || 24));
+  const host = window.location.hostname;
+  const clientPreview = host === "feature-adventskalender.choo-website.pages.dev";
+  const previewHost = /^(localhost|127\.0\.0\.1|\[::1\])$|\.pages\.dev$/.test(host);
+  const preview = clientPreview || (previewHost && params.get("advent") === "preview");
+  const demoDay = 5;
+  const previewDay = clientPreview ? demoDay : Math.min(24, Math.max(1, Number(params.get("advent-day")) || demoDay));
   const today = preview ? Date.UTC(YEAR, 11, previewDay) : viennaToday();
 
   if (!preview && (today < SEASON_START || today >= SEASON_END)) return;
