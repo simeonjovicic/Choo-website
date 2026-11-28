@@ -3934,10 +3934,10 @@
     return Date.UTC(get("year"), get("month") - 1, get("day"));
   }
 
-  // Keep the client’s branch preview on December 5, even outside the campaign season.
+  // Cloudflare links to each deployment by hash and to the latest branch build by name.
   const params = new URLSearchParams(window.location.search);
   const host = window.location.hostname;
-  const clientPreview = host === "feature-adventskalender.choo-website.pages.dev";
+  const clientPreview = /^(?:[a-f0-9]{8}|feature-adventskalender)\.choo-website\.pages\.dev$/.test(host);
   const previewHost = /^(localhost|127\.0\.0\.1|\[::1\])$|\.pages\.dev$/.test(host);
   const preview = clientPreview || (previewHost && params.get("advent") === "preview");
   const demoDay = 5;
