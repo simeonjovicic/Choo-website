@@ -5638,28 +5638,12 @@ body.menu-open .delivery-fab {
   line-height: 1.7;
 }
 .advent__countdown {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   margin: 22px 0 0;
-  padding: 6px 14px;
-  border: 1px solid var(--red);
-  border-radius: 999px;
-  color: var(--red);
-  font-size: 11px;
+  color: var(--dim);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 .advent__countdown:empty { display: none; }
-.advent__preview {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--red);
-  color: #fff7e8;
-  font-size: 9px;
-  letter-spacing: 0.14em;
-}
 
 /* The calendar board: a red lacquer object on the paper page */
 .advent__stage {
@@ -5860,15 +5844,20 @@ body.menu-open .delivery-fab {
 }
 
 /* How it works — same language as the student-discount steps */
+.advent__steps-title {
+  margin: 24px 0 10px;
+  font-size: 17px;
+}
 .advent__steps {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 14px 22px;
-  margin: 44px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
+  text-align: start;
 }
 .advent-step {
   display: flex;
@@ -5914,9 +5903,9 @@ body.menu-open .delivery-fab {
 }
 .advent__rules {
   max-width: 640px;
-  margin: 6px auto 0;
-  color: var(--dim);
-  font-size: 12px;
+  margin: 14px auto 0;
+  color: var(--ink);
+  font-size: 14px;
   line-height: 1.6;
   text-align: center;
 }
@@ -6658,13 +6647,7 @@ body.advent-open { overflow: hidden; }
     padding: 8px calc(var(--corner-panda-width) + 18px) 8px 0;
   }
   .advent__countdown {
-    flex-wrap: wrap;
-    gap: 3px 7px;
     margin: 0;
-    padding: 5px 10px;
-    border-radius: 14px;
-    font-size: .72rem;
-    letter-spacing: .035em;
     line-height: 1.35;
   }
   .advent__stage { padding: 29px clamp(10px, 3.2vw, 18px) 66px; border-radius: 16px; }
@@ -6689,7 +6672,7 @@ body.advent-open { overflow: hidden; }
     justify-content: stretch;
     gap: 0;
     max-width: 32rem;
-    margin: 20px auto 0;
+    margin: 0;
   }
   .advent-step { padding: 9px 3px; gap: 12px; }
   .advent-step + .advent-steps__sep + .advent-step { border-top: 1px solid var(--line); }
@@ -6699,7 +6682,7 @@ body.advent-open { overflow: hidden; }
   .advent-steps__sep { display: none; }
   .advent__bag, .advent__rules { max-width: 32rem; text-align: start; }
   .advent__bag { margin: 14px auto 4px; line-height: 1.4; }
-  .advent__rules { margin: 0 auto; }
+  .advent__rules { margin: 10px 0 0; }
 }
 
 @media (min-width: 520px) and (max-width: 640px) {

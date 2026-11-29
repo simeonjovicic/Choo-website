@@ -102,7 +102,7 @@
       "advent.eyebrow": "Advent calendar 2026",
       "advent.title": "24 doors to Christmas.",
       "advent.text": "From 1 December open one red envelope a day — each offer is valid in store on its day only.",
-      "advent.steps": "How it works",
+      "advent.steps": "How to redeem the offer",
       "advent.step1": "Follow Choo",
       "advent.step1Sub": "on Instagram",
       "advent.step2": "Share the story",
@@ -116,7 +116,6 @@
       "advent.countdownToday": "Today: door {day}",
       "advent.countdownRest": "Closed today — the next door opens tomorrow.",
       "advent.countdownDone": "Thanks for joining — happy holidays!",
-      "advent.preview": "Preview",
       "advent.week": "Week {n}",
       "advent.week1": "Snacks & sweets",
       "advent.week2": "K-food & Asian basics",
@@ -301,7 +300,7 @@
       "advent.eyebrow": "Adventskalender 2026",
       "advent.title": "24 Türchen bis Weihnachten.",
       "advent.text": "Ab 1. Dezember jeden Tag ein rotes Kuvert öffnen – das Angebot gilt nur an seinem Tag im Markt.",
-      "advent.steps": "So funktioniert's",
+      "advent.steps": "So löst du das Angebot ein",
       "advent.step1": "Choo folgen",
       "advent.step1Sub": "auf Instagram",
       "advent.step2": "Story teilen",
@@ -315,7 +314,6 @@
       "advent.countdownToday": "Heute: Türchen {day}",
       "advent.countdownRest": "Heute ist Ruhetag – morgen geht's weiter.",
       "advent.countdownDone": "Danke fürs Mitmachen – frohe Feiertage!",
-      "advent.preview": "Vorschau",
       "advent.week": "Woche {n}",
       "advent.week1": "Snacks & Süßes",
       "advent.week2": "K-Food & Asia-Basics",
@@ -500,7 +498,7 @@
       "advent.eyebrow": "2026 降临节日历",
       "advent.title": "圣诞倒数 24 天。",
       "advent.text": "12 月 1 日起每天拆一个红包——每个优惠仅限当天在店内使用。",
-      "advent.steps": "参与方式",
+      "advent.steps": "如何兑换优惠",
       "advent.step1": "关注 Choo",
       "advent.step1Sub": "在 Instagram 上",
       "advent.step2": "分享快拍",
@@ -514,7 +512,6 @@
       "advent.countdownToday": "今天：第 {day} 扇门",
       "advent.countdownRest": "今天休息——明天继续开门。",
       "advent.countdownDone": "感谢参与——节日快乐！",
-      "advent.preview": "预览",
       "advent.week": "第 {n} 周",
       "advent.week1": "零食与甜点",
       "advent.week2": "韩食与亚洲基础",
@@ -4124,7 +4121,7 @@
       const entry = DAYS.find((item) => item.time === today);
       text = entry?.kind === "rest" ? tr("advent.countdownRest") : tr("advent.countdownToday", { day: entry?.day });
     }
-    node.innerHTML = `${preview ? `<span class="advent__preview">${escapeHtml(tr("advent.preview"))}</span>` : ""}${escapeHtml(text)}`;
+    node.textContent = text;
   }
 
   /* ---------- Toast ---------- */
