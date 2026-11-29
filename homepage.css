@@ -6192,7 +6192,7 @@ body.menu-open .delivery-fab {
 }
 .advent-box__rays {
   position: absolute;
-  inset: -40%;
+  inset: -40% 0;
   background: repeating-conic-gradient(from 0deg, rgba(255, 240, 200, 0.75) 0deg 7deg, transparent 7deg 22deg);
   -webkit-mask-image: radial-gradient(circle, #000 10%, transparent 62%);
   mask-image: radial-gradient(circle, #000 10%, transparent 62%);
