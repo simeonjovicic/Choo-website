@@ -97,7 +97,7 @@ const recipePayload = {
   cookMinutes: 15,
   totalMinutes: 25,
   difficulty: "medium",
-  tags: ["spicy", "quick"],
+  tags: ["spicy", "quick", "crud-test"],
   imageIds: [],
   translations: [
     {
@@ -185,7 +185,7 @@ describe("recipe backend", () => {
     const created = await create.json<{ recipe: { recipeId: string; slug: string } }>();
     expect(created.recipe.slug).toBe("mapo-test");
 
-    const publicList = await handleApiRequest(request("/api/recipes?tag=spicy&lang=en"), env, deps);
+    const publicList = await handleApiRequest(request("/api/recipes?tag=crud-test&lang=en"), env, deps);
     expect(publicList.status).toBe(200);
     await expect(publicList.json()).resolves.toMatchObject({ recipes: [expect.objectContaining({ slug: "mapo-test" })] });
 

@@ -62,8 +62,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.google.com" />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600&amp;family=Sora:wght@600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600&amp;family=Sora:wght@600;700&amp;display=swap" />
   <link rel="preload" as="image" type="image/png" href="images/HERO_BG.png" media="(min-width: 701px)" fetchpriority="high" />
   <link rel="preload" as="image" type="image/png" href="images/HERO_BG-Mobile.png" media="(max-width: 700px)" fetchpriority="high" />
   <link rel="preload" as="image" href="fortnite.svg" />
@@ -322,6 +321,99 @@
 
     </section>
 
+    <section class="advent" id="advent" aria-labelledby="advent-title" data-advent hidden>
+      <header class="advent__head">
+        <p class="section-eyebrow"><span class="cn" aria-hidden="true">圣诞</span> · <span data-i18n="advent.eyebrow">Advent calendar 2026</span></p>
+        <h2 id="advent-title" class="advent__title" data-i18n="advent.title">24 doors to Christmas.</h2>
+        <p class="advent__text" data-i18n="advent.text">From 1 December open one red envelope a day — each offer is valid in store on its day only.</p>
+        <div class="advent__redeem">
+        <h3 class="advent__steps-title" id="advent-steps-title" data-i18n="advent.steps">How to redeem the offer</h3>
+        <ol class="advent__steps" aria-labelledby="advent-steps-title">
+          <li class="advent-step">
+            <span class="advent-step__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></span>
+            <span><b data-i18n="advent.step1">Follow Choo</b><small data-i18n="advent.step1Sub">on Instagram</small></span>
+          </li>
+          <li class="advent-steps__sep" aria-hidden="true">›</li>
+          <li class="advent-step">
+            <span class="advent-step__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 2.2"/><path d="M12 15.5v-7M9 11.5l3-3 3 3"/></svg></span>
+            <span><b data-i18n="advent.step2">Share the story</b><small data-i18n="advent.step2Sub">Repost the daily post &amp; tag Choo</small></span>
+          </li>
+          <li class="advent-steps__sep" aria-hidden="true">›</li>
+          <li class="advent-step">
+            <span class="advent-step__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/><path d="M12 11.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 13.6l2-.3z"/></svg></span>
+            <span><b data-i18n="advent.step3">Show it at checkout</b><small data-i18n="advent.step3Sub">Redeem the offer right away</small></span>
+          </li>
+        </ol>
+        </div>
+        <p class="advent__rules" data-i18n="advent.rules">Valid only on the day of the post · each offer once per person · while stocks last · closed on Sundays</p>
+        <div class="advent__status">
+          <p class="advent__countdown" data-advent-countdown aria-live="polite"></p>
+        </div>
+      </header>
+
+      <div class="advent__stage">
+        <div class="advent__bg" aria-hidden="true">
+          <canvas class="advent__snow" data-advent-snow></canvas>
+          <img class="advent__cloud advent__cloud--a" src="assets/advent/cloud.svg" alt="" width="160" height="70" loading="lazy" decoding="async" />
+          <img class="advent__cloud advent__cloud--b" src="assets/advent/cloud.svg" alt="" width="160" height="70" loading="lazy" decoding="async" />
+          <div class="advent__drift"><canvas data-advent-drift></canvas></div>
+        </div>
+        <div class="advent__walkway" data-advent-walkway aria-hidden="true"><span class="advent__prints" data-advent-prints></span></div>
+        <div class="advent__tree" data-advent-tree aria-hidden="true"></div>
+        <svg class="advent__panda" data-advent-panda viewBox="0 0 200 150" width="200" height="150" aria-hidden="true" focusable="false">
+          <path fill="#25252b" d="M44 77c-13-3-18-13-16-24 1-12 10-19 20-18 11 1 19 11 19 23zm91-18c0-13 8-23 20-23 13 0 21 11 19 23-1 10-12 18-21 19z"/>
+          <path fill="#565056" d="M34 55c0-8 5-13 12-13 5 0 8 3 10 7-8-3-16 2-18 9zm116-6c5-9 17-7 19 4-5-4-10-5-16-1z"/>
+          <path fill="#efe9da" d="M37 106c-1-17 4-32 16-43 13-13 29-19 48-19 22-1 43 9 54 25 6 9 9 20 8 30l3 8-3-1 2 7-3-1c-2 18-16 31-34 36-16 5-37 5-54 0-17-5-32-15-36-30l-4 1 3-8-3 1z"/>
+          <path fill="#c7baaa" d="M43 118c13 17 32 23 56 24 25 0 48-8 60-24-4 17-17 27-34 32-18 5-39 4-55-2-14-5-23-14-27-30z"/>
+          <path fill="#25252b" d="M57 98c3-10 12-20 22-22 7-1 13 4 12 12-1 8-10 19-18 25-6 4-13 3-16-2-2-4-2-9 0-13zm52-12c0-8 6-12 13-9 10 4 19 17 21 26 1 7-2 12-8 13-7 1-14-6-20-13-4-6-6-12-6-17z"/>
+          <ellipse cx="77" cy="93" rx="7.2" ry="6" fill="#bda98b"/><ellipse cx="123" cy="93" rx="7.2" ry="6" fill="#bda98b"/>
+          <g data-pupil><circle cx="77" cy="93" r="4.9" fill="#18191b"/><circle cx="78.6" cy="91.3" r="1.6" fill="#fff9e8"/></g>
+          <g data-pupil><circle cx="123" cy="93" r="4.9" fill="#18191b"/><circle cx="124.6" cy="91.3" r="1.6" fill="#fff9e8"/></g>
+          <ellipse class="advent-eye__lid" cx="77" cy="93" rx="8.5" ry="7" fill="#25252b"/>
+          <ellipse class="advent-eye__lid" cx="123" cy="93" rx="8.5" ry="7" fill="#25252b"/>
+          <path fill="#fff6e6" d="M77 119c0-10 10-17 22-17 14-1 25 7 25 16 0 10-12 17-25 16-12 0-22-6-22-15z"/>
+          <path fill="#272529" d="M90 111c4-3 14-4 19-1 2 2 1 5-2 8l-5 3c-3 1-7-2-10-5-2-2-3-4-2-5z"/>
+          <path fill="none" stroke="#73675f" stroke-width="1.6" stroke-linecap="round" d="M100 120v4m0 0c-2 3-6 4-10 2m10-2c3 3 7 4 10 1m-58-11 5 5m-2-7 5 4m83-1-4 4"/>
+          <path fill="#af372c" d="M43 64c5-30 27-51 54-52 21-2 36 6 47 14 13 10 21 19 30 33l-12 8c-7-12-15-19-23-22l1 10c-37-11-69-5-97 9z"/>
+          <path fill="#c34a3c" d="M51 52c11-25 28-35 48-36 14-1 26 3 35 9-17-1-28 4-37 14z"/>
+          <path fill="#f5eddd" d="M39 59c24-12 56-19 83-17 13 1 23 3 29 6 5 2 5 12 0 14-25-9-56-7-80 0-12 3-21 7-28 9-5 1-8-8-4-12z"/>
+          <path fill="#f5eddd" d="M164 57c6-4 15-1 17 5s-2 14-9 15c-8 0-13-5-12-11 0-4 1-7 4-9z"/>
+          <path fill="#25252b" d="M38 147c1-9 10-16 21-16 12 0 20 7 20 17l-2 2H39zm83 1c0-10 8-17 20-17s21 6 22 16l-1 3h-39z"/>
+          <path fill="none" stroke="#746d70" stroke-linecap="round" d="m45 145 4-4m2 5 4-5m94 5 3-4m3 4 2-3"/>
+        </svg>
+        <div class="advent__board" data-advent-board></div>
+      </div>
+
+      <p class="advent__bag" data-i18n="advent.bag">Every shopping day · Free Choo bag with a €10 purchase</p>
+
+      <div class="advent-toast" data-advent-toast role="status" aria-live="polite"></div>
+
+      <div class="advent-reveal" data-advent-reveal hidden>
+        <div class="advent-reveal__backdrop" data-advent-close></div>
+        <canvas class="advent-reveal__sparks" data-advent-sparks aria-hidden="true"></canvas>
+        <div class="advent-reveal__card" role="dialog" aria-modal="true" aria-labelledby="advent-reveal-title" data-advent-card>
+          <button class="advent-reveal__close" type="button" data-advent-close data-i18n-aria-label="advent.close" aria-label="Close">&times;</button>
+          <div class="advent-reveal__date">
+            <span class="advent-reveal__day" data-advent-reveal-day>1</span>
+            <span class="advent-reveal__month">
+              <b data-advent-reveal-weekday>Tuesday</b>
+              <span data-advent-reveal-month>December</span>
+            </span>
+          </div>
+          <div class="advent-reveal__content">
+            <p class="advent-reveal__theme" data-advent-reveal-theme></p>
+            <h3 id="advent-reveal-title" class="advent-reveal__title" data-advent-reveal-title></h3>
+            <div class="advent-reveal__stage" data-advent-reveal-stage></div>
+            <p class="advent-reveal__valid" data-advent-reveal-valid></p>
+          </div>
+          <div class="advent-reveal__actions">
+            <a class="btn btn-dark" href="https://www.instagram.com/choo.asiamarket/" target="_blank" rel="noopener" data-i18n="advent.instagram">Choo on Instagram ↗</a>
+            <button class="btn advent-reveal__secondary" type="button" data-advent-close data-i18n="advent.back">Back to the calendar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="fresh" id="fresh" aria-labelledby="fresh-title">
       <div class="fresh__head">
         <p class="section-eyebrow" data-i18n="fresh.eyebrow">Fresh in store</p>
@@ -464,11 +556,17 @@
         <aside class="events__rail" aria-label="Chinese festival timeline">
           <div class="events__rail-main">
             <span class="eyebrow" data-i18n="events.eyebrow">04 - Chinese calendar</span>
-            <h2 data-i18n="events.title">Traditional festivals in 2026.</h2>
+            <h2 data-events-title>Chinese festivals and holidays.</h2>
             <p data-i18n="events.text">Starts with the next three dates, then lets you jump month by month.</p>
           </div>
           <div>
-            <span class="events__year">2026</span>
+            <div class="events__year-row">
+              <span class="events__year" data-event-year-label>2026</span>
+              <span class="events__year-nav">
+                <button type="button" class="events__year-btn" data-event-year-step="-1" aria-label="Previous year">&larr;</button>
+                <button type="button" class="events__year-btn" data-event-year-step="1" aria-label="Next year">&rarr;</button>
+              </span>
+            </div>
             <div class="events__current" aria-live="polite">
               <span class="events__current-date" data-event-current-date>FEB 17</span>
               <span class="events__current-title" data-event-current-title>Spring Festival</span>
