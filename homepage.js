@@ -3923,25 +3923,20 @@
   const longDate = (time) => formatDate(time, { weekday: "long", day: "numeric", month: "long" });
   const shortDate = (time) => formatDate(time, { day: "numeric", month: "long" });
 
-  function viennaToday() {
-    const parts = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Europe/Vienna", year: "numeric", month: "2-digit", day: "2-digit"
-    }).formatToParts(new Date());
-    const get = (type) => Number(parts.find((part) => part.type === type)?.value);
-    return Date.UTC(get("year"), get("month") - 1, get("day"));
+  // Compare calendar dates in Vienna, regardless of the visitor's time zone.
+  const campaignClock = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Vienna", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+  });
+  function readCampaignClock() {
+    const now = new Date();
+    const parts = Object.fromEntries(campaignClock.formatToParts(now).map(({ type, value }) => [type, Number(value)]));
+    const day = Date.UTC(parts.year, parts.month - 1, parts.day);
+    const elapsed = ((parts.hour * 60 + parts.minute) * 60 + parts.second) * 1000 + now.getMilliseconds();
+    return { day, untilMidnight: DAY_MS - elapsed };
   }
-
-  // Cloudflare links to each deployment by hash and to the latest branch build by name.
-  const params = new URLSearchParams(window.location.search);
-  const host = window.location.hostname;
-  const clientPreview = /^(?:[a-f0-9]{8}|feature-adventskalender)\.choo-website\.pages\.dev$/.test(host);
-  const previewHost = /^(localhost|127\.0\.0\.1|\[::1\])$|\.pages\.dev$/.test(host);
-  const preview = clientPreview || (previewHost && params.get("advent") === "preview");
-  const demoDay = 5;
-  const previewDay = clientPreview ? demoDay : Math.min(24, Math.max(1, Number(params.get("advent-day")) || demoDay));
-  const today = preview ? Date.UTC(YEAR, 11, previewDay) : viennaToday();
-
-  if (!preview && (today < SEASON_START || today >= SEASON_END)) return;
+  let today = readCampaignClock().day;
+  if (today < SEASON_START || today >= SEASON_END) return;
   section.hidden = false;
 
   // Overlay + toast must live outside the section: the section is transformed by the
@@ -3956,7 +3951,6 @@
     try {
       // Clear doors left by previews that used to share the live campaign's storage.
       window.localStorage.removeItem(`choo-advent-${YEAR}-opened`);
-      if (preview) return new Set();
       const stored = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "[]");
       return new Set(Array.isArray(stored) ? stored.map(Number) : []);
     } catch (error) {
@@ -3966,7 +3960,6 @@
   const opened = readOpened();
   const rememberOpened = (day) => {
     opened.add(day);
-    if (preview) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify([...opened]));
     } catch (error) {
@@ -4379,7 +4372,7 @@
     const tile = event.target.closest("[data-advent-day]");
     if (!tile) return;
     const entry = DAYS[Number(tile.dataset.adventDay) - 1];
-    const state = tile.dataset.state;
+    const state = dayState(entry);
     if (state === "rest") {
       tile.classList.add("is-awake");
       window.clearTimeout(sleepTimers.get(tile));
@@ -4980,7 +4973,7 @@
         visible = entry.isIntersecting;
         if (visible && first) {
           first = false;
-          schedule(preview ? 1500 : 6000 + Math.random() * 5000);
+          schedule(6000 + Math.random() * 5000);
         }
       }).observe(lane);
     } else {
@@ -4996,12 +4989,31 @@
   setupStars();
   setupPandaEyes();
   setupWalker();
-  window.ChooI18n?.onChange(() => {
+  function refreshBoard() {
     render();
     if (!reveal.hidden && activeTile) {
       const entry = DAYS[Number(activeTile.dataset.adventDay) - 1];
       fillReveal(entry);
       activeTile = board.querySelector(`[data-advent-day="${entry.day}"]`);
     }
+  }
+
+  let midnightTimer;
+  function syncCalendar() {
+    clearTimeout(midnightTimer);
+    const clock = readCampaignClock();
+    if (clock.day !== today) {
+      today = clock.day;
+      section.hidden = today < SEASON_START || today >= SEASON_END;
+      if (section.hidden && !reveal.hidden) closeReveal();
+      refreshBoard();
+    }
+    if (!section.hidden) midnightTimer = window.setTimeout(syncCalendar, clock.untilMidnight);
+  }
+  syncCalendar();
+  window.addEventListener("pageshow", syncCalendar);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) syncCalendar();
   });
+  window.ChooI18n?.onChange(refreshBoard);
 })();
