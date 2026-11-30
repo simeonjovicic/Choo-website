@@ -3873,7 +3873,7 @@
   const multi = (quantity) => copy(`${quantity}+1 gratis`, `Buy ${quantity}, get 1 free`, `买 ${quantity} 送 1`);
   const offer = (title, benefit, note, photo) => ({ title, benefit, note, photo });
   const OFFERS = {
-    1: [offer(copy("Lee Kum Kee Stäbchen", "Lee Kum Kee chopsticks", "李锦记筷子"), free, copy("ohne Mindesteinkauf", "no minimum purchase", "无最低消费"))],
+    1: [offer(copy("Lee Kum Kee Stäbchen", "Lee Kum Kee chopsticks", "李锦记筷子"), free, copy("ohne Mindesteinkauf", "no minimum purchase", "无最低消费"), "chopsticks")],
     2: [offer("Mogu Mogu", multi(1), null, "mogu-mogu")],
     3: [offer("Hello Panda", free, threshold(19), "hello-panda")],
     4: [offer(copy("Konjac Jelly · Mango & Pfirsich", "Konjac jelly · Mango & peach", "蒟蒻果冻 · 芒果和蜜桃"), multi(1), null, "konjac-mango")],
